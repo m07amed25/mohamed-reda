@@ -28,7 +28,6 @@ const Index = () => (
       <SelectedWork />
     </div>
     <Philosophy />
-    <div id="contact" />
     <Bookademo3 />
     <Footer />
   </div>

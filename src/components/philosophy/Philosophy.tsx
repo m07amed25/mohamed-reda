@@ -1,33 +1,6 @@
-import { useLayoutEffect, useRef, type CSSProperties } from "react";
-import { ArrowUpRight, GitPullRequest, ScanEye, Workflow } from "lucide-react";
-import { projectLinks } from "@/lib/project-links";
-import "./philosophy.css";
-
-const principles = [
-  {
-    title: "Put feedback where people already work.",
-    example: "Code Catch brings review findings into the pull request, where developers can discuss and act on them.",
-    project: "Code Catch",
-    href: projectLinks.codeCatch.live,
-    icon: GitPullRequest,
-  },
-  {
-    title: "Build accessibility into the task.",
-    example: "Rawad lets teachers attach sign-language videos to individual exam questions so students can access them as they go.",
-    project: "Rawad",
-    href: projectLinks.rawad.live,
-    icon: ScanEye,
-  },
-  {
-    title: "Automate the repeatable parts.",
-    example: "Rawad grades multiple-choice answers automatically and leaves essay scoring to teachers.",
-    project: "Rawad",
-    href: projectLinks.rawad.live,
-    icon: Workflow,
-  },
-];
-
-const orbitAngles = Array.from({ length: 18 }, (_, index) => index * 10);
+import { useLayoutEffect, useRef } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { philosophyIntro, principles } from "./principles";
 
 export default function Philosophy() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -44,47 +17,63 @@ export default function Philosophy() {
       ref={sectionRef}
       id="philosophy"
       aria-labelledby="philosophy-heading"
-      className="philosophy"
       tabIndex={-1}
+      className="relative z-20 border-t border-white/15 bg-[#090e0c] px-6 py-24 font-sans text-stone-100 selection:bg-green-200 selection:text-stone-950 focus:outline-none md:px-10 md:py-32"
     >
-      <div className="philosophy-inner">
-        <header className="philosophy-intro">
-          <div>
-            <h2 id="philosophy-heading" className="philosophy-heading">
-              <span>Build around</span>{" "}
-              <span>the people</span>{" "}
-              <span>doing the work.</span>
-            </h2>
-            <p className="philosophy-lead">
-              I start by looking at what people are trying to do and where they
-              get stuck. That tells me what the interface should make clearer,
-              what the software can handle, and where people need to stay in control.
-            </p>
-          </div>
-          <div className="philosophy-art" aria-hidden="true">
-            <div className="philosophy-orbit">
-              {orbitAngles.map((angle) => (
-                <span key={angle} style={{ "--orbit-angle": `${angle}deg` } as CSSProperties} />
-              ))}
-              <div className="philosophy-satellite" />
-            </div>
-            <span className="philosophy-core" />
-          </div>
+      <div className="mx-auto grid w-full max-w-7xl gap-14 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-20">
+        <header className="lg:sticky lg:top-28 lg:self-start">
+          <h2
+            id="philosophy-heading"
+            className="font-sans text-5xl leading-[0.98] font-bold tracking-[-0.04em] text-balance sm:text-6xl xl:text-7xl"
+          >
+            {philosophyIntro.headingPrimary}{" "}
+            <span className="block text-green-200">
+              {philosophyIntro.headingAccent}
+            </span>
+          </h2>
+          <p className="mt-6 max-w-sm text-base leading-relaxed text-pretty text-stone-300 sm:text-lg">
+            {philosophyIntro.lead}
+          </p>
         </header>
 
-        <ul className="philosophy-principles" role="list">
-          {principles.map(({ title, example, project, href, icon: Icon }) => (
-            <li className="philosophy-principle" key={title}>
-              <Icon className="philosophy-icon" aria-hidden="true" />
-              <h3>{title}</h3>
-              <p>{example}</p>
-              <a className="philosophy-link" href={href} target="_blank" rel="noopener noreferrer">
-                See {project}
-                <ArrowUpRight aria-hidden="true" />
-              </a>
+        <ol role="list" className="divide-y divide-white/15 border-y border-white/15">
+          {principles.map(({ number, title, description, link }) => (
+            <li
+              key={number}
+              className="grid gap-3 py-8 sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:gap-6 md:py-10"
+            >
+              <span
+                aria-hidden="true"
+                className="pt-1 font-sans text-xs font-semibold tracking-wider text-green-200 tabular-nums"
+              >
+                {number}
+              </span>
+
+              <div>
+                <h3 className="font-sans text-xl font-semibold tracking-tight text-balance text-stone-100 sm:text-2xl">
+                  {title}
+                </h3>
+                <p className="mt-3 max-w-prose text-base leading-relaxed text-pretty text-stone-300">
+                  {description}
+                </p>
+                {link ? (
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-green-200 underline decoration-green-200/40 underline-offset-4 transition-colors hover:text-white hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-200"
+                  >
+                    {link.label}
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="size-4 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                    />
+                  </a>
+                ) : null}
+              </div>
             </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </section>
   );

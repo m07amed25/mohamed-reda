@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Click } from "@animate-ui/react/primitives/effects/click";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ReactLenis } from "lenis/react";
+import { shouldPreventLenisScroll } from "@/lib/scroll";
 import Index from "@/pages/Index";
 import NotFound from "@/pages/NotFound";
 
@@ -24,6 +25,7 @@ const App = () => (
         syncTouchLerp: 0.15,
         touchMultiplier: 1.2,
         touchInertiaExponent: 1.55,
+        prevent: shouldPreventLenisScroll,
       }}
     >
       <TooltipProvider>

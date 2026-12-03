@@ -1,7 +1,12 @@
+import { useLenis } from "lenis/react";
 import { ArrowUpRight } from "lucide-react";
+import { scrollToHashTarget } from "@/lib/scroll";
 
-const About = () => (
-  <section
+const About = () => {
+  const lenis = useLenis();
+
+  return (
+    <section
     aria-labelledby="about-heading"
     className="relative z-10 flex min-h-dvh items-center bg-stone-50 px-6 pt-24 pb-16 font-sans text-stone-950 selection:bg-green-200 selection:text-green-950 md:px-10 md:py-28 lg:sticky lg:bottom-0"
   >
@@ -20,6 +25,7 @@ const About = () => (
         </p>
         <a
           href="#contact"
+          onClick={(event) => scrollToHashTarget(event, lenis)}
           className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-green-800 underline decoration-green-800/40 underline-offset-4 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-800"
         >
           Get in touch
@@ -100,6 +106,7 @@ const About = () => (
       </div>
     </div>
   </section>
-);
+  );
+};
 
 export default About;

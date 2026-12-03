@@ -1,4 +1,5 @@
-import { useId, useRef, useState, type SubmitEvent } from "react";
+import { useId, useLayoutEffect, useRef, useState, type SubmitEvent } from "react";
+import { useLenis } from "lenis/react";
 import { ArrowUpRight, Check, ChevronDown, ListPlus, LoaderCircle, Send } from "lucide-react";
 import { isPossiblePhoneNumber, type Country } from "react-phone-number-input";
 import { contactHref } from "@/components/hero/contact";
@@ -25,6 +26,15 @@ export function Bookademo3() {
   const phoneId = useId();
   const budgetId = useId();
   const sending = useRef(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const lenis = useLenis();
+
+  useLayoutEffect(() => {
+    // The lazy-loaded home page can mount after the browser resolves the fragment.
+    if (window.location.hash === "#contact") {
+      sectionRef.current?.scrollIntoView({ behavior: "instant" });
+    }
+  }, []);
 
   async function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -71,7 +81,13 @@ export function Bookademo3() {
   const busy = status.kind === "sending";
 
   return (
-    <section aria-labelledby="contact-heading" className="relative z-0 flex min-h-dvh items-center bg-stone-50 px-6 py-12 font-sans text-stone-950 selection:bg-green-200 selection:text-green-950 md:px-10 lg:py-3 motion-safe:lg:sticky motion-safe:lg:bottom-0 motion-safe:lg:has-[:focus-visible]:relative">
+    <section
+      ref={sectionRef}
+      id="contact"
+      tabIndex={-1}
+      aria-labelledby="contact-heading"
+      className="relative z-20 flex min-h-svh items-center bg-stone-50 px-6 pt-24 pb-16 font-sans text-stone-950 selection:bg-green-200 selection:text-green-950 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-green-800 md:px-10 md:pt-28 md:pb-20"
+    >
       <div className="mx-auto grid w-full max-w-7xl items-start gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16 xl:gap-20">
         <div>
           <h2 id="contact-heading" className="max-w-[12ch] font-sans text-5xl leading-[0.98] font-bold tracking-[-0.04em] text-balance sm:text-7xl lg:text-8xl">
@@ -138,7 +154,7 @@ export function Bookademo3() {
               </div>
             </fieldset>
 
-            <details className="group border-y border-green-800/20 bg-green-50/80">
+            <details onToggle={() => lenis?.resize()} className="group border-y border-green-800/20 bg-green-50/80">
               <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2.5 px-4 py-2 text-sm font-semibold text-green-900 hover:bg-green-100/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800 [&::-webkit-details-marker]:hidden">
                 <ListPlus aria-hidden="true" className="size-4 shrink-0" />
                 <span className="flex-1">Client and project details <span className="font-normal text-green-800">(optional)</span></span>

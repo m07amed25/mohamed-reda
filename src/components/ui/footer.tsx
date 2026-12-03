@@ -1,8 +1,8 @@
-import type { MouseEvent } from "react";
 import { useLenis } from "lenis/react";
 import { ArrowUp, Heart, Mail } from "lucide-react";
 import { contactHref, socialLinks } from "@/components/hero/contact";
 import { projectLinks } from "@/lib/project-links";
+import { scrollToHashTarget } from "@/lib/scroll";
 import "./footer.css";
 
 const pageLinks = [
@@ -29,27 +29,12 @@ const navLink = "inline-flex min-h-9 items-center rounded-sm text-xs text-(--foo
 export function Footer() {
   const lenis = useLenis();
 
-  function scrollToTop(event: MouseEvent<HTMLAnchorElement>) {
-    if (!lenis || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const top = document.getElementById("top");
-    if (!top) return;
-
-    event.preventDefault();
-    if (window.location.hash !== "#top") {
-      window.history.pushState(window.history.state, "", "#top");
-    }
-    top.focus({ preventScroll: true });
-    lenis.scrollTo(0);
-  }
-
   return (
     <footer className="portfolio-footer relative z-20 bg-(--footer-bg) px-6 py-12 font-sans text-(--footer-text) sm:px-10 md:py-[5.75rem]">
       <div className="mx-auto max-w-[67rem] border-y border-(--footer-rule)">
         <div className="mx-1 sm:mx-8">
           <div className="flex min-h-36 flex-col items-center gap-4 py-8 text-center sm:flex-row sm:gap-7 sm:px-4 sm:text-left">
-            <a href="#top" aria-label="Mohamed Reda, back to top" className={"shrink-0 rounded-sm text-4xl leading-none font-black tracking-tight text-(--footer-accent)" + focus}>
+            <a href="#top" onClick={(event) => scrollToHashTarget(event, lenis)} aria-label="Mohamed Reda, back to top" className={"shrink-0 rounded-sm text-4xl leading-none font-black tracking-tight text-(--footer-accent)" + focus}>
               <span aria-hidden="true">M</span>
             </a>
             <p className="text-xs leading-[1.45] text-(--footer-intro)">
@@ -63,7 +48,7 @@ export function Footer() {
               <ul>
                 {pageLinks.map(({ label, href }) => (
                   <li key={href}>
-                    <a href={href} className={navLink}>{label}</a>
+                    <a href={href} onClick={(event) => scrollToHashTarget(event, lenis)} className={navLink}>{label}</a>
                   </li>
                 ))}
               </ul>
@@ -119,7 +104,7 @@ export function Footer() {
             </ul>
           </nav>
 
-          <a href="#top" onClick={scrollToTop} aria-label="Back to top" title="Back to top" className={iconControl + " rounded-full"}>
+          <a href="#top" onClick={(event) => scrollToHashTarget(event, lenis)} aria-label="Back to top" title="Back to top" className={iconControl + " rounded-full"}>
             <ArrowUp aria-hidden="true" className="size-4" strokeWidth={1.5} />
           </a>
         </div>

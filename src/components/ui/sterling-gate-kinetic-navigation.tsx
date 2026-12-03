@@ -192,6 +192,7 @@ export function Component({
             target.focus({ preventScroll: true });
           }
           if (lenis) {
+            lenis.resize();
             lenis.scrollTo(target);
           } else {
             const reducedMotion = window.matchMedia(
