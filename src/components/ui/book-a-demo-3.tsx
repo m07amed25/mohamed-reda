@@ -1,19 +1,83 @@
 import { useId, useLayoutEffect, useRef, useState, type SubmitEvent } from "react";
 import { useLenis } from "lenis/react";
-import { ArrowUpRight, Check, ChevronDown, ListPlus, LoaderCircle, Send } from "lucide-react";
+import {
+  ArrowUpRight,
+  Blocks,
+  Building2,
+  Check,
+  ChevronDown,
+  Globe,
+  Layers,
+  ListPlus,
+  LoaderCircle,
+  Mail,
+  MessageCircle,
+  Phone,
+  RefreshCw,
+  Send,
+  Sparkles,
+  Users,
+  Wrench,
+} from "lucide-react";
 import { isPossiblePhoneNumber, type Country } from "react-phone-number-input";
+import { CurrencyCombobox } from "@/components/contact/currency-combobox";
 import { contactHref } from "@/components/hero/contact";
 import { PhoneInput } from "@/components/reui/phone-input";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
-const control = "mt-2 min-h-12 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base text-stone-950 caret-green-800 placeholder:text-stone-500 focus-visible:border-green-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800";
+const control =
+  "mt-2 min-h-12 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base text-stone-950 caret-green-800 placeholder:text-stone-500 hover:border-stone-400 focus-visible:border-green-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800";
+
+const selectTriggerClass =
+  "mt-2 min-h-12 data-[size=default]:h-12 w-full rounded-lg border border-stone-300 bg-white px-2.5 py-2 text-sm font-normal text-stone-950 shadow-none hover:border-stone-400 hover:bg-stone-50/50 focus-visible:border-green-800 focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800 data-[state=open]:border-green-800 data-placeholder:text-stone-500 [&>svg]:text-stone-500";
+
+const selectContentClass =
+  "rounded-xl border border-stone-200 bg-white text-stone-950 shadow-lg shadow-stone-900/10 ring-1 ring-stone-950/5";
+
+const selectItemClass =
+  "cursor-pointer rounded-lg py-2 pr-8 pl-2.5 text-sm text-stone-900 focus:bg-green-50 focus:text-green-950 [&_svg]:text-stone-500 focus:[&_svg]:text-green-800";
+
+const selectClearItemClass =
+  "cursor-pointer rounded-lg py-2 pr-8 pl-2.5 text-sm text-stone-500 focus:bg-stone-100 focus:text-stone-900";
+
 const webUrlPattern = "[Hh][Tt][Tt][Pp][Ss]?://.+";
-const budgetCurrencies = Intl.supportedValuesOf("currency");
+const CLEAR_VALUE = "__clear__";
 
 const prompts = [
   "Tell me what you’re building and who it’s for.",
   "Share any goals, deadlines, or work already in progress.",
   "I’ll follow up so we can talk through next steps.",
 ];
+
+const preferredContactOptions = [
+  { value: "Email", label: "Email", icon: Mail },
+  { value: "Phone call", label: "Phone call", icon: Phone },
+  { value: "WhatsApp", label: "WhatsApp", icon: MessageCircle },
+] as const;
+
+const projectTypeOptions = [
+  { value: "Website or web app", label: "Website or web app", icon: Globe },
+  { value: "Redesign or rebuild", label: "Redesign or rebuild", icon: RefreshCw },
+  { value: "Feature or integration", label: "Feature or integration", icon: Blocks },
+  { value: "Maintenance or support", label: "Maintenance or support", icon: Wrench },
+  { value: "Other", label: "Other", icon: Layers },
+] as const;
+
+const teamSizeOptions = [
+  { value: "1–10", label: "1–10 people", hint: "Small team", icon: Users },
+  { value: "11–50", label: "11–50 people", hint: "Growing", icon: Users },
+  { value: "51–200", label: "51–200 people", hint: "Mid-size", icon: Building2 },
+  { value: "201+", label: "201+ people", hint: "Enterprise", icon: Building2 },
+] as const;
 
 type Status = { kind: "idle" | "sending" | "success" | "error"; message: string };
 
@@ -23,8 +87,18 @@ export function Bookademo3() {
   const [phoneCountry, setPhoneCountry] = useState<Country>();
   const [phoneError, setPhoneError] = useState("");
   const [phoneReset, setPhoneReset] = useState(0);
+  const [preferredContact, setPreferredContact] = useState("");
+  const [projectType, setProjectType] = useState("");
+  const [budgetCurrency, setBudgetCurrency] = useState("USD");
+  const [teamSize, setTeamSize] = useState("");
+
   const phoneId = useId();
+  const preferredContactId = useId();
+  const projectTypeId = useId();
   const budgetId = useId();
+  const budgetCurrencyId = useId();
+  const teamSizeId = useId();
+
   const sending = useRef(false);
   const sectionRef = useRef<HTMLElement>(null);
   const lenis = useLenis();
@@ -41,11 +115,13 @@ export function Bookademo3() {
     if (sending.current) return;
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form));
-    const prefersPhone = data.preferredContact === "Phone call" || data.preferredContact === "WhatsApp";
+    const prefersPhone = preferredContact === "Phone call" || preferredContact === "WhatsApp";
     if ((phone || prefersPhone) && !isPossiblePhoneNumber(phone)) {
-      setPhoneError(prefersPhone
-        ? "Enter a complete phone number for your preferred contact method."
-        : "Check the country code and enter a complete phone number.");
+      setPhoneError(
+        prefersPhone
+          ? "Enter a complete phone number for your preferred contact method."
+          : "Check the country code and enter a complete phone number.",
+      );
       form.ownerDocument.getElementById(phoneId)?.focus();
       return;
     }
@@ -57,20 +133,38 @@ export function Bookademo3() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, phone, phoneCountry }),
+        body: JSON.stringify({
+          ...data,
+          phone,
+          phoneCountry,
+          preferredContact,
+          projectType,
+          budgetCurrency,
+          teamSize,
+        }),
       });
       const result = await response.json().catch(() => null);
       if (!response.ok || result?.ok !== true) {
-        setStatus({ kind: "error", message: typeof result?.error === "string" ? result.error : fallback });
+        setStatus({
+          kind: "error",
+          message: typeof result?.error === "string" ? result.error : fallback,
+        });
         return;
       }
       form.reset();
       setPhone("");
       setPhoneCountry(undefined);
       setPhoneReset((current) => current + 1);
-      setStatus({ kind: "success", message: result.copySent
-        ? "Message sent. Check your inbox for a copy."
-        : "Message sent. I received your inquiry, but couldn’t email you a copy." });
+      setPreferredContact("");
+      setProjectType("");
+      setBudgetCurrency("USD");
+      setTeamSize("");
+      setStatus({
+        kind: "success",
+        message: result.copySent
+          ? "Message sent. Check your inbox for a copy."
+          : "Message sent. I received your inquiry, but couldn’t email you a copy.",
+      });
     } catch {
       setStatus({ kind: "error", message: fallback });
     } finally {
@@ -79,6 +173,8 @@ export function Bookademo3() {
   }
 
   const busy = status.kind === "sending";
+  const needsPhoneNotice =
+    (preferredContact === "Phone call" || preferredContact === "WhatsApp") && !phone;
 
   return (
     <section
@@ -135,7 +231,7 @@ export function Bookademo3() {
                     disabled={busy}
                     aria-invalid={Boolean(phoneError) || undefined}
                     aria-describedby={phoneError ? `${phoneId}-error` : undefined}
-                    className="mt-2 *:min-h-12 *:border-stone-300 *:shadow-none [&_[data-slot=combobox-trigger]]:rounded-s-lg [&_[data-slot=input]]:rounded-e-lg [&_[data-slot=input]]:text-base [&_[data-slot=input]]:caret-green-800 [&_[data-slot=input]]:focus-visible:ring-green-800/30 [&_[data-slot=combobox-trigger]]:focus-visible:ring-green-800/30"
+                    className="mt-2 *:min-h-12 *:border-stone-300 *:shadow-none [&_[data-slot=combobox-trigger]]:rounded-s-lg [&_[data-slot=combobox-trigger]]:hover:border-stone-400 [&_[data-slot=input]]:rounded-e-lg [&_[data-slot=input]]:text-base [&_[data-slot=input]]:caret-green-800 [&_[data-slot=input]]:hover:border-stone-400 [&_[data-slot=input]]:focus-visible:border-green-800 [&_[data-slot=input]]:focus-visible:ring-green-800/20 [&_[data-slot=combobox-trigger]]:focus-visible:border-green-800 [&_[data-slot=combobox-trigger]]:focus-visible:ring-green-800/20"
                   />
                   {phoneError && <p id={`${phoneId}-error`} role="alert" className="mt-2 font-normal text-red-800">{phoneError}</p>}
                 </div>
@@ -172,39 +268,98 @@ export function Bookademo3() {
                       Professional profile
                       <input name="profileUrl" type="url" pattern={webUrlPattern} title="Enter a link starting with https:// or http://" maxLength={512} placeholder="LinkedIn or portfolio" className={control} />
                     </label>
-                    <label className="text-sm font-medium">
-                      Preferred contact method
-                      <select name="preferredContact" defaultValue="" onChange={() => setPhoneError("")} className={control}>
-                        <option value="">No preference</option>
-                        <option>Email</option>
-                        <option>Phone call</option>
-                        <option>WhatsApp</option>
-                      </select>
-                      <span className="mt-1.5 block text-xs font-normal text-stone-600">Phone or WhatsApp needs a number.</span>
-                    </label>
+                    <div className="min-w-0 text-sm font-medium">
+                      <label htmlFor={preferredContactId}>Preferred contact method</label>
+                      <Select
+                        value={preferredContact}
+                        onValueChange={(next) => {
+                          setPreferredContact(next === CLEAR_VALUE ? "" : next);
+                          setPhoneError("");
+                        }}
+                        disabled={busy}
+                      >
+                        <SelectTrigger id={preferredContactId} className={selectTriggerClass}>
+                          <SelectValue placeholder="No preference" />
+                        </SelectTrigger>
+                        <SelectContent className={selectContentClass}>
+                          <SelectGroup>
+                            <SelectLabel className="px-2.5 py-1.5 text-[11px] font-semibold tracking-wider uppercase text-stone-500">
+                              Preferred channel
+                            </SelectLabel>
+                            {preferredContactOptions.map(({ value, label, icon: Icon }) => (
+                              <SelectItem key={value} value={value} className={selectItemClass}>
+                                <Icon aria-hidden="true" className="size-4 shrink-0" />
+                                <span>{label}</span>
+                              </SelectItem>
+                            ))}
+                          </SelectGroup>
+                          {preferredContact && (
+                            <>
+                              <SelectSeparator className="my-1 bg-stone-200" />
+                              <SelectItem value={CLEAR_VALUE} className={selectClearItemClass}>
+                                <Sparkles aria-hidden="true" className="size-3.5 shrink-0" />
+                                <span>No preference</span>
+                              </SelectItem>
+                            </>
+                          )}
+                        </SelectContent>
+                      </Select>
+                      <span
+                        className={`mt-1.5 block text-xs font-normal ${
+                          needsPhoneNotice ? "font-medium text-green-900" : "text-stone-600"
+                        }`}
+                      >
+                        Phone or WhatsApp needs a number.
+                      </span>
+                    </div>
                   </div>
                 </fieldset>
                 <fieldset className="min-w-0">
                   <legend className="mb-2 text-sm font-semibold text-green-900">Project planning</legend>
                   <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                    <label className="text-sm font-medium">
-                      Project type
-                      <select name="projectType" defaultValue="" className={control}>
-                        <option value="">Select a type</option>
-                        <option>Website or web app</option>
-                        <option>Redesign or rebuild</option>
-                        <option>Feature or integration</option>
-                        <option>Maintenance or support</option>
-                        <option>Other</option>
-                      </select>
-                    </label>
+                    <div className="min-w-0 text-sm font-medium">
+                      <label htmlFor={projectTypeId}>Project type</label>
+                      <Select
+                        value={projectType}
+                        onValueChange={(next) => setProjectType(next === CLEAR_VALUE ? "" : next)}
+                        disabled={busy}
+                      >
+                        <SelectTrigger id={projectTypeId} className={selectTriggerClass}>
+                          <SelectValue placeholder="Select a type" />
+                        </SelectTrigger>
+                        <SelectContent className={selectContentClass}>
+                          <SelectGroup>
+                            <SelectLabel className="px-2.5 py-1.5 text-[11px] font-semibold tracking-wider uppercase text-stone-500">
+                              Scope
+                            </SelectLabel>
+                            {projectTypeOptions.map(({ value, label, icon: Icon }) => (
+                              <SelectItem key={value} value={value} className={selectItemClass}>
+                                <Icon aria-hidden="true" className="size-4 shrink-0" />
+                                <span>{label}</span>
+                              </SelectItem>
+                            ))}
+                          </SelectGroup>
+                          {projectType && (
+                            <>
+                              <SelectSeparator className="my-1 bg-stone-200" />
+                              <SelectItem value={CLEAR_VALUE} className={selectClearItemClass}>
+                                Clear selection
+                              </SelectItem>
+                            </>
+                          )}
+                        </SelectContent>
+                      </Select>
+                    </div>
                     <div className="min-w-0 text-sm font-medium">
                       <label htmlFor={budgetId}>Estimated budget</label>
-                      <div className="grid grid-cols-[minmax(0,1fr)_5rem] gap-2">
+                      <div className="grid grid-cols-[minmax(0,1fr)_5.75rem] gap-2">
                         <input id={budgetId} name="budget" maxLength={80} placeholder="Amount" className={control} />
-                        <select name="budgetCurrency" aria-label="Budget currency" defaultValue="USD" className={control}>
-                          {budgetCurrencies.map((currency) => <option key={currency}>{currency}</option>)}
-                        </select>
+                        <CurrencyCombobox
+                          id={budgetCurrencyId}
+                          value={budgetCurrency}
+                          onValueChange={setBudgetCurrency}
+                          disabled={busy}
+                        />
                       </div>
                     </div>
                     <label className="text-sm font-medium">
@@ -217,16 +372,42 @@ export function Bookademo3() {
             </details>
 
             <div className="grid gap-x-5 gap-y-4 border-t border-stone-200 pt-4 sm:grid-cols-2">
-              <label className="text-sm font-medium">
-                Team size <span className="font-normal text-stone-600">(optional)</span>
-                <select name="teamSize" defaultValue="" className={control}>
-                  <option value="">Select a range</option>
-                  <option>1–10</option>
-                  <option>11–50</option>
-                  <option>51–200</option>
-                  <option>201+</option>
-                </select>
-              </label>
+              <div className="min-w-0 text-sm font-medium">
+                <label htmlFor={teamSizeId}>
+                  Team size <span className="font-normal text-stone-600">(optional)</span>
+                </label>
+                <Select
+                  value={teamSize}
+                  onValueChange={(next) => setTeamSize(next === CLEAR_VALUE ? "" : next)}
+                  disabled={busy}
+                >
+                  <SelectTrigger id={teamSizeId} className={selectTriggerClass}>
+                    <SelectValue placeholder="Select a range" />
+                  </SelectTrigger>
+                  <SelectContent className={selectContentClass}>
+                    <SelectGroup>
+                      <SelectLabel className="px-2.5 py-1.5 text-[11px] font-semibold tracking-wider uppercase text-stone-500">
+                        Organization size
+                      </SelectLabel>
+                      {teamSizeOptions.map(({ value, label, hint, icon: Icon }) => (
+                        <SelectItem key={value} value={value} className={selectItemClass}>
+                          <Icon aria-hidden="true" className="size-4 shrink-0" />
+                          <span>{label}</span>
+                          <span className="ml-1 text-xs text-stone-400">· {hint}</span>
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+                    {teamSize && (
+                      <>
+                        <SelectSeparator className="my-1 bg-stone-200" />
+                        <SelectItem value={CLEAR_VALUE} className={selectClearItemClass}>
+                          Clear selection
+                        </SelectItem>
+                      </>
+                    )}
+                  </SelectContent>
+                </Select>
+              </div>
               <label className="text-sm font-medium">
                 How did you find me? <span className="font-normal text-stone-600">(optional)</span>
                 <input name="referral" maxLength={250} className={control} />

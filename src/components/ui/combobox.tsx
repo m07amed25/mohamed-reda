@@ -147,6 +147,7 @@ function ComboboxItem({
     >
       {children}
       <ComboboxPrimitive.ItemIndicator
+        data-slot="combobox-item-indicator"
         render={
           <span className="pointer-events-none absolute right-2 flex size-4 items-center justify-center" />
         }
