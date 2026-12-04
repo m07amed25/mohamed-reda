@@ -1,6 +1,10 @@
 {
   "files": [],
   "compilerOptions": {
+    "target": "es2023",
+    "lib": ["ES2023"],
+    "types": ["node"],
+    "skipLibCheck": true,
     "rewriteRelativeImportExtensions": true,
     "paths": { "@/*": ["./src/*"] }
   },

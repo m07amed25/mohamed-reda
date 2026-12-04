@@ -12,6 +12,19 @@ test("the compiled contact function loads and handles requests", async () => {
   const { options, errors } = ts.convertCompilerOptionsFromJson(config.compilerOptions, root);
   assert.deepEqual(errors, []);
 
+  const program = ts.createProgram([join(root, "api/contact.ts")], {
+    module: ts.ModuleKind.NodeNext,
+    moduleResolution: ts.ModuleResolutionKind.NodeNext,
+    target: ts.ScriptTarget.ES2020,
+    ...options,
+    noEmit: true,
+  });
+  const diagnostics = ts.getPreEmitDiagnostics(program);
+  assert.deepEqual(
+    diagnostics.map((d) => ts.flattenDiagnosticMessageText(d.messageText, "\n")),
+    [],
+  );
+
   // Vercel ships the emitted JavaScript files in the function bundle.
   const output = await mkdtemp(join(root, "node_modules", ".contact-test-"));
   try {
