@@ -55,7 +55,7 @@ const COLORS = {
 
 const EMAIL_STYLES = `
   @media only screen and (max-width: 600px) {
-    .email-container > tbody > tr > td {
+    .email-container-cell {
       padding: 24px 16px !important;
     }
     .email-title {
@@ -73,7 +73,11 @@ const EMAIL_STYLES = `
   }
   @media (prefers-color-scheme: dark) {
     .email-body,
-    .email-body > table > tbody > tr > td {
+    .email-body > table > tbody > tr > td,
+    .email-canvas,
+    .email-canvas > tbody > tr > td,
+    .email-container,
+    .email-container-cell {
       background-color: #0f0f10 !important;
       color: #f4f4f5 !important;
     }
@@ -480,27 +484,39 @@ function renderEmailShell(
         },
       },
       h(
-        Container,
+        Section,
         {
-          className: 'email-container',
+          className: 'email-canvas',
           style: {
             width: '100%',
-            maxWidth: '560px',
-            margin: '0 auto',
-            padding: '36px 24px',
+            backgroundColor: COLORS.surface,
           },
         },
-        renderTopBar(dateLabel),
-        h(Hr, {
-          className: 'email-rule',
-          style: { borderTop: `1px solid ${COLORS.border}`, margin: '0 0 28px' },
-        }),
-        content,
-        h(Hr, {
-          className: 'email-rule',
-          style: { borderTop: `1px solid ${COLORS.border}`, margin: '28px 0 20px' },
-        }),
-        footer,
+        h(
+          Container,
+          {
+            className: 'email-container',
+            tdClassName: 'email-container-cell',
+            style: {
+              width: '100%',
+              maxWidth: '560px',
+              margin: '0 auto',
+              padding: '36px 24px',
+              backgroundColor: COLORS.surface,
+            },
+          },
+          renderTopBar(dateLabel),
+          h(Hr, {
+            className: 'email-rule',
+            style: { borderTop: `1px solid ${COLORS.border}`, margin: '0 0 28px' },
+          }),
+          content,
+          h(Hr, {
+            className: 'email-rule',
+            style: { borderTop: `1px solid ${COLORS.border}`, margin: '28px 0 20px' },
+          }),
+          footer,
+        ),
       ),
     ),
   );
@@ -592,6 +608,8 @@ export async function renderOwnerEmail(inquiry: Inquiry, sentAt = new Date()) {
             lineHeight: '1.25',
             color: COLORS.ink,
             fontFamily: FONT_SANS,
+            overflowWrap: 'anywhere',
+            wordBreak: 'break-word',
           },
         },
         inquiry.name,
@@ -607,6 +625,8 @@ export async function renderOwnerEmail(inquiry: Inquiry, sentAt = new Date()) {
               lineHeight: '1.5',
               color: COLORS.inkMuted,
               fontFamily: FONT_SANS,
+              overflowWrap: 'anywhere',
+              wordBreak: 'break-word',
             },
           },
           subtitle,
@@ -626,6 +646,8 @@ export async function renderOwnerEmail(inquiry: Inquiry, sentAt = new Date()) {
           lineHeight: '1.5',
           color: COLORS.inkMuted,
           fontFamily: FONT_SANS,
+          overflowWrap: 'anywhere',
+          wordBreak: 'break-word',
         },
       },
       `Portfolio contact form · Reply directly to respond to ${inquiry.name} (${inquiry.email}).`,
@@ -666,6 +688,8 @@ export async function renderReceiptEmail(inquiry: Inquiry, sentAt = new Date()) 
             lineHeight: '1.25',
             color: COLORS.ink,
             fontFamily: FONT_SANS,
+            overflowWrap: 'anywhere',
+            wordBreak: 'break-word',
           },
         },
         `Thanks for reaching out, ${firstName}.`,

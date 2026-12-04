@@ -1,0 +1,152 @@
+{
+  "skills": {
+    "blender-animation": {
+      "commit": "a2634b588e80265e796aa53f8ab178d75105c2af",
+      "computedHash": "968f0de2677e4ce9911b1bdc65abe474250ac9a17d1cf1109a6e6e2e12d22b54",
+      "skillPath": "plugin/skills/blender-animation/SKILL.md",
+      "source": "RobLe3/cc-blender-skill",
+      "sourceType": "github"
+    },
+    "character-sheet": {
+      "commit": "e3419a0ee8942cdd178dcb3aebee9b24e5f34a3f",
+      "computedHash": "31498f247026767ef72f3bd5e5e3db6e95527295eabebf0c22cb0d8a184ac7f6",
+      "skillPath": "skills/character-sheet/SKILL.md",
+      "source": "fal-ai-community/skills",
+      "sourceType": "github"
+    },
+    "cinematography": {
+      "commit": "e3419a0ee8942cdd178dcb3aebee9b24e5f34a3f",
+      "computedHash": "d864d8b9dce5502c1ba7c35580031b38244fb6233c3403ec072e0a38131ad16c",
+      "skillPath": "skills/cinematography/SKILL.md",
+      "source": "fal-ai-community/skills",
+      "sourceType": "github"
+    },
+    "comfyui-api": {
+      "commit": "dee27dc3d69b609c0006a8a12e71aadfc475ae95",
+      "computedHash": "850a09497b81423004f58e3f0a4813651fa667c34a22a5d57f8ea504680a4e11",
+      "skillPath": "skills/comfyui-api/SKILL.md",
+      "source": "MCKRUZ/ComfyUI-Expert",
+      "sourceType": "github"
+    },
+    "comfyui-workflow-builder": {
+      "commit": "dee27dc3d69b609c0006a8a12e71aadfc475ae95",
+      "computedHash": "7e752594df248c18497722daadd0145b74dce6d618936a76dcf1b8e6da5f719e",
+      "skillPath": "skills/comfyui-workflow-builder/SKILL.md",
+      "source": "MCKRUZ/ComfyUI-Expert",
+      "sourceType": "github"
+    },
+    "dubbing": {
+      "commit": "6be8ff288ff1cf1b89e7095f3d6b8a097b562df7",
+      "computedHash": "02199ec6cbcb7387988149082c8a4412a0cf66f8feb85e26c77771cb487df798",
+      "skillPath": "dubbing/SKILL.md",
+      "source": "elevenlabs/skills",
+      "sourceType": "github"
+    },
+    "fal-motion-graphics": {
+      "commit": "e3419a0ee8942cdd178dcb3aebee9b24e5f34a3f",
+      "computedHash": "8631a6591506d12d5ba0c6495ca02c3116dbb923959e37d9ad861ed603d2a282",
+      "skillPath": "skills/fal-motion-graphics/SKILL.md",
+      "source": "fal-ai-community/skills",
+      "sourceType": "github"
+    },
+    "fal-shot-craft": {
+      "commit": "e3419a0ee8942cdd178dcb3aebee9b24e5f34a3f",
+      "computedHash": "8ab75ea591975d4c470d05561f70e844cc4a2354929ef9107a4f5621482726c0",
+      "skillPath": "skills/fal-shot-craft/SKILL.md",
+      "source": "fal-ai-community/skills",
+      "sourceType": "github"
+    },
+    "fal-video-generation": {
+      "commit": "e3419a0ee8942cdd178dcb3aebee9b24e5f34a3f",
+      "computedHash": "19725616ad1c3424fd523ee55c3688f6d5bccc532a680cd78d88b8f01fbdd7de",
+      "skillPath": "skills/fal-video-generation/SKILL.md",
+      "source": "fal-ai-community/skills",
+      "sourceType": "github"
+    },
+    "faster-whisper": {
+      "commit": "1c8d6a682c56813a540640babe49d9b270ea708c",
+      "computedHash": "f203c1c5f3d55e169122b15cc3bbb410733e6299d9a8cb2dbc3986268e7437f8",
+      "skillPath": "SKILL.md",
+      "source": "ThePlasmak/faster-whisper",
+      "sourceType": "github"
+    },
+    "manim-composer": {
+      "commit": "cef045011722d285692e3381d12d4d637da56e18",
+      "computedHash": "e6d151341a7be977e3fd41234bf75f7521da4dd2d9029f7a47de645ca94b3669",
+      "skillPath": "skills/manim-composer/SKILL.md",
+      "source": "adithya-s-k/manim_skill",
+      "sourceType": "github"
+    },
+    "manimce-best-practices": {
+      "commit": "cef045011722d285692e3381d12d4d637da56e18",
+      "computedHash": "72d195ae744e610814cc951fd3475a392d9c2dd47e0cc6d0af97874cf9bd85bc",
+      "skillPath": "skills/manimce-best-practices/SKILL.md",
+      "source": "adithya-s-k/manim_skill",
+      "sourceType": "github"
+    },
+    "model-routing": {
+      "commit": "e3419a0ee8942cdd178dcb3aebee9b24e5f34a3f",
+      "computedHash": "99553ccc99f1543c073ddd0a37e1d630f839ddf701236cd592e9a0c7d68df511",
+      "skillPath": "skills/model-routing/SKILL.md",
+      "source": "fal-ai-community/skills",
+      "sourceType": "github"
+    },
+    "music": {
+      "commit": "6be8ff288ff1cf1b89e7095f3d6b8a097b562df7",
+      "computedHash": "526c5156d1c711c459c6ad8688a8bee245a6605545a59c0c46decc948337a701",
+      "skillPath": "music/SKILL.md",
+      "source": "elevenlabs/skills",
+      "sourceType": "github"
+    },
+    "reels-creator": {
+      "commit": "e3419a0ee8942cdd178dcb3aebee9b24e5f34a3f",
+      "computedHash": "226eee1fbce6f6e73504869eaa5560dfced89fb5dc18a07d3edf9cb0e1f3dd40",
+      "skillPath": "skills/reels-creator/SKILL.md",
+      "source": "fal-ai-community/skills",
+      "sourceType": "github"
+    },
+    "sound-effects": {
+      "commit": "6be8ff288ff1cf1b89e7095f3d6b8a097b562df7",
+      "computedHash": "5c0a1d653194633986f9887c599f3f98c595bce0fcb0e16dc5d90935ec65a6df",
+      "skillPath": "sound-effects/SKILL.md",
+      "source": "elevenlabs/skills",
+      "sourceType": "github"
+    },
+    "speech-to-text": {
+      "commit": "6be8ff288ff1cf1b89e7095f3d6b8a097b562df7",
+      "computedHash": "d0f943e97c587802f1ff2f53a107eafc6492f4bc07b433208ef526a9c0d5627b",
+      "skillPath": "speech-to-text/SKILL.md",
+      "source": "elevenlabs/skills",
+      "sourceType": "github"
+    },
+    "storytelling": {
+      "commit": "e3419a0ee8942cdd178dcb3aebee9b24e5f34a3f",
+      "computedHash": "98cb83ad882ab2d798d7c78408b366a5775ca34f9205935d6b37a60a93e898ce",
+      "skillPath": "skills/storytelling/SKILL.md",
+      "source": "fal-ai-community/skills",
+      "sourceType": "github"
+    },
+    "text-to-speech": {
+      "commit": "6be8ff288ff1cf1b89e7095f3d6b8a097b562df7",
+      "computedHash": "fec523d1f12af3c06c94783129f2d556fafc9309ee3f13578170f7ef33c5f97e",
+      "skillPath": "text-to-speech/SKILL.md",
+      "source": "elevenlabs/skills",
+      "sourceType": "github"
+    },
+    "video-compositing": {
+      "commit": "e3419a0ee8942cdd178dcb3aebee9b24e5f34a3f",
+      "computedHash": "92081253b6a641a523adb98ebbafea6359599b571648e5fe9733f2099f91485a",
+      "skillPath": "skills/video-compositing/SKILL.md",
+      "source": "fal-ai-community/skills",
+      "sourceType": "github"
+    },
+    "voice-isolator": {
+      "commit": "6be8ff288ff1cf1b89e7095f3d6b8a097b562df7",
+      "computedHash": "8bc07ba491ce751835f29027fb879f54e518851bcb60fd29d1e0c39cc3a2547d",
+      "skillPath": "voice-isolator/SKILL.md",
+      "source": "elevenlabs/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

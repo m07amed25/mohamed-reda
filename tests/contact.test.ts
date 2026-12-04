@@ -57,6 +57,7 @@ test("delivers the inquiry to the owner and sends the visitor a signed copy", as
   assert.match(mail[1].html, /&lt;script&gt;/);
   assert.doesNotMatch(mail[1].html, /What happens next|#131313/i);
   assert.match(mail[1].html, /via WhatsApp/);
+  assert.match(mail[1].text, /via WhatsApp/);
   assert.match(mail[1].html, /https:\/\/github\.com\/m07amed25/);
   for (const message of mail) {
     assert.match(message.text, /Phone country: United States/);
@@ -87,6 +88,7 @@ test("accepts an inquiry without the optional contact fields", async () => {
   assert.doesNotMatch(mail[0].html, /https:\/\/wa\.me\//);
   assert.doesNotMatch(mail[0].html, /tel:/);
   assert.match(mail[1].html, /via email/);
+  assert.match(mail[1].text, /via email/);
   for (const message of mail) {
     assert.doesNotMatch(message.text, /Phone:|Phone country:|Job title:|Company website:|City and country:|Professional profile:|Preferred contact method:|Project type:|Budget:|Timeline:/);
     assert.doesNotMatch(message.html, /ESTIMATED BUDGET|Project details/i);
@@ -157,28 +159,37 @@ test("returns a failure when the inquiry cannot be delivered", async () => {
 });
 
 test("renderOwnerEmail renders a minimal, responsive, single-column template without heavy chrome", async () => {
+  const longToken = "a".repeat(80);
   const result = await renderOwnerEmail(
     {
       ...inquiry,
+      name: `Sam\nExample ${longToken}`,
+      email: `sam.${longToken}@example.com\r\n`,
+      company: `Studio${longToken}`,
       phoneCountry: "US",
       projectType: "Website\nor web app",
-      message: "Line one\nLine two with <script>alert(1)</script>",
+      message: `Line one ${longToken}\nLine two with <script>alert(1)</script>`,
       companyWebsite: "javascript:alert(1)",
-      profileUrl: "https://example.com/" + "a".repeat(80),
+      profileUrl: "mailto:sam@example.com",
     },
     new Date("2026-12-04T00:00:00Z"),
   );
 
-  // Single-line subject sanitization
-  assert.equal(result.subject, "New inquiry from Sam Example · Website or web app");
+  // Single-line subject & mailto sanitization
+  assert.equal(result.subject, `New inquiry from Sam Example ${longToken} · Website or web app`);
+  assert.match(result.html, new RegExp(`mailto:sam\\.${longToken}@example\\.com\\?subject=`));
 
-  // Responsive viewport, media queries, and fluid container
+  // Responsive viewport, media queries, inner dark-mode canvas, and fluid container
   assert.match(result.html, /<meta[^>]+name="viewport"[^>]+width=device-width/);
   assert.match(result.html, /@media only screen and \(max-width:\s*600px\)/);
   assert.match(result.html, /@media \(prefers-color-scheme:\s*dark\)/);
+  assert.match(result.html, /class="email-canvas"/);
+  assert.match(result.html, /\.email-canvas[\s\S]*background-color:\s*#0f0f10\s*!important/);
+  assert.match(result.html, /\.email-container[\s\S]*background-color:\s*#0f0f10\s*!important/);
   assert.match(result.html, /max-width:\s*560px/);
-  assert.match(result.html, /overflow-wrap:\s*anywhere/);
-  assert.match(result.html, /word-break:\s*break-word/);
+  assert.match(result.html, /<h1[^>]*overflow-wrap:anywhere[^>]*word-break:break-word/);
+  assert.match(result.html, new RegExp(`<p[^>]*overflow-wrap:anywhere[^>]*word-break:break-word[^>]*>[^<]*Studio${longToken}`));
+  assert.match(result.html, /<p[^>]*overflow-wrap:anywhere[^>]*word-break:break-word[^>]*>Portfolio contact form/);
 
   // Minimal editorial chrome (no dark masthead, no summary strip)
   assert.doesNotMatch(result.html, /#131313/i);
@@ -186,29 +197,81 @@ test("renderOwnerEmail renders a minimal, responsive, single-column template wit
   assert.match(result.html, /Mohamed Reda/);
   assert.match(result.html, /Dec 4, 2026/);
 
-  // Inline actions, escaped multiline message, safe URL handling
-  assert.match(result.html, /mailto:sam@example\.com\?subject=/);
+  // Inline actions, escaped multiline message, unsafe URLs rendered as plain text only
   assert.match(result.html, /https:\/\/wa\.me\/12025550104/);
   assert.match(result.html, /tel:\+12025550104/);
-  assert.match(result.html, /Line one<br\s*\/?>Line two with &lt;script&gt;alert\(1\)&lt;\/script&gt;/);
+  assert.match(
+    result.html,
+    new RegExp(`Line one ${longToken}<br\\s*\\/?>Line two with &lt;script&gt;alert\\(1\\)&lt;\\/script&gt;`),
+  );
   assert.doesNotMatch(result.html, /href="javascript:/i);
-  assert.match(result.html, /href="https:\/\/example\.com\/a{80}"/);
+  assert.match(result.html, />javascript:alert\(1\)</);
+  assert.doesNotMatch(result.html, /<a[^>]+href="mailto:sam@example\.com"[^>]*>mailto:sam@example\.com<\/a>/);
+  assert.match(result.html, />mailto:sam@example\.com</);
 });
 
 test("renderReceiptEmail adapts follow-up phrasing, handles blank first name, and stays minimal", async () => {
+  const longUrl = `https://studio.example/${"b".repeat(80)}`;
   const phoneCallReceipt = await renderReceiptEmail(
-    { ...inquiry, phoneCountry: "US", name: "   ", preferredContact: "Phone call" },
+    {
+      ...inquiry,
+      phoneCountry: "US",
+      name: "   ",
+      preferredContact: "Phone call",
+      companyWebsite: longUrl,
+      profileUrl: "javascript:alert(1)",
+    },
     new Date("2026-12-04T00:00:00Z"),
   );
 
   assert.equal(phoneCallReceipt.subject, "Thanks for reaching out, there — Mohamed Reda");
-  assert.match(phoneCallReceipt.html, /Thanks for reaching out, there\./);
+  assert.match(phoneCallReceipt.html, /<h1[^>]*overflow-wrap:anywhere[^>]*word-break:break-word[^>]*>Thanks for reaching out, there\./);
   assert.match(phoneCallReceipt.html, /via a phone call/);
   assert.match(phoneCallReceipt.html, /1–2 business days/);
   assert.doesNotMatch(phoneCallReceipt.html, /What happens next|#131313/i);
   assert.match(phoneCallReceipt.html, /<meta[^>]+name="viewport"/);
+  assert.match(phoneCallReceipt.html, /class="email-canvas"/);
+  assert.match(phoneCallReceipt.html, new RegExp(`href="${longUrl}"`));
+  assert.doesNotMatch(phoneCallReceipt.html, /href="javascript:/i);
+  assert.match(phoneCallReceipt.html, />javascript:alert\(1\)</);
   assert.match(phoneCallReceipt.html, /© 2026 Mohamed Reda/);
   assert.match(phoneCallReceipt.html, /https:\/\/github\.com\/m07amed25/);
   assert.match(phoneCallReceipt.text, /Hi there,/);
   assert.match(phoneCallReceipt.text, /via a phone call/);
+
+  const emailReceipt = await renderReceiptEmail(
+    { ...inquiry, phoneCountry: "US", preferredContact: "Email" },
+    new Date("2026-12-04T00:00:00Z"),
+  );
+  assert.match(emailReceipt.html, /via email/);
+  assert.match(emailReceipt.text, /via email/);
+});
+
+test("wraps unbreakable header/subtitle/footer strings and applies dark-mode background inside body wrappers", async () => {
+  const longName = "N".repeat(80);
+  const longCompany = "C".repeat(80);
+  const longEmail = `${"e".repeat(60)}@${"d".repeat(40)}.example`;
+  const longInquiry = {
+    ...inquiry,
+    phoneCountry: "US",
+    name: longName,
+    company: longCompany,
+    email: longEmail,
+  };
+
+  const owner = await renderOwnerEmail(longInquiry, new Date("2026-12-04T00:00:00Z"));
+  const receipt = await renderReceiptEmail(longInquiry, new Date("2026-12-04T00:00:00Z"));
+
+  // Heading, subtitle, and owner footer carry wrapping rules so tables never overflow mobile viewports
+  assert.match(owner.html, new RegExp(`<h1[^>]*overflow-wrap:anywhere[^>]*word-break:break-word[^>]*>${longName}</h1>`));
+  assert.match(owner.html, new RegExp(`<p[^>]*overflow-wrap:anywhere[^>]*word-break:break-word[^>]*>[^<]*${longCompany}[^<]*</p>`));
+  assert.match(owner.html, new RegExp(`<p[^>]*overflow-wrap:anywhere[^>]*word-break:break-word[^>]*>Portfolio contact form[^<]*${longEmail}[^<]*</p>`));
+  assert.match(receipt.html, new RegExp(`<h1[^>]*overflow-wrap:anywhere[^>]*word-break:break-word[^>]*>Thanks for reaching out, ${longName}\\.</h1>`));
+
+  // Dark-mode background targets inner canvas & container wrappers (not only <body>)
+  for (const html of [owner.html, receipt.html]) {
+    assert.match(html, /class="email-canvas"/);
+    assert.match(html, /class="email-container-cell"/);
+    assert.match(html, /\.email-canvas[\s\S]*\.email-container-cell[\s\S]*background-color:\s*#0f0f10\s*!important/);
+  }
 });
