@@ -1,0 +1,291 @@
+---
+name: specforge
+description: Agent-agnostic Spec Kit-powered visual software factory orchestrator covering the full software engineering lifecycle. Supports multi-track workflows (feature SDD, root-cause bugfix, behavior-preserving refactor, quick hotfix), parallel independent reviews (Security, UX, UI, Code, plus optional QA, Perf, Data, DevOps roles) with a programmatic WAIT FOR ALL barrier, deterministic verification checks & safety guardrails (secrets, protected paths, merge-conflict dry-run), bounded rework, independent approval, local merge or Pull Request delivery, release changelog generation, repo doctor/onboarding, institutional lessons memory, and a live single-file HTML dashboard.
+argument-hint: "<feature> | fix <bug> | refactor <scope> | quick <task> | next | approve <id> | rework <id> <note> | cancel <id> [reason] | resume <id> | onboard | doctor | release [since] | status"
+compatibility: Requires Git, Python 3, and GitHub Spec Kit (.specify/ initialized in the target repository for full SDD features)
+metadata:
+  standard: agentskills.io
+  version: "3.0.0"
+  author: m07amed25
+  repository: https://github.com/m07amed25/specforge
+user-invocable: true
+disable-model-invocation: false
+---
+
+# `/specforge` — Cross-Agent Full-SDLC Visual Software Factory (SpecForge v3)
+
+You are the **Factory Orchestrator**. Whichever coding agent session activates this skill becomes the sole orchestrator for the run.
+
+## Agent Runtime Adapter (Works with Any Agent)
+
+This skill is agent-agnostic. Use whichever delegation and command primitives your host runtime provides:
+
+| Capability | Claude Code | Antigravity | Codex / Cursor / Gemini CLI / Copilot / OpenCode / Others |
+|---|---|---|---|
+| **Spawn specialist** | `Agent` tool (`name: "builder-<id>"` for builder) | `invoke_subagent` (role + prompt) | Native subagent/task tool if available; otherwise run an explicit isolated single-role pass strictly reading the role's inputs and obeying its write boundaries |
+| **Resume builder on rework** | `SendMessage` to `builder-<job-id>` | `send_message` to builder `conversationId` | Native agent resume/message if supported; otherwise spawn/run continuity pass pointing to `build.md`, git history on `factory/<job-id>`, `specs/<job-id>/`, and `round-<N>/` |
+| **Parallel reviews** | Launch all configured reviewers in one parallel turn | Launch all configured `invoke_subagent` calls in parallel | Launch in parallel if supported; otherwise execute all independent review passes before running `validate_round.py` |
+| **Spec Kit commands** | Read separator from `init_factory.py` JSON (e.g. `/speckit-specify` or `/speckit.specify`) | Same — follow installed `.specify/` scripts + skill/command files | Same — auto-detected from `.specify/integration.json` |
+
+### Portable Role Playbooks (`references/roles/`)
+
+- **Core delivery**: `spec-coordinator.md`, `bug-investigator.md`, `builder.md`, `approver.md`
+- **Default reviewers**: `reviewer-security.md`, `reviewer-ux.md`, `reviewer-ui.md`, `reviewer-code.md`
+- **Plug-in specialist reviewers** *(enable via `factory/config.json` `roles` or `profiles`)*: `reviewer-qa.md`, `reviewer-perf.md`, `reviewer-data.md`, `reviewer-devops.md`
+
+Full board schema, `factory/config.json`, job profiles, and recovery rules live in `references/board-schema.md`.
+
+---
+
+## Non-Negotiable Invariants
+
+1. **Sole Board Writer (Programmatic)**: ONLY the orchestrator may mutate `factory/board.json`, and it MUST do so via `scripts/board.py` (atomic UTF-8 no-BOM writes, state-machine transition guards, worktree resolution, and stage history timestamps).
+2. **Native Spec Kit Only (Feature Track)**: Full feature jobs MUST execute the target repository's installed GitHub Spec Kit workflow (`Specify -> Clarify -> Plan -> Checklist (optional) -> Tasks -> Analyze -> Implement`). Never duplicate `specs/<job-id>/` artifacts into `factory/jobs/<job-id>/`.
+3. **File-Backed Context & Compounding Memory**: Persist every request to `factory/jobs/<job-id>/request.md` BEFORE spawning any role, and pass `factory/lessons.md` (when present) to Spec Coordinator, Bug Investigator, and Builder so prior rework lessons compound across jobs.
+4. **Programmatic WAIT FOR ALL & Anti-Rubber-Stamp Barrier**: After reviews complete, run `scripts/board.py record-round --job <job-id> --round <N> --check-freshness --target .` (which invokes `validate_round.py` with worktree/branch-aware freshness). Every configured role for the job's profile must produce a fresh file with a valid line-1 verdict (`VERDICT: PASS`, `VERDICT: PASS (N/A)`, or `VERDICT: CHANGES`), non-empty evidence sections, and an explicit matching `## Final Verdict`. Missing, stale, or malformed files are NEVER `PASS`.
+5. **Programmatic Verification, Blast-Radius Risk Scoring & Auto-Role Routing**: Run `scripts/run_checks.py --target . --job <job-id> [--auto]` before review/approval to execute configured repository checks, scan diffs for hardcoded secrets / `.env` leaks, detect protected-path modifications (`config.protectedPaths`), enforce optional **diff-aware coverage** (`config.verification`), **bugfix Red-to-Green TDD evidence**, **architectural/dependency rules** (`config.architectureRules`), and **live UI/runtime smoke checks** (`config.runtimeChecks` + `evidence/`), run a non-destructive `git merge-tree` conflict dry-run, and compute a **Blast-Radius Risk Score** (`LOW`/`MEDIUM`/`HIGH`/`CRITICAL`, reverse-import fan-in, public signature changes, test-gap signal, traceability matrix, and auto-routed specialist roles). `board.py start-round` automatically merges `blastRadius.autoRoutedRoles` into the job's `WAIT FOR ALL` barrier (unless disabled in `config.blastRadius`), and `board.py transition` programmatically blocks `approving -> merging|pr-open` if `checks.json` fails OR if `blastRadius.requiresHumanApproval` is `true` (`CRITICAL` risk, unless `--override` after explicit human confirmation).
+6. **Bounded Rework**: Respect profile/config `maxRounds` (default **2**, quick **1**). If the final round still has `CHANGES`, immediately transition to `needs-human`.
+7. **Git Safety & Clean Commit Policy**:
+   - Never discard uncommitted user changes (`git.dirtyUserFiles`), never force-push, never hard-reset, and never assume `main` is the default branch.
+   - Commit job reports (`request.md`, `rca.md`, `build.md`, `checks.json`, `checks.md`, `round-*/review-*.md`, `rework-note.md`, `decision.md`, `pr-body.md`) on `factory/<job-id>` before merging or pushing a PR.
+   - Commit updated `factory/board.json`, `factory/backlog.md`, and `factory/lessons.md` on `<DEFAULT_BRANCH>` after merging so subsequent jobs start cleanly.
+8. **Independent Approval Verification**: Before issuing `APPROVE`, the approver independently verifies checks/guardrails on `factory/<job-id>`, and `validate_round.py --validate-decision --check-freshness` validates `decision.md` before `merging` or `pr-open`.
+
+---
+
+## Pre-Flight & Auto-Bootstrap (Every Invocation)
+
+1. **Run the bootstrap/inspector script** (resolve `<SKILL_DIR>` to the directory containing this `SKILL.md`):
+   ```bash
+   python3 "<SKILL_DIR>/scripts/init_factory.py" --target . || python "<SKILL_DIR>/scripts/init_factory.py" --target .
+   ```
+   Use the returned `python` path (`<PY>`) for all subsequent script calls.
+   - Non-destructively creates `factory/board.json`, `factory/dashboard.html`, `factory/backlog.md`, `factory/lessons.md`, and `factory/README.md` if missing.
+   - Surfaces any `config.warning` if `factory/config.json` is malformed — STOP and report to the user if `config.warning` is set.
+   - Returns `config` (`roles`, `maxRounds`, `worktreeMode`, `deliveryMode`, `conflictPrecedence`, `checks`, `protectedPaths`, `profiles`), `git`, `speckit`, `board`, and `prerequisites` (`ok`, `featureReady`, `missingRequired`, `warnings`, `checks[]` with `status`, `detail`, and copy-pasteable `fix` commands).
+2. **Verify Prerequisites (Automatic on Every & First Run)**:
+   - Inspect `prerequisites`:
+     - If `prerequisites.ok` is `false` (missing required `python`, `git`, `gitRepo`, or `prCli` when `deliveryMode == "pr"`): **STOP immediately**, print each failing check's `label`, `detail`, and `fix` command from `prerequisites.checks`, and tell the user they can re-verify anytime with `python3 "<SKILL_DIR>/scripts/init_factory.py" --target . --prereqs`.
+     - For full feature jobs (`type == "feature"`): if `prerequisites.featureReady` is `false` (`speckit.installed` is `false`), **STOP** and show the `speckit` check's `fix` command (`specify init --here --integration <agent>`), noting that `fix`, `refactor`, and `quick` tracks work without Spec Kit.
+     - On **first-time bootstrap** (`created` is non-empty), concisely summarize the `prerequisites` checklist (and any `warnings`) in your opening status so the user immediately sees their environment readiness after installation.
+   - If `board.valid` is `false`: STOP and report the JSON error in `factory/board.json` without overwriting it.
+3. **Read Repository Context**:
+   - Read `.specify/memory/constitution.md`, `factory/lessons.md`, `AGENTS.md` / `CLAUDE.md` / `README.md`, and project manifests (`package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, etc.).
+
+---
+
+## Command Dispatch
+
+Parse the user's arguments after invoking `/specforge`:
+
+| Command | Workflow |
+|---|---|
+| `<feature description>` | [Workflow A: Full SDD Feature Job](#workflow-a-new-feature-job) (`--type feature`) |
+| `fix <bug / stack trace / issue>` | [Workflow E: Root-Cause Bugfix Track](#workflow-e-root-cause-bugfix-track) (`--type bugfix`) |
+| `refactor <scope>` | [Workflow F: Behavior-Preserving Refactor Track](#workflow-f-behavior-preserving-refactor-track) (`--type refactor`) |
+| `quick <small change>` | [Workflow G: Fast Track / Hotfix](#workflow-g-fast-track--hotfix) (`--type quick`) |
+| `next` | Pick first eligible unchecked `- [ ]` item in `factory/backlog.md` (respecting `[depends: <id>]` and `[bugfix]`/`[refactor]`/`[quick]` tags) -> dispatch matching workflow |
+| `add <item>` | Queue an item atomically via `board.py add-backlog` |
+| `approve <job-id>` | [Workflow B: Approve Escalated Job](#workflow-b-approve-escalated-job) |
+| `rework <job-id> <note>` | [Workflow C: Manual Rework](#workflow-c-manual-rework) |
+| `cancel <job-id> [reason]` | [Workflow H: Cancel Job & Cleanup](#workflow-h-cancel-job--cleanup) |
+| `resume <job-id>` | [Workflow D: Status & Resume](#workflow-d-status-and-interrupted-job-recovery) (resume from verified checkpoint) |
+| `onboard` or `doctor` | [Workflow I: Repo Onboarding & Agent-Readiness Doctor](#workflow-i-repo-onboarding--doctor) |
+| `release [since]` | [Workflow J: Release Notes & Rollback Summary](#workflow-j-release-notes--changelog) |
+| `status` (or empty) | [Workflow D: Status & Recovery](#workflow-d-status-and-interrupted-job-recovery) |
+
+**Guardrails**:
+- Reject malformed arguments (`approve` without `<job-id>`, `rework` without `<note>`, `cancel` without `<job-id>`) without mutating state.
+- Reject duplicate active jobs (matching normalized title/slug of a non-terminal job) until the user chooses resume/rework vs. creating a distinct job.
+- **Dirty User Work & Worktree Isolation**:
+  - If `git.dirty` is `true` (`git.dirtyUserFiles` non-empty): STOP and list `git.dirtyUserFiles` unless `config.worktreeMode` is `"always"` (or the user explicitly requests isolated worktree execution). Never overwrite or stash user work.
+  - If another active job is already checked out on a `factory/*` branch, OR `config.worktreeMode == "always"`: use isolated worktree mode:
+    ```bash
+    git worktree add ../wt-<JOB_ID> -b factory/<JOB_ID> <DEFAULT_BRANCH>
+    ```
+    Pass `--worktree-path "../wt-<JOB_ID>"` to `board.py create-job`, execute work inside `../wt-<JOB_ID>` with `SPECIFY_FEATURE_DIRECTORY=specs/<JOB_ID>`, and keep `factory/board.json` updates in the primary repository root (all scripts resolve `worktreePath` automatically!).
+
+---
+
+## Workflow A: New Feature Job (`feature`)
+
+### Step 1: Resolve Request, Branch & Job Registration
+1. For `next`, scan `factory/backlog.md` for unchecked `^- \[ \] (.+)$` lines. If a line has `[depends: <dep-id>]`, skip it until `<dep-id>` is `merged` in `factory/board.json`. Parse optional leading `[bugfix]`, `[refactor]`, or `[quick]` tag to choose the track (default: `feature`). Leave unchecked until `stage == "merged"`.
+2. Allocate a collision-free job ID:
+   ```bash
+   "<PY>" "<SKILL_DIR>/scripts/board.py" allocate-id --target . --title "<title>"
+   ```
+3. Create branch `factory/<JOB_ID>` from `<DEFAULT_BRANCH>` (or `git worktree add ../wt-<JOB_ID> -b factory/<JOB_ID> <DEFAULT_BRANCH>`).
+4. Write `factory/jobs/<JOB_ID>/request.md` (verbatim request, job type, issue ref if any, branch, timestamp, backlog source).
+5. Create the Spec Kit feature directory using the repository's native Spec Kit script (`ps`/`sh`/`py` from `speckit.scriptType`):
+   - PowerShell: `.specify/scripts/powershell/create-new-feature.ps1 -Json -Number <NNN> -ShortName "<slug>" "<title>"`
+   - Bash: `.specify/scripts/bash/create-new-feature.sh --json --number <NNN> --short-name "<slug>" "<title>"`
+   - Python: `"<PY>" .specify/scripts/python/create-new-feature.py --json --number <NNN> --short-name "<slug>" "<title>"`
+6. Register atomically:
+   ```bash
+   "<PY>" "<SKILL_DIR>/scripts/board.py" create-job --target . --id "<JOB_ID>" --title "<title>" --type feature [--backlog-item "<item>"] [--issue "<ref>"] [--worktree-path "<path>"] [--delivery-mode local|pr]
+   ```
+
+### Step 2: Spec Kit SDD Lifecycle (`spec-coordinator`)
+Delegate to **Spec Coordinator** (`references/roles/spec-coordinator.md`), providing `request.md`, `specs/<JOB_ID>/`, `.specify/memory/constitution.md`, `factory/lessons.md`, and `speckit.commands`, transitioning `board.json` via `board.py transition` after verifying each artifact on disk:
+1. **Specify** (`specifying` / `specify`) -> `spec.md` + `checklists/requirements.md`
+2. **Clarify** (`clarifying` / `clarify`) -> zero `[NEEDS CLARIFICATION]` markers remain
+3. **Plan** (`planning` / `plan`) -> `plan.md` (+ conditional `research.md`, `data-model.md`, `contracts/`, `quickstart.md`)
+4. **Checklist** *(optional)* (`planning` / `checklist`) -> targeted checklists when warranted
+5. **Tasks** (`tasks` / `tasks`) -> dependency-ordered `- [ ] T001 ...` items in `tasks.md`
+6. **Analyze** (`analyzing` / `analyze`) -> zero CRITICAL findings; commit `specs/<JOB_ID>/` and `factory/jobs/<JOB_ID>/request.md` on `factory/<JOB_ID>`.
+7. **Interactive Plan / Tasks Checkpoint Gate (if enabled)**: If `config.gates.afterPlan` / `config.gates.afterTasks` (or `--pause-after plan|tasks`) is active and not yet approved, transition to `needs-human` with `--escalation-reason "Paused at 'plan' human checkpoint gate. Review specs/<JOB_ID>/plan.md and run /specforge approve <JOB_ID> to proceed."` and STOP. (`board.py transition` programmatically blocks entering `implementing` until `board.py approve-gate --target . --job "<JOB_ID>" --gate plan` is recorded.)
+
+### Step 3: Implementation (`builder-<JOB_ID>`) & Programmatic Checks
+1. Transition board: `board.py transition --target . --job "<JOB_ID>" --stage implementing --sdd-phase implement`
+2. Spawn/run **Builder** (`references/roles/builder.md`, named `builder-<JOB_ID>`) with `SPECIFY_FEATURE_DIRECTORY=specs/<JOB_ID>`, branch/worktree, `specs/<JOB_ID>/`, constitution, `factory/lessons.md`, and output `factory/jobs/<JOB_ID>/build.md`.
+3. Run deterministic checks & safety guardrails:
+   ```bash
+   "<PY>" "<SKILL_DIR>/scripts/run_checks.py" --target . --job "<JOB_ID>" --auto
+   ```
+   - If checks fail or secrets/conflicts are detected, have the builder fix them before starting reviews (if protected paths are hit, note them clearly for human escalation or review).
+4. Refresh metrics:
+   ```bash
+   "<PY>" "<SKILL_DIR>/scripts/board.py" update-metrics --target . --job "<JOB_ID>"
+   ```
+
+### Step 4: Parallel Reviews & Programmatic WAIT FOR ALL Barrier
+Let `<ROUND>` = `1` (incremented on rework).
+1. Start round atomically: `board.py start-round --target . --job "<JOB_ID>" --round <ROUND>`
+   - Inspect `effectiveRoles` (base profile roles + any `autoRoutedRoles` triggered by `checks.json`'s `blastRadius` analysis).
+2. Launch all `effectiveRoles` reviewers in parallel using `references/roles/reviewer-<role>.md` (passing `specs/`, `build.md`, `checks.md` including the Blast-Radius Impact section, `rca.md` if present, `lessons.md`, and read-only git diff):
+   - Each reviewer writes exclusively to `factory/jobs/<JOB_ID>/round-<ROUND>/review-<role>.md`.
+3. Run the programmatic WAIT FOR ALL barrier:
+   ```bash
+   "<PY>" "<SKILL_DIR>/scripts/board.py" record-round --target . --job "<JOB_ID>" --round <ROUND> --check-freshness
+   ```
+   - If incomplete/invalid/stale, retry ONLY the failing reviewer(s) once; if still invalid, transition to `needs-human` and STOP.
+
+### Step 5: Decision, Conflict Precedence, Bounded Rework & Lessons Capture
+Follow `nextAction` returned by `board.py record-round`:
+- **`invoke_approver`** -> Step 6.
+- **`initiate_rework`** (`round < maxRounds` and >= 1 `CHANGES`):
+  1. `board.py transition --target . --job "<JOB_ID>" --stage rework`
+  2. Deduplicate findings and resolve any contradictions strictly by **`config.conflictPrecedence`** (default: `Constitution > Security > Spec > Code > UX > UI`).
+  3. Update `specs/<JOB_ID>/` via **Spec Coordinator** only if canonical specs genuinely need amendment (never weaken acceptance criteria to pass review).
+  4. Resume the **SAME** builder (`builder-<JOB_ID>`), have it address findings, re-run `scripts/run_checks.py --target . --job "<JOB_ID>" --auto`, commit on `factory/<JOB_ID>`, and append `## Rework Round <ROUND>` to `build.md`.
+  5. Refresh metrics via `board.py update-metrics` and return to Step 4 with `<ROUND> + 1` and fresh reviewers.
+- **`escalate_needs_human`** (`round >= maxRounds` and >= 1 `CHANGES`):
+  - `board.py transition --target . --job "<JOB_ID>" --stage needs-human --escalation-reason "Maximum review rounds exceeded with unresolved CHANGES (<roles>)."` and STOP.
+
+### Step 6: Independent Approval (`approver`)
+1. `board.py transition --target . --job "<JOB_ID>" --stage approving`
+2. Run **Approver** (`references/roles/approver.md`) writing `factory/jobs/<JOB_ID>/decision.md`. The approver independently runs `scripts/run_checks.py --target . --job "<JOB_ID>" --auto` (and any additional repo verification commands) on `factory/<JOB_ID>`.
+3. Validate `decision.md` freshness and structure:
+   ```bash
+   "<PY>" "<SKILL_DIR>/scripts/validate_round.py" --target . --job "<JOB_ID>" --validate-decision --check-freshness
+   ```
+4. Branch on verified decision:
+   - **`ESCALATE`**: `board.py transition --target . --job "<JOB_ID>" --stage needs-human --decision ESCALATE --escalation-reason "..."` and STOP.
+   - **`APPROVE`**: proceed to Step 7 (choosing Local Merge vs. PR Delivery based on `job.deliveryMode`).
+
+### Step 7: Delivery (Local Safe Merge OR Pull Request Mode) & Lessons Memory
+1. Commit any uncommitted job reports (`factory/jobs/<JOB_ID>/`) on `factory/<JOB_ID>` (never stage `factory/board.json` on the feature branch).
+2. Refresh metrics via `board.py update-metrics`.
+3. **If `deliveryMode == "pr"`**:
+   - Generate a structured `factory/jobs/<JOB_ID>/pr-body.md` (with Blast-Radius Impact, Spec-to-Code Traceability Matrix, verification checks, parallel review verdicts, issue link, and rollback plan) via:
+     ```bash
+     "<PY>" "<SKILL_DIR>/scripts/board.py" generate-pr-body --target . --job "<JOB_ID>"
+     ```
+     Commit `pr-body.md` on `factory/<JOB_ID>`.
+   - Transition: `board.py transition --target . --job "<JOB_ID>" --stage pr-open --decision APPROVE`
+   - Push `factory/<JOB_ID>` (`git push -u origin factory/<JOB_ID>`) and open a PR using `gh pr create --title "<title>" --body-file factory/jobs/<JOB_ID>/pr-body.md` (or `glab mr create`), or if offline/unauthenticated report `pr-body.md` for manual PR creation.
+   - Record PR URL & status via `board.py record-pr --target . --job "<JOB_ID>" --url "<url>" --status open`.
+   - Once the PR is merged remotely, transition `pr-open -> merged`, run `complete-backlog`, and remove any worktree cleanly.
+4. **If `deliveryMode == "local"` (default)**:
+   - Transition: `board.py transition --target . --job "<JOB_ID>" --stage merging --decision APPROVE`
+   - If using a worktree, verify clean status and remove it (`git worktree remove ../wt-<JOB_ID>`).
+   - Switch to `<DEFAULT_BRANCH>` and merge safely:
+     ```bash
+     git checkout <DEFAULT_BRANCH>
+     git merge --no-ff factory/<JOB_ID> -m "Merge factory/<JOB_ID>: <title>"
+     ```
+   - On merge conflict: immediately `git merge --abort`, transition to `needs-human`, and STOP.
+   - Mark merged & complete backlog:
+     ```bash
+     "<PY>" "<SKILL_DIR>/scripts/board.py" transition --target . --job "<JOB_ID>" --stage merged --decision APPROVE
+     "<PY>" "<SKILL_DIR>/scripts/board.py" complete-backlog --target . --job "<JOB_ID>"
+     ```
+5. **Compounding Institutional Memory**: If the job went through rework (`reworkCount > 0`) and uncovered a generalizable repo lesson, append 1 concise bullet to `factory/lessons.md`.
+6. Commit updated `factory/board.json` (plus `factory/backlog.md` and `factory/lessons.md` if modified) on `<DEFAULT_BRANCH>`.
+
+---
+
+## Workflow E: Root-Cause Bugfix Track (`fix <bug>`)
+
+Optimized for defects and incidents without heavy greenfield ceremony:
+1. Allocate ID, create `factory/<JOB_ID>` (or worktree), persist `request.md`, and register via `board.py create-job --type bugfix` (defaults to `security` + `code` reviewers; customizable via `config.profiles.bugfix`).
+2. **Reproduce & Root Cause (`bug-investigator`)**: Spawn **Bug Investigator** (`references/roles/bug-investigator.md`) to reproduce the failure, trace the root cause, and write `factory/jobs/<JOB_ID>/rca.md` with a failing-test-first plan. Commit `request.md` + `rca.md`.
+3. **Minimal Fix (`builder-<JOB_ID>`)**: Transition `specifying -> implementing --sdd-phase implement`. Builder writes the **failing regression test first**, confirms it fails, applies the minimal root-cause fix, confirms tests pass, runs `run_checks.py --auto`, writes `build.md`, and commits on `factory/<JOB_ID>`.
+4. Execute **Steps 4–7** (Parallel profile reviews -> bounded rework -> independent approval -> local merge or PR).
+
+## Workflow F: Behavior-Preserving Refactor Track (`refactor <scope>`)
+
+1. Allocate ID, create branch/worktree, persist `request.md`, and register via `board.py create-job --type refactor` (defaults to `code` + `security` reviewers).
+2. **Characterization & Plan**: Transition `specifying -> planning --sdd-phase characterize`. Write a concise `specs/<JOB_ID>/plan.md` documenting existing invariants, public contracts that MUST NOT change, and characterization tests to run before refactoring.
+3. **Refactor (`builder-<JOB_ID>`)**: Transition `planning -> implementing --sdd-phase implement`. Builder adds/runs characterization tests first (baseline green), performs incremental refactors keeping behavior identical, runs `run_checks.py --auto`, writes `build.md`, and commits.
+4. Execute **Steps 4–7**.
+
+## Workflow G: Fast Track / Hotfix (`quick <small change>`)
+
+For small, well-scoped chores, config tweaks, or urgent hotfixes:
+1. Allocate ID, create branch/worktree, persist `request.md`, and register via `board.py create-job --type quick` (defaults to `code` + `security` reviewers, `maxRounds: 1`).
+2. Transition `specifying -> implementing --sdd-phase implement`. Builder implements the minimal change + targeted test, runs `run_checks.py --auto`, writes `build.md`, and commits.
+3. Execute **Steps 4–7**.
+
+---
+
+## Workflow B: Approve Escalated Job (`approve <job-id>`)
+
+1. Verify `<job-id>` exists in `factory/board.json` and `stage == "needs-human"`.
+2. Read `decision.md`, `checks.md`, latest `round-<N>/review-*.md`, `build.md`, and `escalationReason`.
+3. Present EVERY unresolved risk (security, failing checks, protected paths, merge conflicts) clearly to the user and require **explicit confirmation**.
+4. After explicit confirmation: append `## Human Approval Override` to `decision.md`, transition with `--override` (`merging` or `pr-open`), and execute Step 7.
+
+## Workflow C: Manual Rework (`rework <job-id> <note>`)
+
+1. Validate `<job-id>` exists, is not `merged` or `cancelled`, and `<note>` is non-empty.
+2. If `round >= maxRounds`, warn explicitly and require user confirmation before `board.py transition --stage rework --override`.
+3. Verify clean `git.dirtyUserFiles`, checkout `factory/<job-id>` (or enter its worktree), append timestamped `<note>` to `factory/jobs/<job-id>/rework-note.md`, update specs if scope changed, resume `builder-<job-id>`, run `run_checks.py --auto`, refresh metrics, and run a fresh parallel review round.
+
+## Workflow D: Status and Interrupted Job Recovery (`status` or `resume <job-id>`)
+
+1. Display a compact summary table of all jobs in `factory/board.json` (ID, type, stage, round, checks, PR/branch).
+2. Run deterministic on-disk recovery (automatically worktree-aware):
+   ```bash
+   "<PY>" "<SKILL_DIR>/scripts/board.py" recover --target . [--job "<job-id>"]
+   ```
+3. For `status`: report `detectedCheckpoint` and `recommendedNextStage` for every active job.
+4. For `resume <job-id>`: reconcile `board.json` to the verified checkpoint and continue from `recommendedNextStage` without repeating finished phases.
+
+## Workflow H: Cancel Job & Cleanup (`cancel <job-id> [reason]`)
+
+1. Confirm `<job-id>` exists and is not `merged`.
+2. If the job has an active `worktreePath`, check for uncommitted user edits before running `git worktree remove <worktreePath>`.
+3. Mark cancelled atomically:
+   ```bash
+   "<PY>" "<SKILL_DIR>/scripts/board.py" cancel-job --target . --job "<job-id>" --reason "<reason>"
+   ```
+4. Preserve `factory/jobs/<job-id>/` audit history and ask the user before deleting the `factory/<job-id>` Git branch.
+
+## Workflow I: Repo Onboarding & Agent-Readiness Doctor (`onboard` or `doctor`)
+
+1. Run:
+   ```bash
+   "<PY>" "<SKILL_DIR>/scripts/init_factory.py" --target . --doctor [--init-constitution]
+   ```
+2. Present the **Agent Readiness Score** (`doctor.score / 100`), detected technology stacks, auto-discovered verification checks (`lint`, `typecheck`, `test`, `build`), CI & PR CLI status, and prioritized recommendations.
+3. For `onboard`: offer to generate/update `factory/config.json` with the discovered `checks` and recommended specialist roles (`qa`, `perf`, `data`, `devops` as relevant to the stack), plus starter `AGENTS.md` / `.specify/memory/constitution.md` if missing.
+
+## Workflow J: Release Notes & Changelog (`release [since]`)
+
+1. Run:
+   ```bash
+   "<PY>" "<SKILL_DIR>/scripts/board.py" changelog --target . [--since "<YYYY-MM-DD>"] [--write CHANGELOG.md]
+   ```
+2. Present grouped release notes (`Features`, `Bug Fixes`, `Refactors`, `Quick Changes`) with linked job IDs, issues, PRs, and any rollback notes from `decision.md` / `rca.md`.

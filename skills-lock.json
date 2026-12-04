@@ -112,6 +112,13 @@
       "source": "elevenlabs/skills",
       "sourceType": "github"
     },
+    "specforge": {
+      "commit": "cc45937eb9a55fa7992625aab1aa09f9f1adc5dd",
+      "computedHash": "39c368d47b49e82ea2a0ca37afd2927de3685fa54b105e545ce8da26d466c6fa",
+      "skillPath": "skills/specforge/SKILL.md",
+      "source": "m07amed25/specforge",
+      "sourceType": "github"
+    },
     "speech-to-text": {
       "commit": "6be8ff288ff1cf1b89e7095f3d6b8a097b562df7",
       "computedHash": "d0f943e97c587802f1ff2f53a107eafc6492f4bc07b433208ef526a9c0d5627b",

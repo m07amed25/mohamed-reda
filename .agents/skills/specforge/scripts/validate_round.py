@@ -1,0 +1,404 @@
+#!/usr/bin/env python3
+"""Enforce the WAIT FOR ALL parallel review barrier and decision gate validation.
+
+Checks all configured review files in factory/jobs/<job-id>/round-<round>/:
+  Default roles: security, ux, ui, code (overridable via factory/config.json or --roles)
+
+Verifies each file:
+  - Exists and is non-empty
+  - First non-blank line is strictly:
+      VERDICT: PASS   |   VERDICT: PASS (N/A)   |   VERDICT: CHANGES
+  - Contains required anti-rubber-stamp sections:
+      ## Summary, ## Evidence & File References, ## Final Verdict
+  - Final Verdict section explicitly states VERDICT: PASS|CHANGES and agrees with line 1
+  - (Optional --check-freshness) File mtime is not strictly older than the latest code commit
+    on the job branch (or HEAD if no feature branch ref exists)
+
+Also supports --validate-decision (with optional --check-freshness) to verify decision.md.
+
+Exit codes:
+  0 -> Barrier / decision gate satisfied
+  2 -> Incomplete, stale, or invalid artifact(s)
+  1 -> Usage or filesystem error
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from init_factory import load_factory_config  # noqa: E402
+
+VERDICT_RE = re.compile(r"^VERDICT:\s*(PASS|CHANGES)(?:\s*\(N/A\))?\s*$")
+DECISION_RE = re.compile(r"^(APPROVE|ESCALATE)\s*$")
+FINAL_VERDICT_RE = re.compile(r"VERDICT:\s*(PASS|CHANGES)")
+
+REQUIRED_REVIEW_SECTIONS = (
+    "summary",
+    "evidence & file references",
+    "final verdict",
+)
+
+REQUIRED_DECISION_SECTIONS = (
+    "rationale",
+    "verification evidence",
+    "recommended next action",
+)
+
+
+def _extract_sections(lines: list[str]) -> dict[str, str]:
+    """Parse level-2 Markdown sections into {lowercase_heading: body_text}."""
+    sections: dict[str, list[str]] = {}
+    current: str | None = None
+    for line in lines:
+        m = re.match(r"^##\s+(.+?)\s*$", line)
+        if m:
+            current = m.group(1).strip().lower()
+            sections.setdefault(current, [])
+        elif current is not None:
+            sections[current].append(line)
+    return {k: "\n".join(v).strip() for k, v in sections.items()}
+
+
+def _first_non_blank_line(lines: list[str]) -> str:
+    for line in lines:
+        stripped = line.strip()
+        if stripped:
+            return stripped
+    return ""
+
+
+def _resolve_artifact_root(target: Path, worktree_path: str | None) -> Path:
+    if worktree_path:
+        wt = Path(worktree_path)
+        if not wt.is_absolute():
+            wt = (target / wt).resolve()
+        if wt.is_dir():
+            return wt
+    return target
+
+
+def _git_ref_exists(repo_dir: Path, ref: str) -> bool:
+    try:
+        proc = subprocess.run(
+            ["git", "rev-parse", "--verify", "--quiet", ref],
+            cwd=str(repo_dir),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        return proc.returncode == 0
+    except FileNotFoundError:
+        return False
+
+
+def _latest_code_commit_epoch(
+    target: Path,
+    branch: str | None = None,
+    worktree_path: str | None = None,
+) -> int | None:
+    """Return Unix timestamp of latest commit touching files outside factory/jobs/."""
+    git_cwd = _resolve_artifact_root(target, worktree_path)
+    cmd = ["git", "log", "-1", "--format=%ct"]
+    if branch and _git_ref_exists(git_cwd, branch):
+        cmd.append(branch)
+    cmd.extend(["--", ".", ":(exclude)factory/jobs"])
+    try:
+        proc = subprocess.run(
+            cmd,
+            cwd=str(git_cwd),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc.returncode == 0 and proc.stdout.strip().isdigit():
+            return int(proc.stdout.strip())
+    except FileNotFoundError:
+        pass
+    return None
+
+
+def inspect_round(
+    target: Path,
+    job_id: str,
+    round_num: int,
+    check_freshness: bool = False,
+    worktree_path: str | None = None,
+    branch: str | None = None,
+    roles_override: list[str] | None = None,
+    max_rounds_override: int | None = None,
+) -> dict:
+    config = load_factory_config(target)
+    roles: list[str] = list(roles_override) if roles_override else list(config["roles"])
+    max_rounds: int = int(max_rounds_override) if max_rounds_override else int(config["maxRounds"])
+
+    artifact_root = _resolve_artifact_root(target, worktree_path)
+    round_dir = artifact_root / "factory" / "jobs" / job_id / f"round-{round_num}"
+    if not round_dir.is_dir() and artifact_root != target:
+        fallback_dir = target / "factory" / "jobs" / job_id / f"round-{round_num}"
+        if fallback_dir.is_dir():
+            round_dir = fallback_dir
+
+    verdicts: dict[str, str] = {}
+    missing: list[str] = []
+    invalid: list[dict] = []
+    stale: list[str] = []
+
+    effective_branch = branch or f"factory/{job_id}"
+    latest_commit_ts = (
+        _latest_code_commit_epoch(target, branch=effective_branch, worktree_path=worktree_path)
+        if check_freshness
+        else None
+    )
+
+    for role in roles:
+        review_file = round_dir / f"review-{role}.md"
+        if not review_file.is_file():
+            missing.append(role)
+            verdicts[role] = "pending"
+            continue
+
+        content = review_file.read_text(encoding="utf-8-sig")
+        lines = content.splitlines()
+        first_line = _first_non_blank_line(lines)
+        match = VERDICT_RE.match(first_line)
+        if not match:
+            invalid.append(
+                {
+                    "role": role,
+                    "file": str(review_file),
+                    "firstLine": first_line,
+                    "reason": "First non-blank line must be 'VERDICT: PASS', 'VERDICT: PASS (N/A)', or 'VERDICT: CHANGES'",
+                }
+            )
+            verdicts[role] = "invalid"
+            continue
+
+        verdict = match.group(1)
+        sections = _extract_sections(lines)
+        missing_sections = [
+            sec for sec in REQUIRED_REVIEW_SECTIONS if not sections.get(sec)
+        ]
+        if missing_sections:
+            invalid.append(
+                {
+                    "role": role,
+                    "file": str(review_file),
+                    "firstLine": first_line,
+                    "reason": (
+                        "Incomplete review body (anti-rubber-stamp check failed); "
+                        f"missing non-empty sections: {', '.join(missing_sections)}"
+                    ),
+                }
+            )
+            verdicts[role] = "invalid"
+            continue
+
+        final_body = sections.get("final verdict", "")
+        final_match = FINAL_VERDICT_RE.search(final_body)
+        if not final_match:
+            invalid.append(
+                {
+                    "role": role,
+                    "file": str(review_file),
+                    "firstLine": first_line,
+                    "reason": "## Final Verdict must explicitly state 'VERDICT: PASS' or 'VERDICT: CHANGES'",
+                }
+            )
+            verdicts[role] = "invalid"
+            continue
+
+        if final_match.group(1) != verdict:
+            invalid.append(
+                {
+                    "role": role,
+                    "file": str(review_file),
+                    "firstLine": first_line,
+                    "reason": (
+                        f"Verdict mismatch: line 1 is '{verdict}' but ## Final Verdict states '{final_match.group(1)}'"
+                    ),
+                }
+            )
+            verdicts[role] = "invalid"
+            continue
+
+        if latest_commit_ts is not None:
+            file_mtime = review_file.stat().st_mtime
+            if file_mtime < latest_commit_ts - 2:
+                stale.append(role)
+
+        verdicts[role] = verdict
+
+    complete = len(missing) == 0 and len(invalid) == 0 and len(stale) == 0
+    all_pass = complete and all(v == "PASS" for v in verdicts.values())
+    failing_roles = [r for r, v in verdicts.items() if v == "CHANGES"]
+
+    next_action = "wait"
+    if complete:
+        if all_pass:
+            next_action = "invoke_approver"
+        elif round_num < max_rounds:
+            next_action = "initiate_rework"
+        else:
+            next_action = "escalate_needs_human"
+
+    return {
+        "jobId": job_id,
+        "round": round_num,
+        "maxRounds": max_rounds,
+        "roles": roles,
+        "roundDir": str(round_dir),
+        "complete": complete,
+        "allPass": all_pass,
+        "verdicts": verdicts,
+        "failingRoles": failing_roles,
+        "missing": missing,
+        "invalid": invalid,
+        "stale": stale,
+        "nextAction": next_action,
+    }
+
+
+def inspect_decision(
+    target: Path,
+    job_id: str,
+    check_freshness: bool = False,
+    worktree_path: str | None = None,
+    branch: str | None = None,
+) -> dict:
+    artifact_root = _resolve_artifact_root(target, worktree_path)
+    decision_file = artifact_root / "factory" / "jobs" / job_id / "decision.md"
+    if not decision_file.is_file() and artifact_root != target:
+        fallback = target / "factory" / "jobs" / job_id / "decision.md"
+        if fallback.is_file():
+            decision_file = fallback
+
+    if not decision_file.is_file():
+        return {
+            "jobId": job_id,
+            "file": str(decision_file),
+            "valid": False,
+            "stale": False,
+            "decision": None,
+            "reason": "decision.md does not exist",
+        }
+
+    content = decision_file.read_text(encoding="utf-8-sig")
+    lines = content.splitlines()
+    first_line = _first_non_blank_line(lines)
+    match = DECISION_RE.match(first_line)
+    if not match:
+        return {
+            "jobId": job_id,
+            "file": str(decision_file),
+            "valid": False,
+            "stale": False,
+            "decision": None,
+            "firstLine": first_line,
+            "reason": "First non-blank line must be strictly 'APPROVE' or 'ESCALATE'",
+        }
+
+    decision = match.group(1)
+    sections = _extract_sections(lines)
+    missing_sections = [
+        sec for sec in REQUIRED_DECISION_SECTIONS if not sections.get(sec)
+    ]
+    if missing_sections:
+        return {
+            "jobId": job_id,
+            "file": str(decision_file),
+            "valid": False,
+            "stale": False,
+            "decision": decision,
+            "reason": f"decision.md missing required non-empty sections: {', '.join(missing_sections)}",
+        }
+
+    if check_freshness:
+        effective_branch = branch or f"factory/{job_id}"
+        latest_commit_ts = _latest_code_commit_epoch(
+            target, branch=effective_branch, worktree_path=worktree_path
+        )
+        if latest_commit_ts is not None and decision_file.stat().st_mtime < latest_commit_ts - 2:
+            return {
+                "jobId": job_id,
+                "file": str(decision_file),
+                "valid": False,
+                "stale": True,
+                "decision": decision,
+                "reason": "decision.md is stale (older than latest code commit on feature branch)",
+            }
+
+    return {
+        "jobId": job_id,
+        "file": str(decision_file),
+        "valid": True,
+        "stale": False,
+        "decision": decision,
+        "reason": None,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Verify the WAIT FOR ALL parallel review barrier or approver decision gate."
+    )
+    parser.add_argument("--job", required=True, help="Factory job ID (e.g. 001-rate-limiting)")
+    parser.add_argument("--round", type=int, help="Review round number (required unless --validate-decision)")
+    parser.add_argument("--target", default=".", help="Target repository root (default: .)")
+    parser.add_argument("--worktree-path", help="Optional active worktree directory path for this job.")
+    parser.add_argument("--branch", help="Optional Git branch ref for freshness checking (default: factory/<job-id>).")
+    parser.add_argument("--roles", help="Optional comma-separated role list overriding config.json.")
+    parser.add_argument(
+        "--check-freshness",
+        action="store_true",
+        help="Fail if any review or decision file is older than the latest code commit.",
+    )
+    parser.add_argument(
+        "--validate-decision",
+        action="store_true",
+        help="Validate factory/jobs/<job-id>/decision.md instead of a review round.",
+    )
+    args = parser.parse_args()
+
+    target = Path(args.target).resolve()
+    roles_override = (
+        [r.strip().lower() for r in args.roles.split(",") if r.strip()]
+        if args.roles
+        else None
+    )
+
+    if args.validate_decision:
+        report = inspect_decision(
+            target,
+            args.job,
+            check_freshness=args.check_freshness,
+            worktree_path=args.worktree_path,
+            branch=args.branch,
+        )
+        print(json.dumps(report, indent=2))
+        return 0 if report["valid"] else 2
+
+    if args.round is None or args.round < 1:
+        print(json.dumps({"error": "--round (>= 1) is required unless --validate-decision is set"}), file=sys.stderr)
+        return 1
+
+    report = inspect_round(
+        target,
+        args.job,
+        args.round,
+        check_freshness=args.check_freshness,
+        worktree_path=args.worktree_path,
+        branch=args.branch,
+        roles_override=roles_override,
+    )
+    print(json.dumps(report, indent=2))
+    return 0 if report["complete"] else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
