@@ -1,4 +1,274 @@
 {
   "version": 1,
-  "jobs": []
+  "jobs": [
+    {
+      "id": "001-deep-dive-case-study",
+      "title": "Deep-Dive Case Study Pages",
+      "jobType": "feature",
+      "branch": "factory/001-deep-dive-case-study",
+      "specDir": "specs/001-deep-dive-case-study",
+      "builderName": "builder-001-deep-dive-case-study",
+      "backlogItem": null,
+      "issueRef": null,
+      "worktreePath": null,
+      "deliveryMode": "local",
+      "prUrl": null,
+      "prStatus": null,
+      "checksStatus": "PASS",
+      "stage": "approving",
+      "sddPhase": "implement",
+      "round": 2,
+      "maxRounds": 2,
+      "reviews": {
+        "security": "PASS",
+        "ux": "PASS",
+        "ui": "PASS",
+        "code": "PASS",
+        "perf": "PASS",
+        "devops": "PASS"
+      },
+      "roundHistory": [
+        {
+          "round": 1,
+          "reviews": {
+            "security": "PASS",
+            "ux": "CHANGES",
+            "ui": "CHANGES",
+            "code": "CHANGES",
+            "perf": "CHANGES",
+            "devops": "PASS"
+          },
+          "completedAt": "2026-12-04T18:25:24Z"
+        },
+        {
+          "round": 2,
+          "reviews": {
+            "security": "PASS",
+            "ux": "PASS",
+            "ui": "PASS",
+            "code": "PASS",
+            "perf": "PASS",
+            "devops": "PASS"
+          },
+          "completedAt": "2026-12-04T18:31:56Z"
+        }
+      ],
+      "decision": "pending",
+      "escalationReason": null,
+      "gates": {
+        "afterPlan": false,
+        "afterTasks": false,
+        "beforeMerge": false
+      },
+      "approvedGates": [],
+      "stageHistory": [
+        {
+          "stage": "specifying",
+          "enteredAt": "2026-12-04T18:01:23Z",
+          "exitedAt": "2026-12-04T18:08:04Z"
+        },
+        {
+          "stage": "clarifying",
+          "enteredAt": "2026-12-04T18:08:04Z",
+          "exitedAt": "2026-12-04T18:08:04Z"
+        },
+        {
+          "stage": "planning",
+          "enteredAt": "2026-12-04T18:08:04Z",
+          "exitedAt": "2026-12-04T18:08:04Z"
+        },
+        {
+          "stage": "tasks",
+          "enteredAt": "2026-12-04T18:08:04Z",
+          "exitedAt": "2026-12-04T18:08:04Z"
+        },
+        {
+          "stage": "analyzing",
+          "enteredAt": "2026-12-04T18:08:04Z",
+          "exitedAt": "2026-12-04T18:08:06Z"
+        },
+        {
+          "stage": "implementing",
+          "enteredAt": "2026-12-04T18:08:06Z",
+          "exitedAt": "2026-12-04T18:18:31Z"
+        },
+        {
+          "stage": "review",
+          "enteredAt": "2026-12-04T18:18:31Z",
+          "exitedAt": "2026-12-04T18:23:17Z"
+        },
+        {
+          "stage": "rework",
+          "enteredAt": "2026-12-04T18:23:17Z",
+          "exitedAt": "2026-12-04T18:27:28Z"
+        },
+        {
+          "stage": "review",
+          "enteredAt": "2026-12-04T18:27:28Z",
+          "exitedAt": "2026-12-04T18:31:38Z"
+        },
+        {
+          "stage": "approving",
+          "enteredAt": "2026-12-04T18:31:38Z",
+          "exitedAt": null
+        }
+      ],
+      "metrics": {
+        "reworkCount": 1,
+        "commits": 6,
+        "filesChanged": 27,
+        "tasksTotal": 18,
+        "tasksDone": 18
+      },
+      "createdAt": "2026-12-04T18:01:23Z",
+      "updatedAt": "2026-12-04T18:31:56Z",
+      "risk": {
+        "tier": "HIGH",
+        "score": 67,
+        "requiresHumanApproval": false,
+        "impactedDependents": 5,
+        "autoRoutedRoles": [
+          "ux",
+          "ui",
+          "perf",
+          "devops"
+        ]
+      },
+      "effectiveRoles": [
+        "security",
+        "ux",
+        "ui",
+        "code",
+        "perf",
+        "devops"
+      ],
+      "autoRoutedRoles": [
+        "perf",
+        "devops"
+      ]
+    },
+    {
+      "id": "002-downloadable-cv-section",
+      "title": "Downloadable CV Section",
+      "jobType": "feature",
+      "branch": "factory/002-downloadable-cv-section",
+      "specDir": "specs/002-downloadable-cv-section",
+      "builderName": "builder-002-downloadable-cv-section",
+      "backlogItem": null,
+      "issueRef": null,
+      "worktreePath": "../wt-002-downloadable-cv-section",
+      "deliveryMode": "local",
+      "prUrl": null,
+      "prStatus": null,
+      "checksStatus": "PASS",
+      "stage": "merged",
+      "sddPhase": "implement",
+      "round": 1,
+      "maxRounds": 2,
+      "reviews": {
+        "security": "PASS",
+        "ux": "PASS",
+        "ui": "PASS",
+        "code": "PASS"
+      },
+      "roundHistory": [
+        {
+          "round": 1,
+          "reviews": {
+            "security": "PASS",
+            "ux": "PASS",
+            "ui": "PASS",
+            "code": "PASS"
+          },
+          "completedAt": "2026-12-05T17:02:04Z"
+        }
+      ],
+      "decision": "APPROVE",
+      "escalationReason": null,
+      "gates": {
+        "afterPlan": false,
+        "afterTasks": false,
+        "beforeMerge": false
+      },
+      "approvedGates": [],
+      "stageHistory": [
+        {
+          "stage": "specifying",
+          "enteredAt": "2026-12-05T16:36:35Z",
+          "exitedAt": "2026-12-05T16:46:39Z"
+        },
+        {
+          "stage": "clarifying",
+          "enteredAt": "2026-12-05T16:46:39Z",
+          "exitedAt": "2026-12-05T16:46:39Z"
+        },
+        {
+          "stage": "planning",
+          "enteredAt": "2026-12-05T16:46:39Z",
+          "exitedAt": "2026-12-05T16:46:40Z"
+        },
+        {
+          "stage": "tasks",
+          "enteredAt": "2026-12-05T16:46:40Z",
+          "exitedAt": "2026-12-05T16:46:40Z"
+        },
+        {
+          "stage": "analyzing",
+          "enteredAt": "2026-12-05T16:46:40Z",
+          "exitedAt": "2026-12-05T16:46:40Z"
+        },
+        {
+          "stage": "implementing",
+          "enteredAt": "2026-12-05T16:46:40Z",
+          "exitedAt": "2026-12-05T16:57:55Z"
+        },
+        {
+          "stage": "review",
+          "enteredAt": "2026-12-05T16:57:55Z",
+          "exitedAt": "2026-12-05T17:02:26Z"
+        },
+        {
+          "stage": "approving",
+          "enteredAt": "2026-12-05T17:02:26Z",
+          "exitedAt": "2026-12-05T17:06:57Z"
+        },
+        {
+          "stage": "merging",
+          "enteredAt": "2026-12-05T17:06:57Z",
+          "exitedAt": "2026-12-05T17:07:26Z"
+        },
+        {
+          "stage": "merged",
+          "enteredAt": "2026-12-05T17:07:26Z",
+          "exitedAt": null
+        }
+      ],
+      "metrics": {
+        "reworkCount": 0,
+        "commits": 4,
+        "filesChanged": 27,
+        "tasksTotal": 13,
+        "tasksDone": 13
+      },
+      "createdAt": "2026-12-05T16:36:35Z",
+      "updatedAt": "2026-12-05T17:07:26Z",
+      "risk": {
+        "tier": "MEDIUM",
+        "score": 30,
+        "requiresHumanApproval": false,
+        "impactedDependents": 1,
+        "autoRoutedRoles": [
+          "ux",
+          "ui"
+        ]
+      },
+      "effectiveRoles": [
+        "security",
+        "ux",
+        "ui",
+        "code"
+      ],
+      "autoRoutedRoles": []
+    }
+  ]
 }
