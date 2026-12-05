@@ -1,0 +1,654 @@
+{
+  "ok": true,
+  "jobId": "002-downloadable-cv-section",
+  "jobType": "feature",
+  "branch": "factory/002-downloadable-cv-section",
+  "baseBranch": "main",
+  "commitSha": "7a07d6b9de1edc8aa7567881fbeab2edf51e2e49",
+  "timestamp": "2026-12-05T17:03:35Z",
+  "checks": [
+    {
+      "name": "lint",
+      "command": "npm run lint",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 7015,
+      "stdout": "> mohamed-reda@0.0.0 lint\n> eslint .",
+      "stderr": ""
+    },
+    {
+      "name": "test",
+      "command": "npm run test",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 5407,
+      "stdout": "> mohamed-reda@0.0.0 test\n> node --test tests/*.test.ts\n\n\u2714 the compiled contact function loads and handles requests (2748.8317ms)\n\u2714 shouldPreventLenisScroll returns true only for overflowing textareas (1.3388ms)\n\u2714 scrollToHashTarget resizes Lenis, focuses #contact, updates hash, and smooth-scrolls (1.5237ms)\n\u2714 scrollToHashTarget scrolls to 0 for #top (0.2668ms)\n\u2714 scrollToHashTarget leaves modified clicks and reduced-motion navigation to the browser (0.2542ms)\n\u2714 scrollToHashTarget ignores missing targets and already-matching hashes do not duplicate history (0.3105ms)\nContact receipt delivery failed.\nContact inquiry delivery failed.\n\u2714 delivers the inquiry to the owner and sends the visitor a signed copy (118.0675ms)\n\u2714 accepts an inquiry without the optional contact fields (8.4137ms)\n\u2714 defaults an entered budget to USD when no currency is supplied (8.5556ms)\n\u2714 keeps a delivered inquiry successful if its copy cannot be sent (10.9155ms)\n\u2714 rejects invalid, cross-origin, and oversized requests without sending mail (5.0552ms)\n\u2714 ignores the bot field and limits repeated submissions to one recipient (1.3168ms)\n\u2714 returns a failure when the inquiry cannot be delivered (0.6803ms)\n\u2714 renderOwnerEmail renders a minimal, responsive, single-column template without heavy chrome (6.7398ms)\n\u2714 renderReceiptEmail adapts follow-up phrasing, handles blank first name, and stays minimal (12.8044ms)\n\u2714 wraps unbreakable header/subtitle/footer strings and applies dark-mode background inside body wrappers (8.9372ms)\n\u2714 cvData contains complete, accurate profile and normalized Mansoura location (1.9218ms)\n\u2714 cvData contains exact experience, education, skills, projects, activities, and personal skills (0.319ms)\n\u2714 cvData uses only safe URL schemes and contains no placeholder copy (1.4318ms)\n\u2714 CvSection uses shadcn/ui components and enforces accessibility & security invariants (0.2452ms)\n\u2714 Homepage, Navbar, and Footer integrate the #cv section cleanly (0.7235ms)\n\u2714 public/Mohamed-Reda-Ali-CV.pdf is a valid ATS-readable PDF 1.4 with all CV sections (1.3732ms)\n\u2714 philosophyIntro exposes the clean minimal heading and lead without slop (1.0481ms)\n\u2714 principles have sequential 01\u201303 indices and direct, unambiguous copy (3.4213ms)\n\u2714 principle project links are valid HTTPS URLs with no duplicate destinations (0.4707ms)\n\u2714 Philosophy heading preserves word spacing and list preserves VoiceOver semantics (0.3573ms)\n\u2139 tests 26\n\u2139 suites 0\n\u2139 pass 26\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 3366.2585",
+      "stderr": ""
+    },
+    {
+      "name": "build",
+      "command": "npm run build",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 14452,
+      "stdout": "> mohamed-reda@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.3.6 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n\u2713 3699 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                     1.65 kB \u2502 gzip:   0.61 kB\ndist/assets/App-BLaa6eaF.css        6.57 kB \u2502 gzip:   1.87 kB\ndist/assets/index-DSAEgM6p.css    110.05 kB \u2502 gzip:  18.93 kB\ndist/assets/index-WiuOwd96.js     250.47 kB \u2502 gzip:  78.50 kB\ndist/assets/App-Br34jx0W.js     1,734.10 kB \u2502 gzip: 491.13 kB\n\n\u001b[32m\u2713 built in 1.29s\u001b[39m",
+      "stderr": "\u001b[33m[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m"
+    }
+  ],
+  "secretFindings": [],
+  "protectedPathHits": [],
+  "mergeCheck": {
+    "checked": true,
+    "hasConflict": false,
+    "details": "Clean merge dry-run"
+  },
+  "blastRadius": {
+    "enabled": true,
+    "autoRouteRolesEnabled": true,
+    "escalateOnCritical": true,
+    "score": 30,
+    "tier": "MEDIUM",
+    "requiresHumanApproval": false,
+    "summary": {
+      "filesChanged": 13,
+      "sourceFilesChanged": 12,
+      "testFilesChanged": 1,
+      "linesAdded": 1993,
+      "linesDeleted": 1,
+      "totalChurn": 1994,
+      "directoriesTouched": 8,
+      "impactedDependents": 1,
+      "maxFanIn": 2
+    },
+    "factors": [
+      {
+        "id": "large-diff",
+        "label": "Large diff / wide footprint",
+        "points": 20,
+        "detail": "12 source file(s), 1994 LOC churn"
+      },
+      {
+        "id": "cross-cutting",
+        "label": "Cross-cutting directory spread",
+        "points": 10,
+        "detail": "Touches 8 distinct directories"
+      }
+    ],
+    "hotspots": [
+      {
+        "file": "src/components/ui/badge.tsx",
+        "fanIn": 2,
+        "sampleCallers": [
+          "src/components/cv/CvSection.tsx",
+          "tests/cv.test.ts"
+        ]
+      },
+      {
+        "file": "src/components/ui/card.tsx",
+        "fanIn": 2,
+        "sampleCallers": [
+          "src/components/cv/CvSection.tsx",
+          "tests/cv.test.ts"
+        ]
+      },
+      {
+        "file": "src/components/ui/separator.tsx",
+        "fanIn": 2,
+        "sampleCallers": [
+          "src/components/cv/CvSection.tsx",
+          "tests/cv.test.ts"
+        ]
+      },
+      {
+        "file": "src/components/ui/tabs.tsx",
+        "fanIn": 2,
+        "sampleCallers": [
+          "src/components/cv/CvSection.tsx",
+          "tests/cv.test.ts"
+        ]
+      },
+      {
+        "file": "src/components/Navbar.tsx",
+        "fanIn": 1,
+        "sampleCallers": [
+          "src/pages/Index.tsx"
+        ]
+      },
+      {
+        "file": "src/components/cv/CvSection.tsx",
+        "fanIn": 1,
+        "sampleCallers": [
+          "src/pages/Index.tsx"
+        ]
+      },
+      {
+        "file": "src/components/ui/footer.tsx",
+        "fanIn": 1,
+        "sampleCallers": [
+          "src/pages/Index.tsx"
+        ]
+      },
+      {
+        "file": "src/pages/Index.tsx",
+        "fanIn": 1,
+        "sampleCallers": [
+          "src/App.tsx"
+        ]
+      }
+    ],
+    "publicSymbolsRemoved": [],
+    "publicSymbolsAdded": [
+      "scripts/generate-cv-pdf.py:AtsPdfBuilder",
+      "scripts/generate-cv-pdf.py:LinkAnnotation",
+      "scripts/generate-cv-pdf.py:PageBuffer",
+      "scripts/generate-cv-pdf.py:add_bullet",
+      "scripts/generate-cv-pdf.py:add_entry_header",
+      "scripts/generate-cv-pdf.py:add_header",
+      "scripts/generate-cv-pdf.py:add_labeled_line",
+      "scripts/generate-cv-pdf.py:add_link",
+      "scripts/generate-cv-pdf.py:add_paragraph",
+      "scripts/generate-cv-pdf.py:add_project_links",
+      "scripts/generate-cv-pdf.py:add_section_heading",
+      "scripts/generate-cv-pdf.py:add_spacer",
+      "scripts/generate-cv-pdf.py:build_bytes",
+      "scripts/generate-cv-pdf.py:current",
+      "scripts/generate-cv-pdf.py:draw_line",
+      "scripts/generate-cv-pdf.py:draw_text",
+      "scripts/generate-cv-pdf.py:ensure_space",
+      "scripts/generate-cv-pdf.py:estimate_text_width",
+      "scripts/generate-cv-pdf.py:generate_cv_pdf",
+      "scripts/generate-cv-pdf.py:main",
+      "scripts/generate-cv-pdf.py:pdf_escape",
+      "scripts/generate-cv-pdf.py:wrap_text",
+      "src/components/cv/CvSection.tsx:CvSection",
+      "src/data/cv.ts:CvActivityItem",
+      "src/data/cv.ts:CvContactLink",
+      "src/data/cv.ts:CvData",
+      "src/data/cv.ts:CvEducationItem",
+      "src/data/cv.ts:CvExperienceItem",
+      "src/data/cv.ts:CvPersonalSkillItem",
+      "src/data/cv.ts:CvProfile"
+    ],
+    "autoRoutedRoles": [
+      "ux",
+      "ui"
+    ],
+    "roleReasons": {
+      "ui": [
+        "UI/frontend files changed (src/components/Navbar.tsx, src/components/cv/CvSection.tsx, src/components/ui/badge.tsx)"
+      ],
+      "ux": [
+        "User-facing flow/page files changed (src/pages/Index.tsx)"
+      ]
+    }
+  },
+  "traceability": {
+    "hasArtifacts": true,
+    "builderTableFound": true,
+    "items": [
+      {
+        "id": "FR-001",
+        "kind": "requirement",
+        "status": "mapped",
+        "description": "System MUST add a dedicated `<section id=\"cv\" aria-labelledby=\"cv-heading\" tabIndex={-1}>` on the portfolio homepage (`s",
+        "files": [
+          "src/components/cv/CvSection.tsx",
+          "src/pages/Index.tsx"
+        ],
+        "tests": [
+          "CvSection uses shadcn/ui components and enforces accessibility & security invariants",
+          "Homepage",
+          "Navbar",
+          "and Footer integrate the #cv section cleanly"
+        ],
+        "verified": true
+      },
+      {
+        "id": "FR-002",
+        "kind": "requirement",
+        "status": "mapped",
+        "description": "System MUST store all CV content in a strongly typed, single-source-of-truth TypeScript data module (`src/data/cv.ts`) c",
+        "files": [
+          "src/data/cv.ts"
+        ],
+        "tests": [
+          "cvData contains complete",
+          "accurate profile and normalized Mansoura location",
+          "cvData contains exact experience",
+          "education",
+          "skills",
+          "projects",
+          "activities",
+          "and personal skills",
+          "cvData uses only safe URL schemes and contains no placeholder copy"
+        ],
+        "verified": true
+      },
+      {
+        "id": "FR-003",
+        "kind": "requirement",
+        "status": "mapped",
+        "description": "System MUST provide a static, ATS-friendly, print-ready PDF file at `public/Mohamed-Reda-Ali-CV.pdf` generated reproduci",
+        "files": [
+          "scripts/generate-cv-pdf.py",
+          "public/Mohamed-Reda-Ali-CV.pdf"
+        ],
+        "tests": [
+          "public/Mohamed-Reda-Ali-CV.pdf is a valid ATS-readable PDF 1.4 with all CV sections"
+        ],
+        "verified": true
+      },
+      {
+        "id": "FR-004",
+        "kind": "requirement",
+        "status": "mapped",
+        "description": "System MUST provide a primary **Download CV** button rendered via shadcn/ui `<Button asChild>` wrapping `<a href=\"/Moham",
+        "files": [
+          "src/components/cv/CvSection.tsx"
+        ],
+        "tests": [
+          "CvSection uses shadcn/ui components and enforces accessibility & security invariants"
+        ],
+        "verified": true
+      },
+      {
+        "id": "FR-005",
+        "kind": "requirement",
+        "status": "mapped",
+        "description": "System MUST build the CV section UI using shadcn/ui components aligned with the repository's `radix-vega` configuration ",
+        "files": [
+          "src/components/ui/card.tsx",
+          "src/components/ui/badge.tsx",
+          "src/components/ui/separator.tsx",
+          "src/components/ui/tabs.tsx",
+          "src/index.css"
+        ],
+        "tests": [
+          "CvSection uses shadcn/ui components and enforces accessibility & security invariants",
+          "npm run build"
+        ],
+        "verified": true
+      },
+      {
+        "id": "FR-006",
+        "kind": "requirement",
+        "status": "mapped",
+        "description": "System MUST organize the CV content using shadcn/ui `Tabs` (with tabs for **Experience & Education**, **Technical Skills",
+        "files": [
+          "src/components/cv/CvSection.tsx"
+        ],
+        "tests": [
+          "CvSection uses shadcn/ui components and enforces accessibility & security invariants"
+        ],
+        "verified": true
+      },
+      {
+        "id": "FR-007",
+        "kind": "requirement",
+        "status": "mapped",
+        "description": "System MUST integrate the CV section into the site navigation:",
+        "files": [
+          "src/components/Navbar.tsx",
+          "src/components/ui/footer.tsx",
+          "src/components/cv/CvSection.tsx"
+        ],
+        "tests": [
+          "Homepage",
+          "Navbar",
+          "and Footer integrate the #cv section cleanly"
+        ],
+        "verified": true
+      },
+      {
+        "id": "FR-008",
+        "kind": "requirement",
+        "status": "mapped",
+        "description": "System MUST match the portfolio's editorial visual system: dark surface (`bg-[#090e0c]` with `.dark` CSS variable scope ",
+        "files": [
+          "src/components/cv/CvSection.tsx",
+          "src/index.css"
+        ],
+        "tests": [
+          "npm run build"
+        ],
+        "verified": true
+      },
+      {
+        "id": "FR-009",
+        "kind": "requirement",
+        "status": "mapped",
+        "description": "System MUST enforce accessibility and motion safety: semantic heading hierarchy (`h2` \u2192 `h3` \u2192 `h4`), `role=\"list\"` on s",
+        "files": [
+          "src/components/cv/CvSection.tsx"
+        ],
+        "tests": [
+          "CvSection uses shadcn/ui components and enforces accessibility & security invariants"
+        ],
+        "verified": true
+      },
+      {
+        "id": "FR-010",
+        "kind": "requirement",
+        "status": "mapped",
+        "description": "System MUST include automated tests in `tests/cv.test.ts` executed by `npm test` (`node --test tests/*.test.ts`) verifyi",
+        "files": [
+          "tests/cv.test.ts"
+        ],
+        "tests": [
+          "All 6 tests in tests/cv.test.ts (npm test)"
+        ],
+        "verified": true
+      },
+      {
+        "id": "FR-011",
+        "kind": "requirement",
+        "status": "mapped",
+        "description": "System MUST pass `npm run lint`, `npm test`, and `npm run build` (`tsc -b && vite build`) with zero errors and zero warn",
+        "files": [
+          "All modified files"
+        ],
+        "tests": [
+          "npm run lint",
+          "npm test",
+          "npm run build"
+        ],
+        "verified": true
+      },
+      {
+        "id": "FR-012",
+        "kind": "requirement",
+        "status": "mapped",
+        "description": "System MUST NOT introduce any new runtime npm dependencies (all required packages \u2014 `radix-ui`, `lucide-react`, `class-v",
+        "files": [
+          "package.json (unchanged)"
+        ],
+        "tests": [
+          "git status / npm run build"
+        ],
+        "verified": true
+      },
+      {
+        "id": "SC-001",
+        "kind": "requirement",
+        "status": "unmapped",
+        "description": "Visitors can initiate a download of `Mohamed-Reda-Ali-CV.pdf` in 1 click from the `#cv` section and within 2 clicks from",
+        "files": [],
+        "tests": [],
+        "verified": false
+      },
+      {
+        "id": "SC-002",
+        "kind": "requirement",
+        "status": "unmapped",
+        "description": "`public/Mohamed-Reda-Ali-CV.pdf` is a valid, self-contained PDF 1.4 file (< 100 KB) containing 100% of the CV sections f",
+        "files": [],
+        "tests": [],
+        "verified": false
+      },
+      {
+        "id": "SC-003",
+        "kind": "requirement",
+        "status": "unmapped",
+        "description": "100% of CV data fields from `request.md` (contact info, summary, education, Omnexa experience + 9 skills + 5 highlights,",
+        "files": [],
+        "tests": [],
+        "verified": false
+      },
+      {
+        "id": "SC-004",
+        "kind": "requirement",
+        "status": "unmapped",
+        "description": "Zero new npm dependencies are added to `package.json`.",
+        "files": [],
+        "tests": [],
+        "verified": false
+      },
+      {
+        "id": "SC-005",
+        "kind": "requirement",
+        "status": "unmapped",
+        "description": "All automated checks pass cleanly: `npm test` (including new `tests/cv.test.ts` suite), `npm run lint`, and `npm run bui",
+        "files": [],
+        "tests": [],
+        "verified": false
+      },
+      {
+        "id": "SC-006",
+        "kind": "requirement",
+        "status": "unmapped",
+        "description": "Zero horizontal overflow across `375px`, `768px`, and `1440px` viewports, and full keyboard navigation works across all ",
+        "files": [],
+        "tests": [],
+        "verified": false
+      },
+      {
+        "id": "T001",
+        "kind": "task",
+        "status": "done",
+        "description": "Create strongly typed CV data module with full verbatim content from `request.md` (normalizing `Dakhlyia \u2013 Mansoura`) in",
+        "files": [
+          "src/data/cv.ts"
+        ],
+        "tests": [
+          "cvData contains complete",
+          "accurate profile and normalized Mansoura location",
+          "cvData contains exact experience",
+          "education",
+          "skills",
+          "projects",
+          "activities",
+          "and personal skills"
+        ],
+        "verified": true
+      },
+      {
+        "id": "T002",
+        "kind": "task",
+        "status": "done",
+        "description": "[P] Create shadcn/ui `Card` primitives (`Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent",
+        "files": [
+          "src/components/ui/card.tsx",
+          "src/index.css"
+        ],
+        "tests": [
+          "CvSection uses shadcn/ui components and enforces accessibility & security invariants"
+        ],
+        "verified": true
+      },
+      {
+        "id": "T003",
+        "kind": "task",
+        "status": "done",
+        "description": "[P] Create shadcn/ui `Badge` primitive with internal `cva` variants (react-refresh compliant) in `src/components/ui/badg",
+        "files": [
+          "src/components/ui/badge.tsx"
+        ],
+        "tests": [
+          "CvSection uses shadcn/ui components and enforces accessibility & security invariants"
+        ],
+        "verified": true
+      },
+      {
+        "id": "T004",
+        "kind": "task",
+        "status": "done",
+        "description": "[P] Create shadcn/ui `Separator` primitive using `radix-ui` in `src/components/ui/separator.tsx` (`FR-005`, `FR-012`)",
+        "files": [
+          "src/components/ui/separator.tsx"
+        ],
+        "tests": [
+          "CvSection uses shadcn/ui components and enforces accessibility & security invariants"
+        ],
+        "verified": true
+      },
+      {
+        "id": "T005",
+        "kind": "task",
+        "status": "done",
+        "description": "[P] Create shadcn/ui `Tabs` primitives (`Tabs`, `TabsList`, `TabsTrigger`, `TabsContent`) using `radix-ui` in `src/compo",
+        "files": [
+          "src/components/ui/tabs.tsx"
+        ],
+        "tests": [
+          "CvSection uses shadcn/ui components and enforces accessibility & security invariants"
+        ],
+        "verified": true
+      },
+      {
+        "id": "T006",
+        "kind": "task",
+        "status": "done",
+        "description": "[US1] Create zero-dependency Python 3 ATS PDF 1.4 generator script in `scripts/generate-cv-pdf.py` covering Header/Conta",
+        "files": [
+          "scripts/generate-cv-pdf.py"
+        ],
+        "tests": [
+          "public/Mohamed-Reda-Ali-CV.pdf is a valid ATS-readable PDF 1.4 with all CV sections"
+        ],
+        "verified": true
+      },
+      {
+        "id": "T007",
+        "kind": "task",
+        "status": "done",
+        "description": "[US1] Execute `scripts/generate-cv-pdf.py` to generate `public/Mohamed-Reda-Ali-CV.pdf` and verify output file validity ",
+        "files": [
+          "public/Mohamed-Reda-Ali-CV.pdf"
+        ],
+        "tests": [
+          "public/Mohamed-Reda-Ali-CV.pdf is a valid ATS-readable PDF 1.4 with all CV sections"
+        ],
+        "verified": true
+      },
+      {
+        "id": "T008",
+        "kind": "task",
+        "status": "done",
+        "description": "[US2] [US4] Implement `src/components/cv/CvSection.tsx` with:",
+        "files": [
+          "src/components/cv/CvSection.tsx"
+        ],
+        "tests": [
+          "CvSection uses shadcn/ui components and enforces accessibility & security invariants"
+        ],
+        "verified": true
+      },
+      {
+        "id": "T009",
+        "kind": "task",
+        "status": "done",
+        "description": "[US3] Mount `<CvSection />` between `<Philosophy />` and `<Bookademo3 />` in `src/pages/Index.tsx` (`FR-001`)",
+        "files": [
+          "src/pages/Index.tsx"
+        ],
+        "tests": [
+          "Homepage",
+          "Navbar",
+          "and Footer integrate the #cv section cleanly"
+        ],
+        "verified": true
+      },
+      {
+        "id": "T010",
+        "kind": "task",
+        "status": "done",
+        "description": "[P] [US3] Add `{ label: \"CV\", href: \"#cv\", number: \"04\" }` and update Contact to `\"05\"` in `src/components/Navbar.tsx` (",
+        "files": [
+          "src/components/Navbar.tsx"
+        ],
+        "tests": [
+          "Homepage",
+          "Navbar",
+          "and Footer integrate the #cv section cleanly"
+        ],
+        "verified": true
+      },
+      {
+        "id": "T011",
+        "kind": "task",
+        "status": "done",
+        "description": "[P] [US3] Add `{ label: \"CV\", href: \"#cv\" }` to `pageLinks` in `src/components/ui/footer.tsx` (`FR-007`)",
+        "files": [
+          "src/components/ui/footer.tsx"
+        ],
+        "tests": [
+          "Homepage",
+          "Navbar",
+          "and Footer integrate the #cv section cleanly"
+        ],
+        "verified": true
+      },
+      {
+        "id": "T012",
+        "kind": "task",
+        "status": "done",
+        "description": "Create `tests/cv.test.ts` testing `src/data/cv.ts` completeness and safe URL schemes, `CvSection.tsx` / `Index.tsx` / `N",
+        "files": [
+          "tests/cv.test.ts"
+        ],
+        "tests": [
+          "npm test (6/6 CV tests passing)"
+        ],
+        "verified": true
+      },
+      {
+        "id": "T013",
+        "kind": "task",
+        "status": "done",
+        "description": "Run `npm test`, `npm run lint`, and `npm run build` to verify zero test failures, zero ESLint errors/warnings, and a cle",
+        "files": [
+          "All feature files"
+        ],
+        "tests": [
+          "npm run lint (0)",
+          "npm test (26/26)",
+          "npm run build (0)"
+        ],
+        "verified": true
+      }
+    ],
+    "summary": {
+      "totalItems": 31,
+      "mappedItems": 25,
+      "unmappedIds": [
+        "SC-001",
+        "SC-002",
+        "SC-003",
+        "SC-004",
+        "SC-005",
+        "SC-006"
+      ],
+      "coveragePct": 81,
+      "sourceFilesInDiff": 12,
+      "testFilesInDiff": 1,
+      "testNamesInDiff": [
+        "cvData contains complete, accurate profile and normalized Mansoura location",
+        "cvData uses only safe URL schemes and contains no placeholder copy",
+        "Homepage, Navbar, and Footer integrate the #cv section cleanly"
+      ]
+    }
+  },
+  "architectureRulesActive": false,
+  "architectureViolations": [],
+  "diffCoverage": {
+    "checked": false,
+    "passed": true,
+    "reportPath": null,
+    "minDiffCoverage": null,
+    "diffCoveragePct": null,
+    "changedExecutableLines": 0,
+    "coveredChangedLines": 0,
+    "uncoveredByFile": {},
+    "reason": "Coverage report not found (skipped)"
+  },
+  "tddEvidence": {
+    "enforced": false,
+    "passed": true,
+    "reason": "Not a bugfix track or TDD check disabled"
+  },
+  "runtimeChecks": {
+    "results": [],
+    "allPassed": true,
+    "evidenceFiles": []
+  }
+}
