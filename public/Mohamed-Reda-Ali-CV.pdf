@@ -1,0 +1,207 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [13 0 R 17 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 9392 >>
+stream
+BT /F2 20.00 Tf 0.060 0.090 0.080 rg 1 0 0 1 46.00 746.00 Tm (Mohamed Reda Ali) Tj ET
+BT /F1 10.50 Tf 0.240 0.300 0.270 rg 1 0 0 1 46.00 728.00 Tm (Front-End & Full-Stack Developer  |  Dakhlyia - Mansoura) Tj ET
+BT /F1 9.00 Tf 0.120 0.140 0.130 rg 1 0 0 1 46.00 713.00 Tm (Phone: +201068145227) Tj ET
+BT /F1 9.00 Tf 0.550 0.580 0.570 rg 1 0 0 1 150.70 713.00 Tm (|) Tj ET
+BT /F1 9.00 Tf 0.080 0.320 0.220 rg 1 0 0 1 162.70 713.00 Tm (Email: m07hamedreda25@gmail.com) Tj ET
+BT /F1 9.00 Tf 0.080 0.320 0.220 rg 1 0 0 1 46.00 700.00 Tm (LinkedIn: linkedin.com/in/mohamed-reda-ali) Tj ET
+BT /F1 9.00 Tf 0.550 0.580 0.570 rg 1 0 0 1 252.67 700.00 Tm (|) Tj ET
+BT /F1 9.00 Tf 0.080 0.320 0.220 rg 1 0 0 1 264.67 700.00 Tm (GitHub: github.com/m07amed25) Tj ET
+q 1.10 w 0.140 0.340 0.240 RG 46.00 690.00 m 566.00 690.00 l S Q
+BT /F2 10.50 Tf 0.090 0.320 0.220 rg 1 0 0 1 46.00 676.00 Tm (SUMMARY) Tj ET
+q 0.65 w 0.760 0.820 0.790 RG 46.00 671.50 m 566.00 671.50 l S Q
+BT /F1 9.30 Tf 0.140 0.160 0.150 rg 1 0 0 1 46.00 658.50 Tm (Computer Science graduate from Mansoura University specializing in front-end development. I build) Tj ET
+BT /F1 9.30 Tf 0.140 0.160 0.150 rg 1 0 0 1 46.00 645.50 Tm (responsive, dynamic web applications with React.js, Next.js, and TypeScript, and I'm currently gaining) Tj ET
+BT /F1 9.30 Tf 0.140 0.160 0.150 rg 1 0 0 1 46.00 632.50 Tm (production experience through a paid internship at Omnexa, where I work on scalable dashboards, RBAC, and) Tj ET
+BT /F1 9.30 Tf 0.140 0.160 0.150 rg 1 0 0 1 46.00 619.50 Tm (multi-language UI systems. I enjoy solving real front-end problems and continuously sharpening my skills) Tj ET
+BT /F1 9.30 Tf 0.140 0.160 0.150 rg 1 0 0 1 46.00 606.50 Tm (with modern frameworks and tools.) Tj ET
+BT /F2 10.50 Tf 0.090 0.320 0.220 rg 1 0 0 1 46.00 585.50 Tm (EXPERIENCE) Tj ET
+q 0.65 w 0.760 0.820 0.790 RG 46.00 581.00 m 566.00 581.00 l S Q
+BT /F2 10.00 Tf 0.060 0.090 0.080 rg 1 0 0 1 46.00 568.00 Tm (Omnexa - Front-End Developer \(Paid Internship\)) Tj ET
+BT /F3 9.00 Tf 0.320 0.360 0.340 rg 1 0 0 1 477.94 568.00 Tm (Jul 2026 - Oct 2026) Tj ET
+BT /F2 9.10 Tf 0.080 0.110 0.100 rg 1 0 0 1 46.00 555.00 Tm (Skills:) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 83.72 555.00 Tm (ReactJs, NextJs, TypeScript, TanStack Query, Zustand, Nuqs, Tailwind CSS, Next-intl, React Hook Form) Tj ET
+BT /F2 9.10 Tf 0.090 0.320 0.220 rg 1 0 0 1 48.00 540.40 Tm (-) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 540.40 Tm (Architected a scalable, high-performance admin dashboard using Next.js 16 \(App Router\) and React 19,) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 527.80 Tm (leveraging React Server Components \(RSC\) to minimize client bundle size and optimize load performance.) Tj ET
+BT /F2 9.10 Tf 0.090 0.320 0.220 rg 1 0 0 1 48.00 515.20 Tm (-) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 515.20 Tm (Engineered client/server state separation using TanStack Query v5 for background revalidation and caching,) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 502.60 Tm (Zustand for UI state, and Nuqs for bookmarkable, URL-driven search and filter state.) Tj ET
+BT /F2 9.10 Tf 0.090 0.320 0.220 rg 1 0 0 1 48.00 490.00 Tm (-) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 490.00 Tm (Built reusable, headless data tables using TanStack Table v8 with server-side pagination, sorting, and) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 477.40 Tm (multi-facet filtering, integrated with SheetJS \(XLSX\) and React-PDF for dynamic export generation.) Tj ET
+BT /F2 9.10 Tf 0.090 0.320 0.220 rg 1 0 0 1 48.00 464.80 Tm (-) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 464.80 Tm (Implemented a multi-language \(Arabic/English\) setup via next-intl, enforcing RTL/LTR layout adaptivity using) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 452.20 Tm (Tailwind CSS logical spacing properties \(ms-, me-, ps-, pe-\) for local UX compliance.) Tj ET
+BT /F2 9.10 Tf 0.090 0.320 0.220 rg 1 0 0 1 48.00 439.60 Tm (-) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 439.60 Tm (Streamlined form handling and validation with React Hook Form and Zod, combined with Auth.js \(v5\) for secure) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 427.00 Tm (JWT session management, Role-Based Access Control \(RBAC\), and automated Axios interceptors.) Tj ET
+BT /F2 10.50 Tf 0.090 0.320 0.220 rg 1 0 0 1 46.00 406.40 Tm (EDUCATION) Tj ET
+q 0.65 w 0.760 0.820 0.790 RG 46.00 401.90 m 566.00 401.90 l S Q
+BT /F2 10.00 Tf 0.060 0.090 0.080 rg 1 0 0 1 46.00 388.90 Tm (Computer Science, Mansoura University) Tj ET
+BT /F3 9.00 Tf 0.320 0.360 0.340 rg 1 0 0 1 403.77 388.90 Tm (Oct 2022 - Jul 2026  |  Grade: Good) Tj ET
+BT /F2 9.10 Tf 0.090 0.320 0.220 rg 1 0 0 1 48.00 375.90 Tm (-) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 375.90 Tm (Studied core subjects including Data Structures, Operating Systems, Software Engineering, and Programming) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 363.30 Tm (Language Design.) Tj ET
+BT /F2 9.10 Tf 0.090 0.320 0.220 rg 1 0 0 1 48.00 350.70 Tm (-) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 350.70 Tm (Gained hands-on experience in C#, OOP, Assembly Language, and Digital Signal Processing.) Tj ET
+BT /F2 9.10 Tf 0.090 0.320 0.220 rg 1 0 0 1 48.00 338.10 Tm (-) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 338.10 Tm (Developed skills in building web applications, API integration, and application state management using) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 325.50 Tm (modern frameworks.) Tj ET
+BT /F2 9.10 Tf 0.090 0.320 0.220 rg 1 0 0 1 48.00 312.90 Tm (-) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 312.90 Tm (Experienced in version control \(Git\) and collaborative development workflows.) Tj ET
+BT /F2 10.50 Tf 0.090 0.320 0.220 rg 1 0 0 1 46.00 292.30 Tm (TECHNICAL SKILLS) Tj ET
+q 0.65 w 0.760 0.820 0.790 RG 46.00 287.80 m 566.00 287.80 l S Q
+BT /F2 9.10 Tf 0.080 0.110 0.100 rg 1 0 0 1 46.00 274.80 Tm (Front-End \(Programming\):) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 168.03 274.80 Tm (JavaScript, TypeScript, ES6+, HTML, CSS, OOP) Tj ET
+BT /F2 9.10 Tf 0.080 0.110 0.100 rg 1 0 0 1 46.00 262.20 Tm (Front-End \(Frameworks & Libraries\):) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 222.58 262.20 Tm (React, Next.js, Tailwind CSS, Shadcn UI, Spring \(Java\)) Tj ET
+BT /F2 9.10 Tf 0.080 0.110 0.100 rg 1 0 0 1 46.00 249.60 Tm (Front-End \(Database\):) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 153.15 249.60 Tm (Prisma ORM, Neon DB) Tj ET
+BT /F2 9.10 Tf 0.080 0.110 0.100 rg 1 0 0 1 46.00 237.00 Tm (Front-End \(UI/UX & Tools\):) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 177.95 237.00 Tm (Figma, Responsive Design, Component-Based Architecture) Tj ET
+BT /F2 9.10 Tf 0.080 0.110 0.100 rg 1 0 0 1 46.00 224.40 Tm (Front-End \(Testing & DevTools\):) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 202.74 224.40 Tm (Chrome DevTools, React Testing Library) Tj ET
+BT /F2 9.10 Tf 0.080 0.110 0.100 rg 1 0 0 1 46.00 211.80 Tm (Back-End \(Programming\):) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 163.07 211.80 Tm (JavaScript, TypeScript, Java, C++) Tj ET
+BT /F2 9.10 Tf 0.080 0.110 0.100 rg 1 0 0 1 46.00 199.20 Tm (Back-End \(Frameworks\):) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 158.11 199.20 Tm (Node.js, NestJS, Spring \(Spring Boot\)) Tj ET
+BT /F2 9.10 Tf 0.080 0.110 0.100 rg 1 0 0 1 46.00 186.60 Tm (Back-End \(Database\):) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 148.19 186.60 Tm (MongoDB, NeonDB, PostgreSQL, DBMS) Tj ET
+BT /F2 9.10 Tf 0.080 0.110 0.100 rg 1 0 0 1 46.00 174.00 Tm (Version Control:) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 128.35 174.00 Tm (Git, GitHub \(Collaborative development\)) Tj ET
+BT /F2 9.10 Tf 0.080 0.110 0.100 rg 1 0 0 1 46.00 161.40 Tm (Communication:) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 118.43 161.40 Tm (Strong written and visual communication, presenting design rationale clearly.) Tj ET
+BT /F2 10.50 Tf 0.090 0.320 0.220 rg 1 0 0 1 46.00 140.80 Tm (PROJECTS) Tj ET
+q 0.65 w 0.760 0.820 0.790 RG 46.00 136.30 m 566.00 136.30 l S Q
+BT /F2 10.00 Tf 0.060 0.090 0.080 rg 1 0 0 1 46.00 123.30 Tm (DevReview-AI \(AI Code Review System from GitHub\)) Tj ET
+BT /F3 9.00 Tf 0.320 0.360 0.340 rg 1 0 0 1 482.57 123.30 Tm (Full-Stack Project) Tj ET
+BT /F1 8.90 Tf 0.080 0.320 0.220 rg 1 0 0 1 46.00 110.30 Tm (Live Preview: https://codecatch.dev) Tj ET
+BT /F1 8.90 Tf 0.550 0.580 0.570 rg 1 0 0 1 218.42 110.30 Tm (|) Tj ET
+BT /F1 8.90 Tf 0.080 0.320 0.220 rg 1 0 0 1 230.42 110.30 Tm (GitHub: https://github.com/m07amed25/DevReview-AI) Tj ET
+BT /F2 9.10 Tf 0.090 0.320 0.220 rg 1 0 0 1 48.00 97.30 Tm (-) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 97.30 Tm (Developed a full-stack code review platform using Next.js, TypeScript, and Prisma, enabling collaborative) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 84.70 Tm (code analysis and feedback workflows.) Tj ET
+BT /F2 9.10 Tf 0.090 0.320 0.220 rg 1 0 0 1 48.00 72.10 Tm (-) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 72.10 Tm (Integrated authentication, team management, and GitHub repository connectivity for seamless user onboarding) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 59.50 Tm (and secure access control.) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Annot /Subtype /Link /Rect [46.00 711.00 142.70 723.50] /Border [0 0 0] /A << /S /URI /URI (tel:+201068145227) >> >>
+endobj
+8 0 obj
+<< /Type /Annot /Subtype /Link /Rect [162.70 711.00 310.38 723.50] /Border [0 0 0] /A << /S /URI /URI (mailto:m07hamedreda25@gmail.com) >> >>
+endobj
+9 0 obj
+<< /Type /Annot /Subtype /Link /Rect [46.00 698.00 244.67 710.50] /Border [0 0 0] /A << /S /URI /URI (https://www.linkedin.com/in/mohamed-reda-ali) >> >>
+endobj
+10 0 obj
+<< /Type /Annot /Subtype /Link /Rect [264.67 698.00 398.45 710.50] /Border [0 0 0] /A << /S /URI /URI (https://github.com/m07amed25/) >> >>
+endobj
+11 0 obj
+<< /Type /Annot /Subtype /Link /Rect [46.00 108.30 210.42 120.70] /Border [0 0 0] /A << /S /URI /URI (https://codecatch.dev) >> >>
+endobj
+12 0 obj
+<< /Type /Annot /Subtype /Link /Rect [230.42 108.30 459.01 120.70] /Border [0 0 0] /A << /S /URI /URI (https://github.com/m07amed25/DevReview-AI) >> >>
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R /Annots [7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R] >>
+endobj
+14 0 obj
+<< /Length 3363 >>
+stream
+BT /F2 9.10 Tf 0.090 0.320 0.220 rg 1 0 0 1 48.00 746.00 Tm (-) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 746.00 Tm (Implemented real-time features such as collaborative review sessions and notifications using Pusher and) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 733.40 Tm (Inngest event-driven architecture.) Tj ET
+BT /F2 10.00 Tf 0.060 0.090 0.080 rg 1 0 0 1 46.00 714.80 Tm (Rawad) Tj ET
+BT /F3 9.00 Tf 0.320 0.360 0.340 rg 1 0 0 1 482.57 714.80 Tm (Full-Stack Project) Tj ET
+BT /F1 8.90 Tf 0.080 0.320 0.220 rg 1 0 0 1 46.00 701.80 Tm (Live Preview: https://rawad-mu.vercel.app) Tj ET
+BT /F1 8.90 Tf 0.550 0.580 0.570 rg 1 0 0 1 245.92 701.80 Tm (|) Tj ET
+BT /F1 8.90 Tf 0.080 0.320 0.220 rg 1 0 0 1 257.92 701.80 Tm (GitHub: https://github.com/m07amed25/rawad) Tj ET
+BT /F2 9.10 Tf 0.090 0.320 0.220 rg 1 0 0 1 48.00 688.80 Tm (-) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 688.80 Tm (Developed a full-stack web app using Next.js and TypeScript with role-based dashboards for students and) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 676.20 Tm (teachers.) Tj ET
+BT /F2 9.10 Tf 0.090 0.320 0.220 rg 1 0 0 1 48.00 663.60 Tm (-) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 663.60 Tm (Implemented secure authentication, onboarding, and profile management workflows.) Tj ET
+BT /F2 9.10 Tf 0.090 0.320 0.220 rg 1 0 0 1 48.00 651.00 Tm (-) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 651.00 Tm (Built exam management features: creation, grading, proctoring, and real-time results.) Tj ET
+BT /F2 9.10 Tf 0.090 0.320 0.220 rg 1 0 0 1 48.00 638.40 Tm (-) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 638.40 Tm (Utilized Prisma ORM for efficient and reliable database operations.) Tj ET
+BT /F2 9.10 Tf 0.090 0.320 0.220 rg 1 0 0 1 48.00 625.80 Tm (-) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 625.80 Tm (Designed and maintained reusable, responsive UI components for a modern user experience.) Tj ET
+BT /F2 10.50 Tf 0.090 0.320 0.220 rg 1 0 0 1 46.00 605.20 Tm (EXTRACURRICULAR ACTIVITIES) Tj ET
+q 0.65 w 0.760 0.820 0.790 RG 46.00 600.70 m 566.00 600.70 l S Q
+BT /F2 10.00 Tf 0.060 0.090 0.080 rg 1 0 0 1 46.00 587.70 Tm (Mega Team MU - Member) Tj ET
+BT /F3 9.00 Tf 0.320 0.360 0.340 rg 1 0 0 1 482.57 587.70 Tm (2022 - March, 2025) Tj ET
+BT /F2 10.00 Tf 0.060 0.090 0.080 rg 1 0 0 1 46.00 574.70 Tm (CAT Reloaded MU - Member) Tj ET
+BT /F3 9.00 Tf 0.320 0.360 0.340 rg 1 0 0 1 477.94 574.70 Tm (2025 - Feb, Present) Tj ET
+BT /F2 10.50 Tf 0.090 0.320 0.220 rg 1 0 0 1 46.00 555.70 Tm (PERSONAL SKILLS) Tj ET
+q 0.65 w 0.760 0.820 0.790 RG 46.00 551.20 m 566.00 551.20 l S Q
+BT /F2 9.10 Tf 0.090 0.320 0.220 rg 1 0 0 1 48.00 538.20 Tm (-) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 538.20 Tm (Communication Skills \(Mega Team MU\)) Tj ET
+BT /F2 9.10 Tf 0.090 0.320 0.220 rg 1 0 0 1 48.00 525.60 Tm (-) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 525.60 Tm (Teamwork \(Mega Team MU\)) Tj ET
+BT /F2 9.10 Tf 0.090 0.320 0.220 rg 1 0 0 1 48.00 513.00 Tm (-) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 513.00 Tm (Leadership \(Mega Team MU\)) Tj ET
+BT /F2 9.10 Tf 0.090 0.320 0.220 rg 1 0 0 1 48.00 500.40 Tm (-) Tj ET
+BT /F1 9.10 Tf 0.120 0.140 0.130 rg 1 0 0 1 58.00 500.40 Tm (Video Editing \(Mega Team MU - CAT Reloaded MU\)) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Annot /Subtype /Link /Rect [46.00 699.80 237.92 712.20] /Border [0 0 0] /A << /S /URI /URI (https://rawad-mu.vercel.app) >> >>
+endobj
+16 0 obj
+<< /Type /Annot /Subtype /Link /Rect [257.92 699.80 454.43 712.20] /Border [0 0 0] /A << /S /URI /URI (https://github.com/m07amed25/rawad) >> >>
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 14 0 R /Annots [15 0 R 16 0 R] >>
+endobj
+18 0 obj
+<< /Title (Mohamed Reda Ali - Curriculum Vitae) /Author (Mohamed Reda Ali) /Subject (Front-End and Full-Stack Developer CV) /Creator (scripts/generate-cv-pdf.py) >>
+endobj
+xref
+0 19
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000129 00000 n 
+0000000226 00000 n 
+0000000328 00000 n 
+0000000433 00000 n 
+0000009876 00000 n 
+0000010018 00000 n 
+0000010175 00000 n 
+0000010344 00000 n 
+0000010500 00000 n 
+0000010647 00000 n 
+0000010815 00000 n 
+0000011011 00000 n 
+0000014426 00000 n 
+0000014579 00000 n 
+0000014740 00000 n 
+0000014912 00000 n 
+trailer
+<< /Size 19 /Root 1 0 R /Info 18 0 R >>
+startxref
+15093
+%%EOF

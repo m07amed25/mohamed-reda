@@ -13,11 +13,11 @@ description: "Dependency-ordered implementation tasks for Downloadable CV Sectio
 
 **Purpose**: Create the typed CV data module and the required shadcn/ui component primitives (reusing existing `Button` and installed `radix-ui` / `class-variance-authority` packages with zero new npm dependencies).
 
-- [ ] T001 Create strongly typed CV data module with full verbatim content from `request.md` (normalizing `Dakhlyia – Mansoura`) in `src/data/cv.ts` (`FR-002`, `FR-012`)
-- [ ] T002 [P] Create shadcn/ui `Card` primitives (`Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`) in `src/components/ui/card.tsx` (`FR-005`)
-- [ ] T003 [P] Create shadcn/ui `Badge` primitive with internal `cva` variants (react-refresh compliant) in `src/components/ui/badge.tsx` (`FR-005`)
-- [ ] T004 [P] Create shadcn/ui `Separator` primitive using `radix-ui` in `src/components/ui/separator.tsx` (`FR-005`, `FR-012`)
-- [ ] T005 [P] Create shadcn/ui `Tabs` primitives (`Tabs`, `TabsList`, `TabsTrigger`, `TabsContent`) using `radix-ui` in `src/components/ui/tabs.tsx` (`FR-005`, `FR-012`)
+- [X] T001 Create strongly typed CV data module with full verbatim content from `request.md` (normalizing `Dakhlyia – Mansoura`) in `src/data/cv.ts` (`FR-002`, `FR-012`)
+- [X] T002 [P] Create shadcn/ui `Card` primitives (`Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`) in `src/components/ui/card.tsx` (`FR-005`)
+- [X] T003 [P] Create shadcn/ui `Badge` primitive with internal `cva` variants (react-refresh compliant) in `src/components/ui/badge.tsx` (`FR-005`)
+- [X] T004 [P] Create shadcn/ui `Separator` primitive using `radix-ui` in `src/components/ui/separator.tsx` (`FR-005`, `FR-012`)
+- [X] T005 [P] Create shadcn/ui `Tabs` primitives (`Tabs`, `TabsList`, `TabsTrigger`, `TabsContent`) using `radix-ui` in `src/components/ui/tabs.tsx` (`FR-005`, `FR-012`)
 
 **Checkpoint**: All shadcn/ui primitives and `src/data/cv.ts` compile cleanly under `tsc -b`.
 
@@ -29,8 +29,8 @@ description: "Dependency-ordered implementation tasks for Downloadable CV Sectio
 
 **Independent Test**: Run `python scripts/generate-cv-pdf.py`, confirm `public/Mohamed-Reda-Ali-CV.pdf` is created, valid PDF 1.4 (`%PDF-1.4` ... `xref` ... `%%EOF`), < 100 KB, and contains selectable text for all CV sections.
 
-- [ ] T006 [US1] Create zero-dependency Python 3 ATS PDF 1.4 generator script in `scripts/generate-cv-pdf.py` covering Header/Contact, Summary, Experience (Omnexa), Education (Mansoura University), Technical Skills, Projects (DevReview-AI, Rawad), Extracurricular Activities, and Personal Skills with clickable URI link annotations (`FR-003`)
-- [ ] T007 [US1] Execute `scripts/generate-cv-pdf.py` to generate `public/Mohamed-Reda-Ali-CV.pdf` and verify output file validity and readability (`FR-003`)
+- [X] T006 [US1] Create zero-dependency Python 3 ATS PDF 1.4 generator script in `scripts/generate-cv-pdf.py` covering Header/Contact, Summary, Experience (Omnexa), Education (Mansoura University), Technical Skills, Projects (DevReview-AI, Rawad), Extracurricular Activities, and Personal Skills with clickable URI link annotations (`FR-003`)
+- [X] T007 [US1] Execute `scripts/generate-cv-pdf.py` to generate `public/Mohamed-Reda-Ali-CV.pdf` and verify output file validity and readability (`FR-003`)
 
 **Checkpoint**: `public/Mohamed-Reda-Ali-CV.pdf` exists and is downloadable at `/Mohamed-Reda-Ali-CV.pdf`.
 
@@ -42,7 +42,7 @@ description: "Dependency-ordered implementation tasks for Downloadable CV Sectio
 
 **Independent Test**: Render `CvSection` on the homepage, verify all CV sections render accurately across the 3 tabs and sticky profile card, verify Download/Open PDF links, and verify keyboard navigation + responsive layout at 375px, 768px, and 1440px.
 
-- [ ] T008 [US2] [US4] Implement `src/components/cv/CvSection.tsx` with:
+- [X] T008 [US2] [US4] Implement `src/components/cv/CvSection.tsx` with:
   - `<section id="cv" aria-labelledby="cv-heading" tabIndex={-1}>` and `useLayoutEffect` `#cv` hash scroll handling (`FR-001`, `FR-007`)
   - Editorial two-column layout (`bg-[#090e0c]` + `.dark` shadcn token scope, `green-200` accents) (`FR-008`)
   - Persistent profile/summary `Card` with clickable contact links (`mailto:`, `tel:`, LinkedIn, GitHub) and shadcn `<Button asChild>` actions for **Download CV** (`download="Mohamed-Reda-Ali-CV.pdf"`) and **Open PDF** (`target="_blank" rel="noopener noreferrer"`) (`FR-004`, `FR-006`)
@@ -58,9 +58,9 @@ description: "Dependency-ordered implementation tasks for Downloadable CV Sectio
 
 **Independent Test**: Open the navigation menu to see `04 CV` (`#cv`) and `05 Contact` (`#contact`), click `CV` to scroll smoothly to `#cv`, and verify `#cv` is also linked in the footer.
 
-- [ ] T009 [US3] Mount `<CvSection />` between `<Philosophy />` and `<Bookademo3 />` in `src/pages/Index.tsx` (`FR-001`)
-- [ ] T010 [P] [US3] Add `{ label: "CV", href: "#cv", number: "04" }` and update Contact to `"05"` in `src/components/Navbar.tsx` (`FR-007`)
-- [ ] T011 [P] [US3] Add `{ label: "CV", href: "#cv" }` to `pageLinks` in `src/components/ui/footer.tsx` (`FR-007`)
+- [X] T009 [US3] Mount `<CvSection />` between `<Philosophy />` and `<Bookademo3 />` in `src/pages/Index.tsx` (`FR-001`)
+- [X] T010 [P] [US3] Add `{ label: "CV", href: "#cv", number: "04" }` and update Contact to `"05"` in `src/components/Navbar.tsx` (`FR-007`)
+- [X] T011 [P] [US3] Add `{ label: "CV", href: "#cv" }` to `pageLinks` in `src/components/ui/footer.tsx` (`FR-007`)
 
 **Checkpoint**: Visitors can reach `#cv` from the navbar, footer, or direct `/#cv` URL.
 
@@ -70,8 +70,8 @@ description: "Dependency-ordered implementation tasks for Downloadable CV Sectio
 
 **Purpose**: Add comprehensive automated tests covering data integrity, UI/accessibility/navigation invariants, and PDF binary/text integrity, then verify lint, tests, and production build.
 
-- [ ] T012 Create `tests/cv.test.ts` testing `src/data/cv.ts` completeness and safe URL schemes, `CvSection.tsx` / `Index.tsx` / `Navbar.tsx` / `footer.tsx` integration & accessibility invariants, and `public/Mohamed-Reda-Ali-CV.pdf` PDF 1.4 structure + ATS text presence (`FR-010`)
-- [ ] T013 Run `npm test`, `npm run lint`, and `npm run build` to verify zero test failures, zero ESLint errors/warnings, and a clean TypeScript + Vite production build (`FR-011`, `FR-012`)
+- [X] T012 Create `tests/cv.test.ts` testing `src/data/cv.ts` completeness and safe URL schemes, `CvSection.tsx` / `Index.tsx` / `Navbar.tsx` / `footer.tsx` integration & accessibility invariants, and `public/Mohamed-Reda-Ali-CV.pdf` PDF 1.4 structure + ATS text presence (`FR-010`)
+- [X] T013 Run `npm test`, `npm run lint`, and `npm run build` to verify zero test failures, zero ESLint errors/warnings, and a clean TypeScript + Vite production build (`FR-011`, `FR-012`)
 
 ---
 

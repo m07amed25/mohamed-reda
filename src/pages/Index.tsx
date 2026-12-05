@@ -1,4 +1,5 @@
 import About from "@/components/about/About";
+import CvSection from "@/components/cv/CvSection";
 import { BrandLogo } from "@/components/hero/brand-logo";
 import { CursorFollower } from "@/components/hero/cursor-follower";
 import { Hero } from "@/components/hero/hero";
@@ -28,6 +29,7 @@ const Index = () => (
       <SelectedWork />
     </div>
     <Philosophy />
+    <CvSection />
     <Bookademo3 />
     <Footer />
   </div>
