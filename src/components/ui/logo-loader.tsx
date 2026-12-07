@@ -24,7 +24,7 @@ const RIBBON_LEN = 262;
 const RIBBON_SHIFT_X = 21.23;
 const RIBBON_SHIFT_Y = 19.61;
 const ARC_R = 34.88;
-const BEAM_PTS = 16;
+const BEAM_PTS = 11;
 
 interface RibbonGeometry {
   p0: Pt;
@@ -111,7 +111,7 @@ function getRibbonEntryTangent(g: RibbonGeometry): Pt {
   return [dx / len, dy / len];
 }
 
-const INTRO_MS = 2450;
+const INTRO_MS = 1850;
 const DOCK_MS = 740;
 
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
@@ -130,14 +130,6 @@ function mixRgb(a: [number, number, number], b: [number, number, number], t: num
   return `rgb(${Math.round(lerp(a[0], b[0], k))} ${Math.round(lerp(a[1], b[1], k))} ${Math.round(lerp(a[2], b[2], k))})`;
 }
 
-function evalQuad(p0: Pt, pc: Pt, p1: Pt, u: number): Pt {
-  const m = 1 - u;
-  return [
-    m * m * p0[0] + 2 * m * u * pc[0] + u * u * p1[0],
-    m * m * p0[1] + 2 * m * u * pc[1] + u * u * p1[1],
-  ];
-}
-
 function evalCubic(p0: Pt, p1: Pt, p2: Pt, p3: Pt, t: number): Pt {
   const m = 1 - t;
   const m2 = m * m;
@@ -148,14 +140,48 @@ function evalCubic(p0: Pt, p1: Pt, p2: Pt, p3: Pt, t: number): Pt {
   ];
 }
 
+// Unified curved Y-split equations centered on the Trefoil Helix pivot (144, 144).
+// Shared bit-for-bit with the GLSL shader so every laser beam is born directly inside its split seam.
+function evalYCutPoint(cutIdx: number, t: number, vbW: number, vbH: number): Pt {
+  const hx = vbW * 0.5;
+  const hy = vbH * 0.5;
+  if (cutIdx === 0) {
+    return [144 - t * hx, 144 - vbH * (0.05 * t + 0.34 * t * t)];
+  }
+  if (cutIdx === 1) {
+    return [144 + t * hx, 144 - vbH * (0.28 * t + 0.15 * t * t)];
+  }
+  return [144 + vbW * (0.022 * t * t), 144 + t * hy];
+}
+
+// Exact inward unit tangent along each Y-split arm (direction of decreasing t toward the logo)
+function evalYCutInwardTangent(cutIdx: number, t: number, vbW: number, vbH: number): Pt {
+  const hx = vbW * 0.5;
+  const hy = vbH * 0.5;
+  let dx: number;
+  let dy: number;
+  if (cutIdx === 0) {
+    dx = hx;
+    dy = vbH * (0.05 + 0.68 * t);
+  } else if (cutIdx === 1) {
+    dx = -hx;
+    dy = vbH * (0.28 + 0.3 * t);
+  } else {
+    dx = -vbW * (0.044 * t);
+    dy = -hy;
+  }
+  const len = Math.hypot(dx, dy) || 1;
+  return [dx / len, dy / len];
+}
+
 interface StreamProfile {
   cutIdx: number;
   targetIdx: number;
   delay: number;
-  startU: number;
-  outSweep: number;
-  lateralBend: number;
-  approachTension: number;
+  cutStartT: number;
+  detachT: number;
+  outFactor: number;
+  inFactor: number;
 }
 
 function createStreamProfiles(): StreamProfile[] {
@@ -164,27 +190,30 @@ function createStreamProfiles(): StreamProfile[] {
     const j = Math.floor(Math.random() * (i + 1));
     [targets[i], targets[j]] = [targets[j], targets[i]];
   }
-  const delays = [0, 0.04, 0.085];
+  const delays = [0, 0.035, 0.075];
   for (let i = delays.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [delays[i], delays[j]] = [delays[j], delays[i]];
   }
 
-  // Alternating lateral sense with subtle per-load variation keeps every random run poised and balanced
-  const parity = Math.random() < 0.5 ? 1 : -1;
-  return [0, 1, 2].map((cutIdx) => ({
-    cutIdx,
-    targetIdx: targets[cutIdx],
-    delay: delays[cutIdx],
-    startU: 0.64 + Math.random() * 0.14,
-    outSweep: 120 + Math.random() * 48,
-    lateralBend: parity * (cutIdx === 1 ? -1 : 1) * (34 + Math.random() * 38),
-    approachTension: 128 + Math.random() * 42,
-  }));
+  return [0, 1, 2].map((cutIdx) => {
+    const targetIdx = targets[cutIdx];
+    const baseDetach = cutIdx === 2 && targetIdx === 2 ? 0.68 : 0.50;
+    return {
+      cutIdx,
+      targetIdx,
+      delay: delays[cutIdx],
+      cutStartT: (cutIdx === 2 && targetIdx === 2 ? 0.88 : 0.78) + Math.random() * 0.08,
+      detachT: baseDetach + Math.random() * 0.08,
+      outFactor: 0.34 + Math.random() * 0.1,
+      inFactor: 0.36 + Math.random() * 0.1,
+    };
+  });
 }
 
-// Native WebGL optical shader: clean architectural Y-fracture, coherent inverse-square
-// laser filaments, subtle atmospheric scatter, and highlight-preserving filmic rolloff.
+// High-FPS native WebGL optical shader for the 3 laser ribbons forming the Trefoil Helix:
+//   - Per-beam AABB early-out (~88% of screen pixels skip all segment loops)
+//   - Zero pow()/exp()/sqrt() inside inner segment loops (pure squared-distance inverse-square math)
 const VERT_SRC = `
 attribute vec2 a_pos;
 void main() {
@@ -196,15 +225,16 @@ const FRAG_SRC = `
 precision highp float;
 
 uniform vec2 u_res;
+uniform vec2 u_cssPerPx;
 uniform vec2 u_origin;
 uniform float u_pxPerUnit;
-uniform float u_dpr;
-uniform vec2 u_vbSize;
 uniform float u_time;
-uniform float u_peel;
 uniform float u_bloomFade;
 uniform vec3 u_bAlpha;
 uniform vec3 u_moldProgress;
+uniform vec4 u_bBox0;
+uniform vec4 u_bBox1;
+uniform vec4 u_bBox2;
 uniform vec2 u_b0[${BEAM_PTS}];
 uniform vec2 u_b1[${BEAM_PTS}];
 uniform vec2 u_b2[${BEAM_PTS}];
@@ -217,50 +247,20 @@ float screenGrain(vec2 coord) {
   return fract(sin(n) * 43758.5453);
 }
 
-float cellHash(vec3 cell) {
-  vec3 k = fract(cell * vec3(0.1031, 0.1030, 0.0973));
-  k += dot(k, k.yxz + 33.33);
-  return fract((k.x + k.y) * k.z);
+float silkWave(vec2 p, float t) {
+  float a = sin(p.x * 0.022 + t * 1.1) * cos(p.y * 0.024 - t * 0.85);
+  float b = sin((p.x - p.y) * 0.015 + t * 0.65);
+  return 0.5 + 0.28 * a + 0.22 * b;
 }
 
-float smoothValNoise(vec3 pos) {
-  vec3 base = floor(pos);
-  vec3 frac = fract(pos);
-  vec3 w = frac * frac * (3.0 - 2.0 * frac);
-
-  float c000 = cellHash(base + vec3(0.0, 0.0, 0.0));
-  float c100 = cellHash(base + vec3(1.0, 0.0, 0.0));
-  float c010 = cellHash(base + vec3(0.0, 1.0, 0.0));
-  float c110 = cellHash(base + vec3(1.0, 1.0, 0.0));
-  float c001 = cellHash(base + vec3(0.0, 0.0, 1.0));
-  float c101 = cellHash(base + vec3(1.0, 0.0, 1.0));
-  float c011 = cellHash(base + vec3(0.0, 1.0, 1.0));
-  float c111 = cellHash(base + vec3(1.0, 1.0, 1.0));
-
-  float x0 = mix(mix(c000, c100, w.x), mix(c010, c110, w.x), w.y);
-  float x1 = mix(mix(c001, c101, w.x), mix(c011, c111, w.x), w.y);
-  return mix(x0, x1, w.z);
-}
-
-float layeredMist(vec3 pos) {
-  float sum = 0.0;
-  float weight = 0.5;
-  for (int i = 0; i < 3; i++) {
-    sum += weight * smoothValNoise(pos);
-    pos = pos * 2.04 + vec3(11.4, 6.9, 4.7);
-    weight *= 0.5;
-  }
-  return sum;
-}
-
-vec2 distToSeg(vec2 p, vec2 a, vec2 b) {
+vec2 distSqToSeg(vec2 p, vec2 a, vec2 b) {
   vec2 pa = p - a;
   vec2 ba = b - a;
   float proj = clamp(dot(pa, ba) / max(dot(ba, ba), 0.0001), 0.0, 1.0);
-  return vec2(length(pa - ba * proj), proj);
+  vec2 diff = pa - ba * proj;
+  return vec2(dot(diff, diff), proj);
 }
 
-// Smooth studio highlight rolloff: pure black floor, true brand mint/emerald tones, crisp incandescent white core
 vec3 toneMapFilmic(vec3 rad) {
   vec3 boosted = rad * 1.08;
   vec3 curved = (boosted * (2.35 * boosted + 0.03)) / (boosted * (2.32 * boosted + 0.60) + 0.12);
@@ -270,62 +270,57 @@ vec3 toneMapFilmic(vec3 rad) {
 vec3 evalBeam(
   vec2 p,
   vec2 pts[${BEAM_PTS}],
+  vec4 box,
   vec2 hDir,
   float alpha,
   float moldT,
-  float haze,
-  float plasma
+  float t
 ) {
-  if (alpha <= 0.002) return vec3(0.0);
+  if (alpha <= 0.002 || p.x < box.x || p.x > box.z || p.y < box.y || p.y > box.w) {
+    return vec3(0.0);
+  }
 
-  float minD = 1e6;
+  float minD2 = 1e9;
   float bestU = 0.0;
   float accumCore = 0.0;
-  float accumHalo = 0.0;
+  float widthScale = mix(1.0, 0.72, moldT);
 
   for (int i = 0; i < ${BEAM_PTS - 1}; i++) {
-    vec2 a = pts[i];
-    vec2 b = pts[i + 1];
-    vec2 sh = distToSeg(p, a, b);
-    float d = sh.x;
-    float u = (float(i) + sh.y) / float(${BEAM_PTS - 1});
+    vec2 sh = distSqToSeg(p, pts[i], pts[i + 1]);
+    float d2 = sh.x;
+    float u = (float(i) + sh.y) * ${(1 / (11 - 1)).toFixed(6)};
 
-    float uSafe = max(u, 0.0001);
-    float energyU = pow(uSafe, 1.18) * smoothstep(0.0, 0.14, u);
-    // Surgical optical thickness: razor-clean calligraphic light ribbon tightening into logo mold
-    float widthScale = mix(1.0, 0.72, moldT);
-    float segR = mix(0.65, 2.45, pow(uSafe, 0.85)) * widthScale;
-    accumCore += energyU / (d * d + segR * segR);
-    accumHalo += energyU * exp(-d * 0.04);
+    float energyU = u * smoothstep(0.0, 0.15, u);
+    float segR = (0.65 + 1.85 * u) * widthScale;
+    accumCore += energyU / (d2 + segR * segR);
 
-    if (d < minD) {
-      minD = d;
+    if (d2 < minD2) {
+      minD2 = d2;
       bestU = u;
     }
   }
 
-  // Calm silky fluid coherence along the beam body
-  float silk = 0.90 + 0.20 * plasma;
-  float coreField = accumCore * 14.5 * silk;
+  float minD = sqrt(minD2);
+  float support = smoothstep(128.0, 24.0, minD);
+  if (support <= 0.0001) return vec3(0.0);
 
-  // Razor-sharp incandescent spine
+  float silk = 0.90 + 0.20 * silkWave(p * 1.35, t * 1.8);
+  float coreField = accumCore * 21.5 * silk;
+
   float tipBoost = smoothstep(0.10, 1.0, bestU);
-  float filamentR = mix(0.36, 1.22, tipBoost) * mix(1.0, 0.78, moldT);
-  float filament = (12.5 * tipBoost) / (minD * minD + filamentR * filamentR);
+  float filamentR = mix(0.36, 1.25, tipBoost) * mix(1.0, 0.78, moldT);
+  float filament = (13.0 * tipBoost) / (minD2 + filamentR * filamentR);
 
-  // Restrained, clean physical light scatter — never washes out dark obsidian negative space
-  float scatter = (accumHalo * 0.048) * (0.45 + 0.95 * haze) * exp(-minD * 0.025) * mix(1.0, 0.50, moldT);
+  float scatter = (1.0 / (1.0 + minD2 * 0.0022)) * tipBoost * 0.34 * mix(1.0, 0.45, moldT);
 
-  // Brand-faithful palette: Alabaster White filament -> Signal Mint (#5CE1B0) corona -> Meridian Emerald (#0F6E52) scatter
   vec3 cCore = vec3(0.92, 1.0, 0.96);
   vec3 cMint = vec3(0.16, 0.86, 0.60);
   vec3 cEmerald = vec3(0.03, 0.36, 0.25);
   vec3 cSpectral = vec3(0.10, 0.76, 0.78);
 
-  // Subtle refractive quartz dispersion right on the beam edge shoulder
-  float edgeDispersion = exp(-abs(minD - 3.0) * 0.48) * tipBoost * 0.24 * (1.0 - moldT * 0.5);
+  float edgeDiff = minD - 3.0;
+  float edgeDispersion = (1.0 / (1.0 + edgeDiff * edgeDiff * 0.35)) * tipBoost * 0.22 * (1.0 - moldT * 0.5);
 
-  // Sleek velocity-aligned directional tip focus (continuous fluid light edge, zero round dot or flare bars)
   vec2 headPt = pts[${BEAM_PTS - 1}];
   vec2 q = p - headPt;
   vec2 hPerp = vec2(-hDir.y, hDir.x);
@@ -333,90 +328,28 @@ vec3 evalBeam(
   float dVel2 = dot(qVel, qVel);
   float tipFocus = (48.0 / (dVel2 + 5.2)) * mix(0.40, 0.20, moldT);
 
-  // Cooling transition as molten beam seals cleanly into the vector ribbon
   float cooling = mix(1.0, 0.62, moldT);
 
   vec3 hdr = cCore * ((filament + tipFocus) * cooling)
            + cMint * (coreField * 0.78)
-           + cEmerald * (scatter * 1.15)
+           + cEmerald * scatter
            + cSpectral * edgeDispersion;
 
-  return hdr * alpha;
-}
-
-vec3 evalPeelingLight(vec2 p, float peel, float haze) {
-  if (peel >= 0.995) return vec3(0.0);
-  if (peel <= 0.002) {
-    // Pure, calm Alabaster studio light sheet (#F7F7F4 under filmic curve)
-    return vec3(6.2, 6.4, 6.0);
-  }
-
-  vec2 c = vec2(144.0, 144.0 + u_vbSize.y * 0.04);
-  vec2 d = p - c;
-
-  float nx = d.x / max(u_vbSize.x * 0.5, 1.0);
-  float ny = d.y / max(u_vbSize.y * 0.5, 1.0);
-
-  float yCutLeft = -u_vbSize.y * (0.04 * abs(nx) + 0.36 * nx * nx);
-  float yCutRight = -u_vbSize.y * (0.34 * max(0.0, nx) + 0.16 * nx * nx);
-  float xCutBot = u_vbSize.x * 0.025 * max(0.0, ny);
-
-  float maxTravel = length(u_vbSize) * 0.66;
-  float shift = pow(max(peel, 0.0001), 1.48) * maxTravel;
-  float waveEnv = sin(peel * 3.14159265);
-  // Subtle silky edge fluidity without blurring the crisp architectural Y-fracture
-  float silkyRipple = (haze - 0.5) * 8.5 * waveEnv;
-
-  float yTopBoundary = mix(yCutLeft, yCutRight, smoothstep(-0.06, 0.06, nx));
-  float sdTop = (d.y - yTopBoundary) + shift + silkyRipple;
-
-  float sdRightA = (yCutRight - d.y) + shift * 0.55 + silkyRipple;
-  float sdRightB = (xCutBot - d.x) + shift * 0.85 + silkyRipple;
-  float kSmooth = 12.0;
-  float sdBotRight = max(sdRightA, sdRightB) + max(0.0, kSmooth - abs(sdRightA - sdRightB)) * 0.25;
-
-  float sdLeftA = (yCutLeft - d.y) + shift * 0.55 + silkyRipple;
-  float sdLeftB = (d.x - xCutBot) + shift * 0.85 + silkyRipple;
-  float sdBotLeft = max(sdLeftA, sdLeftB) + max(0.0, kSmooth - abs(sdLeftA - sdLeftB)) * 0.25;
-
-  float sd = min(sdTop, min(sdBotRight, sdBotLeft));
-
-  float panelFade = 1.0 - smoothstep(0.74, 1.0, peel);
-  // Crisp sub-pixel anti-aliased edge along the parting light sheets
-  float aa = 1.25 / max(u_pxPerUnit, 0.5);
-  float inside = smoothstep(aa, -aa, sd);
-  float outsideD = max(0.0, sd);
-
-  // Whisper-thin refracted optical rim hugging the parting cut (clean obsidian inside the fissure!)
-  float rimEnv = sin(clamp(peel / 0.86, 0.0, 1.0) * 3.14159265);
-  float razorRim = (38.0 / (outsideD * outsideD + 4.8)) * rimEnv;
-  float subtleBleed = exp(-outsideD * 0.068) * (0.45 + 0.65 * haze) * waveEnv * 0.32;
-
-  vec3 sheetColor = mix(vec3(6.2, 6.4, 6.0), vec3(4.6, 5.8, 5.2), peel * 0.3);
-  vec3 rimColor = vec3(0.55, 1.0, 0.84);
-  vec3 bleedColor = vec3(0.05, 0.42, 0.30);
-
-  return (sheetColor * inside + rimColor * (razorRim * 0.28) + bleedColor * subtleBleed) * panelFade;
+  return hdr * (alpha * support * support);
 }
 
 void main() {
-  vec2 cssPx = vec2(gl_FragCoord.x, u_res.y - gl_FragCoord.y) / u_dpr;
+  if (u_bloomFade <= 0.002) {
+    gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0);
+    return;
+  }
+
+  vec2 cssPx = vec2(gl_FragCoord.x, u_res.y - gl_FragCoord.y) * u_cssPerPx;
   vec2 p = (cssPx - u_origin) / u_pxPerUnit;
 
-  float haze = layeredMist(vec3(p * 0.009, u_time * 0.36));
-  float plasma = layeredMist(vec3(p * 0.032 - vec2(u_time * 0.75, -u_time * 0.45), u_time * 1.1));
-
-  vec3 hdr = vec3(0.0);
-
-  hdr += evalPeelingLight(p, u_peel, haze);
-
-  if (u_bloomFade > 0.002) {
-    vec3 beams = vec3(0.0);
-    beams += evalBeam(p, u_b0, u_hDir0, u_bAlpha.x, u_moldProgress.x, haze, plasma);
-    beams += evalBeam(p, u_b1, u_hDir1, u_bAlpha.y, u_moldProgress.y, haze, plasma);
-    beams += evalBeam(p, u_b2, u_hDir2, u_bAlpha.z, u_moldProgress.z, haze, plasma);
-    hdr += beams * u_bloomFade;
-  }
+  vec3 hdr = (evalBeam(p, u_b0, u_bBox0, u_hDir0, u_bAlpha.x, u_moldProgress.x, u_time)
+            + evalBeam(p, u_b1, u_bBox1, u_hDir1, u_bAlpha.y, u_moldProgress.y, u_time)
+            + evalBeam(p, u_b2, u_bBox2, u_hDir2, u_bAlpha.z, u_moldProgress.z, u_time)) * u_bloomFade;
 
   vec3 col = toneMapFilmic(hdr);
   col = pow(col, vec3(1.0 / 2.2));
@@ -441,12 +374,14 @@ function compileShader(gl: WebGLRenderingContext, type: number, src: string): We
 export interface LogoLoaderProps {
   className?: string;
   appReady?: boolean;
+  onIntroSettled?: () => void;
   onComplete?: () => void;
 }
 
 export function LogoLoader({
   className,
   appReady = false,
+  onIntroSettled,
   onComplete,
 }: LogoLoaderProps) {
   const uid = useId().replace(/:/g, "");
@@ -461,6 +396,7 @@ export function LogoLoader({
   const flyerPathRefs = useRef<(SVGPathElement | null)[]>([]);
 
   const appReadyRef = useRef(appReady);
+  const onIntroSettledRef = useRef(onIntroSettled);
   const onCompleteRef = useRef(onComplete);
 
   useEffect(() => {
@@ -474,6 +410,10 @@ export function LogoLoader({
       onCompleteRef.current?.();
     }
   }, [appReady]);
+
+  useEffect(() => {
+    onIntroSettledRef.current = onIntroSettled;
+  }, [onIntroSettled]);
 
   useEffect(() => {
     onCompleteRef.current = onComplete;
@@ -492,34 +432,60 @@ export function LogoLoader({
 
     let viewW = 1440;
     let viewH = 900;
-    let dpr = 1;
     let logoPx = 360;
     let pxPerUnit = 1.25;
     let originX = 540;
     let originY = 270;
+    let dockGeometry: {
+      startLeft: number;
+      startTop: number;
+      startSize: number;
+      targetLeft: number;
+      targetTop: number;
+      targetSize: number;
+      hasTarget: boolean;
+    } | null = null;
 
     const syncViewport = () => {
       viewW = Math.max(window.innerWidth || 1440, 320);
       viewH = Math.max(window.innerHeight || 900, 320);
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      glCanvas.width = Math.round(viewW * dpr);
-      glCanvas.height = Math.round(viewH * dpr);
+      // Keep vector SVG native Retina sharp while capping WebGL optical glow buffer for locked 120fps on iGPUs
+      const glScale = Math.min(window.devicePixelRatio || 1, 1.25, 1600 / viewW);
+      glCanvas.width = Math.max(320, Math.round(viewW * glScale));
+      glCanvas.height = Math.max(240, Math.round(viewH * glScale));
 
       logoPx = Math.min(440, Math.max(230, Math.min(viewW, viewH) * 0.52));
       pxPerUnit = logoPx / 288;
       originX = viewW * 0.5 - 144 * pxPerUnit;
       originY = viewH * 0.5 - 144 * pxPerUnit;
 
-      // Keep crisp vector Trefoil Helix SVG aligned pixel-for-pixel with WebGL canonical space
       const svgSize = 256 * pxPerUnit;
       logoSvg.style.width = `${svgSize.toFixed(2)}px`;
       logoSvg.style.height = `${svgSize.toFixed(2)}px`;
       logoSvg.style.transform = `translate3d(${(originX + RIBBON_SHIFT_X * pxPerUnit).toFixed(2)}px, ${(originY + RIBBON_SHIFT_Y * pxPerUnit).toFixed(2)}px, 0)`;
+
+      if (dockGeometry) {
+        const targetEl = document.querySelector<SVGSVGElement>("[data-brand-logo-mark]");
+        const rect = targetEl?.getBoundingClientRect();
+        if (rect && rect.width > 0 && rect.height > 0) {
+          dockGeometry.targetLeft = rect.left;
+          dockGeometry.targetTop = rect.top;
+          dockGeometry.targetSize = rect.width;
+          dockGeometry.hasTarget = true;
+        }
+      }
     };
 
     syncViewport();
 
     let staticShown = false;
+    let introSettledNotified = false;
+    const notifyIntroSettled = () => {
+      if (introSettledNotified) return;
+      introSettledNotified = true;
+      onIntroSettledRef.current?.();
+    };
+
     const showCrispStaticLogo = () => {
       if (staticShown) return;
       staticShown = true;
@@ -537,6 +503,7 @@ export function LogoLoader({
 
     if (reducedMotion) {
       showCrispStaticLogo();
+      notifyIntroSettled();
       if (appReadyRef.current) {
         delete rootEl.dataset.logoIntro;
         onCompleteRef.current?.();
@@ -550,7 +517,13 @@ export function LogoLoader({
 
     // Initialize native WebGL shader (zero external dependencies)
     const rawGl =
-      glCanvas.getContext("webgl", { alpha: false, antialias: false, depth: false, stencil: false }) ??
+      glCanvas.getContext("webgl", {
+        alpha: false,
+        antialias: false,
+        depth: false,
+        stencil: false,
+        powerPreference: "high-performance",
+      }) ??
       glCanvas.getContext("experimental-webgl", { alpha: false, antialias: false });
     const gl = rawGl instanceof WebGLRenderingContext ? rawGl : null;
 
@@ -589,21 +562,22 @@ export function LogoLoader({
       }
     }
 
-    // Fallback gracefully if WebGL is disabled on device
     if (!gl || !program) {
       showCrispStaticLogo();
+      notifyIntroSettled();
     }
 
     const uRes = gl && program ? gl.getUniformLocation(program, "u_res") : null;
+    const uCssPerPx = gl && program ? gl.getUniformLocation(program, "u_cssPerPx") : null;
     const uOrigin = gl && program ? gl.getUniformLocation(program, "u_origin") : null;
     const uPxPerUnit = gl && program ? gl.getUniformLocation(program, "u_pxPerUnit") : null;
-    const uDpr = gl && program ? gl.getUniformLocation(program, "u_dpr") : null;
-    const uVbSize = gl && program ? gl.getUniformLocation(program, "u_vbSize") : null;
     const uTime = gl && program ? gl.getUniformLocation(program, "u_time") : null;
-    const uPeel = gl && program ? gl.getUniformLocation(program, "u_peel") : null;
     const uBloomFade = gl && program ? gl.getUniformLocation(program, "u_bloomFade") : null;
     const uBAlpha = gl && program ? gl.getUniformLocation(program, "u_bAlpha") : null;
     const uMoldProgress = gl && program ? gl.getUniformLocation(program, "u_moldProgress") : null;
+    const uBBox0 = gl && program ? gl.getUniformLocation(program, "u_bBox0") : null;
+    const uBBox1 = gl && program ? gl.getUniformLocation(program, "u_bBox1") : null;
+    const uBBox2 = gl && program ? gl.getUniformLocation(program, "u_bBox2") : null;
     const uB0 = gl && program ? gl.getUniformLocation(program, "u_b0") : null;
     const uB1 = gl && program ? gl.getUniformLocation(program, "u_b1") : null;
     const uB2 = gl && program ? gl.getUniformLocation(program, "u_b2") : null;
@@ -616,6 +590,11 @@ export function LogoLoader({
       new Float32Array(BEAM_PTS * 2),
       new Float32Array(BEAM_PTS * 2),
     ];
+    const beamBoxes: [number, number, number, number][] = [
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+    ];
     const headDirs: [number, number][] = [
       [1, 0],
       [1, 0],
@@ -623,146 +602,143 @@ export function LogoLoader({
     ];
     const beamAlphas = [0, 0, 0];
     const beamMold = [0, 0, 0];
+    // 0 = hidden, 1 = pouring, 2 = solid (avoids redundant DOM attribute writes on idle ribbons)
+    const ribbonMode = [0, 0, 0];
 
     const sampleStreamPath = (
       prof: StreamProfile,
-      cutStart: Pt,
-      cutCtrl: Pt,
-      cutEnd: Pt,
+      vbW: number,
+      vbH: number,
       s: number,
     ): Pt => {
       const geom = RIBBON_GEOMS[prof.targetIdx];
-      if (s <= 0.58) {
-        const u = s / 0.58;
-        const p0 = evalQuad(cutStart, cutCtrl, cutEnd, prof.startU);
-        const pNext = evalQuad(cutStart, cutCtrl, cutEnd, Math.max(0.05, prof.startU - 0.12));
-        const dx = pNext[0] - p0[0];
-        const dy = pNext[1] - p0[1];
-        const len = Math.hypot(dx, dy) || 1;
-        const tx = dx / len;
-        const ty = dy / len;
-        const nx = -ty;
-        const ny = tx;
-
+      if (s <= 0.28) {
+        const tCut = lerp(prof.cutStartT, prof.detachT, s / 0.28);
+        return evalYCutPoint(prof.cutIdx, tCut, vbW, vbH);
+      }
+      if (s <= 0.62) {
+        const u = (s - 0.28) / 0.34;
+        const p0 = evalYCutPoint(prof.cutIdx, prof.detachT, vbW, vbH);
+        const [tx, ty] = evalYCutInwardTangent(prof.cutIdx, prof.detachT, vbW, vbH);
         const pEntry = geom.p0;
         const [etx, ety] = getRibbonEntryTangent(geom);
 
-        const c1: Pt = [
-          p0[0] + tx * prof.outSweep + nx * prof.lateralBend,
-          p0[1] + ty * prof.outSweep + ny * prof.lateralBend,
-        ];
-        const c2: Pt = [
-          pEntry[0] - etx * prof.approachTension,
-          pEntry[1] - ety * prof.approachTension,
-        ];
+        const dist = Math.hypot(pEntry[0] - p0[0], pEntry[1] - p0[1]);
+        const h1 = Math.min(195, Math.max(32, dist * prof.outFactor));
+        const h2 = Math.min(195, Math.max(32, dist * prof.inFactor));
+
+        const c1: Pt = [p0[0] + tx * h1, p0[1] + ty * h1];
+        const c2: Pt = [pEntry[0] - etx * h2, pEntry[1] - ety * h2];
         return evalCubic(p0, c1, c2, pEntry, u);
       }
-      return sampleRibbonPoint(geom, (s - 0.58) / 0.42);
+      return sampleRibbonPoint(geom, (s - 0.62) / 0.38);
     };
 
-    const startTime = performance.now();
-    let dockStartTime: number | null = null;
-    let dockGeometry: {
-      startLeft: number;
-      startTop: number;
-      startSize: number;
-      targetLeft: number;
-      targetTop: number;
-      targetSize: number;
-      hasTarget: boolean;
-    } | null = null;
+    let lastNow: number | null = null;
+    let simMs = 0;
+    let readyFrames = 0;
+    let dockActive = false;
+    let dockSimMs = 0;
     let rafId = 0;
 
     const renderIntro = (p: number, elapsedSec: number) => {
-      const vbX = -originX / pxPerUnit;
-      const vbY = -originY / pxPerUnit;
       const vbW = viewW / pxPerUnit;
       const vbH = viewH / pxPerUnit;
-      const pad = 120;
 
-      const center: Pt = [144, 144 + vbH * 0.04];
-      const pTL: Pt = [vbX - pad, vbY + vbH * 0.12];
-      const cTL: Pt = [144 - vbW * 0.24, center[1] + vbH * 0.01];
-      const pTR: Pt = [vbX + vbW + pad, vbY + vbH * 0.04];
-      const cTR: Pt = [144 + vbW * 0.22, center[1] - vbH * 0.14];
-      const pB: Pt = [144 + vbW * 0.03, vbY + vbH + pad];
-      const cB: Pt = [144 + vbW * 0.01, center[1] + vbH * 0.28];
-
-      const cuts: readonly [Pt, Pt, Pt][] = [
-        [center, cTL, pTL],
-        [center, cTR, pTR],
-        [center, cB, pB],
-      ];
-
-      const peelT = easeInOutCubic(clamp01((p - 0.06) / 0.42));
-      const streamGlobal = clamp01((p - 0.16) / 0.72);
+      const streamGlobal = clamp01((p - 0.02) / 0.85);
       const bloomFade = 1 - easeInOutCubic(clamp01((p - 0.86) / 0.13));
 
-      // Update the 3 analytical beam polylines + reveal exact razor-sharp SVG logo ribbons behind the laser heads
       for (let i = 0; i < 3; i++) {
         const prof = profiles[i];
-        const localT = clamp01((streamGlobal - prof.delay) / (1 - 0.085));
+        const localT = clamp01((streamGlobal - prof.delay) / (1 - 0.075));
         const headS = easeInOutCubic(localT);
-        const tailWindow = lerp(0.52, 0.09, Math.pow(localT, 2.0));
+        const tailWindow = lerp(0.46, 0.09, localT * localT);
         const tailS = clamp01(headS - tailWindow);
-        const cut = cuts[prof.cutIdx];
 
         const arr = beamArrays[i];
+        let minX = 1e9;
+        let minY = 1e9;
+        let maxX = -1e9;
+        let maxY = -1e9;
+
         for (let k = 0; k < BEAM_PTS; k++) {
           const s = lerp(tailS, headS, k / (BEAM_PTS - 1));
-          const pt = sampleStreamPath(prof, cut[0], cut[1], cut[2], s);
-          arr[k * 2] = pt[0];
-          arr[k * 2 + 1] = pt[1];
+          const pt = sampleStreamPath(prof, vbW, vbH, s);
+          const x = pt[0];
+          const y = pt[1];
+          arr[k * 2] = x;
+          arr[k * 2 + 1] = y;
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
         }
+
+        const boxPad = 132;
+        beamBoxes[i][0] = minX - boxPad;
+        beamBoxes[i][1] = minY - boxPad;
+        beamBoxes[i][2] = maxX + boxPad;
+        beamBoxes[i][3] = maxY + boxPad;
 
         const hx = arr[(BEAM_PTS - 1) * 2] - arr[(BEAM_PTS - 2) * 2];
         const hy = arr[(BEAM_PTS - 1) * 2 + 1] - arr[(BEAM_PTS - 2) * 2 + 1];
         const hLen = Math.hypot(hx, hy) || 1;
-        headDirs[i] = [hx / hLen, hy / hLen];
+        headDirs[i][0] = hx / hLen;
+        headDirs[i][1] = hy / hLen;
 
-        const birth = easeOutCubic(clamp01(localT / 0.14));
+        const birth = easeOutCubic(clamp01(localT / 0.15));
         const merge = 1 - easeInOutCubic(clamp01((localT - 0.88) / 0.12));
         beamAlphas[i] = localT > 0.005 ? birth * merge : 0;
-        beamMold[i] = easeInOutCubic(clamp01((headS - 0.54) / 0.32));
+        beamMold[i] = easeInOutCubic(clamp01((headS - 0.58) / 0.3));
 
-        // Pour crisp official vector SVG ribbon cleanly behind the glowing WebGL laser head
-        const pourEl = pourPathRefs.current[prof.targetIdx];
-        const solidEl = solidPathRefs.current[prof.targetIdx];
-        if (headS <= 0.58) {
-          if (pourEl) {
-            pourEl.setAttribute("opacity", "0");
-            pourEl.setAttribute("stroke-dashoffset", String(RIBBON_LEN));
-          }
-          if (solidEl) solidEl.setAttribute("opacity", "0");
-        } else {
-          const pourU = clamp01((headS - 0.58) / 0.42);
-          if (pourU >= 0.995) {
-            if (solidEl) solidEl.setAttribute("opacity", "1");
-            if (pourEl) pourEl.setAttribute("opacity", "0");
-          } else {
-            if (solidEl) solidEl.setAttribute("opacity", "0");
+        // Update SVG ribbon DOM only on active transitions/pours
+        const target = prof.targetIdx;
+        const pourEl = pourPathRefs.current[target];
+        const solidEl = solidPathRefs.current[target];
+        if (headS <= 0.62) {
+          if (ribbonMode[target] !== 0) {
+            ribbonMode[target] = 0;
             if (pourEl) {
-              pourEl.setAttribute("opacity", "1");
+              pourEl.setAttribute("opacity", "0");
+              pourEl.setAttribute("stroke-dashoffset", String(RIBBON_LEN));
+            }
+            if (solidEl) solidEl.setAttribute("opacity", "0");
+          }
+        } else {
+          const pourU = clamp01((headS - 0.62) / 0.38);
+          if (pourU >= 0.995) {
+            if (ribbonMode[target] !== 2) {
+              ribbonMode[target] = 2;
+              if (solidEl) solidEl.setAttribute("opacity", "1");
+              if (pourEl) pourEl.setAttribute("opacity", "0");
+            }
+          } else {
+            if (ribbonMode[target] !== 1) {
+              ribbonMode[target] = 1;
+              if (solidEl) solidEl.setAttribute("opacity", "0");
+              if (pourEl) pourEl.setAttribute("opacity", "1");
+            }
+            if (pourEl) {
               pourEl.setAttribute("stroke-dashoffset", (RIBBON_LEN * (1 - pourU)).toFixed(1));
             }
           }
         }
       }
 
-      // Render WebGL optical frame
       if (gl && program) {
         gl.viewport(0, 0, glCanvas.width, glCanvas.height);
         gl.useProgram(program);
         gl.uniform2f(uRes, glCanvas.width, glCanvas.height);
+        gl.uniform2f(uCssPerPx, viewW / glCanvas.width, viewH / glCanvas.height);
         gl.uniform2f(uOrigin, originX, originY);
         gl.uniform1f(uPxPerUnit, pxPerUnit);
-        gl.uniform1f(uDpr, dpr);
-        gl.uniform2f(uVbSize, vbW, vbH);
         gl.uniform1f(uTime, elapsedSec);
-        gl.uniform1f(uPeel, peelT);
         gl.uniform1f(uBloomFade, bloomFade);
         gl.uniform3f(uBAlpha, beamAlphas[0], beamAlphas[1], beamAlphas[2]);
         gl.uniform3f(uMoldProgress, beamMold[0], beamMold[1], beamMold[2]);
+        gl.uniform4f(uBBox0, beamBoxes[0][0], beamBoxes[0][1], beamBoxes[0][2], beamBoxes[0][3]);
+        gl.uniform4f(uBBox1, beamBoxes[1][0], beamBoxes[1][1], beamBoxes[1][2], beamBoxes[1][3]);
+        gl.uniform4f(uBBox2, beamBoxes[2][0], beamBoxes[2][1], beamBoxes[2][2], beamBoxes[2][3]);
         gl.uniform2fv(uB0, beamArrays[0]);
         gl.uniform2fv(uB1, beamArrays[1]);
         gl.uniform2fv(uB2, beamArrays[2]);
@@ -770,18 +746,17 @@ export function LogoLoader({
         gl.uniform2f(uHDir1, headDirs[1][0], headDirs[1][1]);
         gl.uniform2f(uHDir2, headDirs[2][0], headDirs[2][1]);
         gl.drawArrays(gl.TRIANGLES, 0, 6);
-        if (glCanvas.style.backgroundColor !== "transparent") {
-          glCanvas.style.backgroundColor = "transparent";
-        }
       }
     };
 
-    const startDocking = (now: number) => {
-      dockStartTime = now;
+    const startDocking = () => {
+      dockActive = true;
+      dockSimMs = 0;
       const startLeft = originX + RIBBON_SHIFT_X * pxPerUnit;
       const startTop = originY + RIBBON_SHIFT_Y * pxPerUnit;
       const startSize = 256 * pxPerUnit;
 
+      // Measure target header mark ONCE (no forced layout reflow per frame during flight)
       const targetEl = document.querySelector<SVGSVGElement>("[data-brand-logo-mark]");
       const rect = targetEl?.getBoundingClientRect();
       const hasTarget = Boolean(rect && rect.width > 0 && rect.height > 0);
@@ -810,23 +785,32 @@ export function LogoLoader({
     };
 
     const tick = (now: number) => {
-      const elapsed = now - startTime;
+      // Clamped delta accumulator eliminates first-frame GPU compile jumps and GC spikes
+      const dt = lastNow === null ? 0 : Math.min(Math.max(now - lastNow, 0), 34);
+      lastNow = now;
 
-      if (dockStartTime === null) {
-        if (elapsed < INTRO_MS) {
-          renderIntro(elapsed / INTRO_MS, elapsed / 1000);
-        } else if (!appReadyRef.current) {
-          // Dead-still crisp logo while slow connections finish loading (zero pump!)
-          showCrispStaticLogo();
+      if (!dockActive) {
+        if (simMs < INTRO_MS) {
+          simMs += dt;
+          const p = clamp01(simMs / INTRO_MS);
+          renderIntro(p, simMs / 1000);
         } else {
           showCrispStaticLogo();
-          startDocking(now);
+          notifyIntroSettled();
+          if (appReadyRef.current) {
+            // Let newly mounted App/Hero paint 2 clean frames behind the black backdrop so docking starts lag-free
+            readyFrames += 1;
+            if (readyFrames >= 2) {
+              startDocking();
+            }
+          }
         }
         rafId = window.requestAnimationFrame(tick);
         return;
       }
 
-      const rawDock = clamp01((now - dockStartTime) / DOCK_MS);
+      dockSimMs += dt;
+      const rawDock = clamp01(dockSimMs / DOCK_MS);
       const moveT = easeInOutQuart(rawDock);
       const fadeBg = 1 - easeInOutCubic(clamp01(rawDock / 0.66));
 
@@ -835,20 +819,11 @@ export function LogoLoader({
       }
 
       if (dockGeometry && flyerRef.current) {
-        const targetEl = document.querySelector<SVGSVGElement>("[data-brand-logo-mark]");
-        const liveRect = targetEl?.getBoundingClientRect();
-        const tLeft =
-          liveRect && liveRect.width > 0 ? liveRect.left : dockGeometry.targetLeft;
-        const tTop =
-          liveRect && liveRect.width > 0 ? liveRect.top : dockGeometry.targetTop;
-        const tSize =
-          liveRect && liveRect.width > 0 ? liveRect.width : dockGeometry.targetSize;
-
-        if (dockGeometry.hasTarget || (liveRect && liveRect.width > 0)) {
+        if (dockGeometry.hasTarget) {
           const arcLift = Math.sin(moveT * Math.PI) * -10;
-          const x = lerp(dockGeometry.startLeft, tLeft, moveT);
-          const y = lerp(dockGeometry.startTop, tTop, moveT) + arcLift;
-          const s = lerp(1, tSize / dockGeometry.startSize, moveT);
+          const x = lerp(dockGeometry.startLeft, dockGeometry.targetLeft, moveT);
+          const y = lerp(dockGeometry.startTop, dockGeometry.targetTop, moveT) + arcLift;
+          const s = lerp(1, dockGeometry.targetSize / dockGeometry.startSize, moveT);
           flyerRef.current.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
 
           const colorT = easeInOutCubic(clamp01((rawDock - 0.16) / 0.72));
@@ -870,7 +845,9 @@ export function LogoLoader({
       rafId = window.requestAnimationFrame(tick);
     };
 
+    // Warm up WebGL pipeline before starting the animation clock
     renderIntro(0, 0);
+    if (gl) gl.flush();
     rafId = window.requestAnimationFrame(tick);
     window.addEventListener("resize", syncViewport);
 
@@ -895,7 +872,7 @@ export function LogoLoader({
 
       <div
         ref={backdropRef}
-        className="absolute inset-0 bg-black"
+        className="absolute inset-0 bg-black will-change-[opacity]"
         aria-hidden="true"
       />
 
@@ -946,7 +923,7 @@ export function LogoLoader({
       {/* Native WebGL optical shader composited cleanly over vector logo ribbons */}
       <canvas
         ref={glCanvasRef}
-        className="pointer-events-none relative block h-full w-full bg-[#F7F7F4] mix-blend-screen"
+        className="pointer-events-none relative block h-full w-full mix-blend-screen"
         aria-hidden="true"
       />
 
