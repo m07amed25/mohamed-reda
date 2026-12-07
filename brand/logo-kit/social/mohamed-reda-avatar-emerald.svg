@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"
+     role="img" aria-labelledby="title">
+  <title id="title">Mohamed Reda social avatar (Meridian Emerald + White)</title>
+  <rect width="512" height="512" fill="#0F6E52"/>
+  <g id="symbol" transform="translate(97.28 97.28) scale(1.24)">
+    <path fill="#FFFFFF" d="M 132.49 149.67 L 147.08 174.94 L 186.18 107.22 A 47.52 47.52 0 0 0 145.03 35.94 L 66.83 35.94 L 81.42 61.21 L 145.03 61.21 A 22.25 22.25 0 0 1 164.29 94.59 Z"/>
+    <path fill="#FFFFFF" d="M 96.02 120.18 L 66.83 120.18 L 105.93 187.9 A 47.52 47.52 0 0 0 188.24 187.9 L 227.33 120.18 L 198.15 120.18 L 166.35 175.26 A 22.25 22.25 0 0 1 127.82 175.26 Z"/>
+    <path fill="#FFFFFF" d="M 139.79 103.33 L 154.38 78.06 L 76.19 78.06 A 47.52 47.52 0 0 0 35.03 149.34 L 74.13 217.06 L 88.72 191.79 L 56.92 136.71 A 22.25 22.25 0 0 1 76.19 103.33 Z"/>
+  </g>
+</svg>

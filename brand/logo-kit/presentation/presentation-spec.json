@@ -1,0 +1,58 @@
+{
+  "brand": "Mohamed Reda",
+  "tagline": "Full-Stack Web Developer & Software Architect",
+  "brief": "Clean-slate personal brand identity for Mohamed Reda — a freelance full-stack web developer focused on software architecture, intuitive interfaces, and AI/process automation. Built around a pure, non-letter modern-tech symbol that feels strong, trustworthy, creative, and professional.",
+  "adjectives": [
+    "Strong",
+    "Trustworthy",
+    "Creative",
+    "Professional"
+  ],
+  "criteria": "Success: zero letter clichés, holds its own beside Linear/OpenAI/Raycast/Vercel, unmistakable at 16 px favicon scale, works in one colour and dark mode, scales cleanly from avatars to print and motion.",
+  "industry": "software",
+  "mockups": [
+    "website",
+    "readme",
+    "favicon-tab",
+    "app-icon",
+    "business-card",
+    "social"
+  ],
+  "nav": [
+    "About",
+    "Work",
+    "CV",
+    "Contact"
+  ],
+  "brand_color": "#0F6E52",
+  "greyscale": false,
+  "final": true,
+  "designer": "Identity Design Kit",
+  "round": 4,
+  "concepts": [
+    {
+      "name": "Trefoil Helix",
+      "symbol": "../source/mohamed-reda-symbol-color.svg",
+      "lockup": "../source/mohamed-reda-horizontal-color.svg",
+      "stacked": "../source/mohamed-reda-stacked-color.svg",
+      "avatar": "../source/mohamed-reda-symbol-small.svg",
+      "symbol_on_tile": "../source/mohamed-reda-symbol-white.svg",
+      "symbol_on_dark": "../source/mohamed-reda-symbol-dark-accent.svg",
+      "lockup_on_dark": "../source/mohamed-reda-horizontal-dark.svg",
+      "stacked_on_dark": "../source/mohamed-reda-stacked-dark.svg",
+      "idea": "Three identical curved-to-beveled ribbon modules rotating 120° around a clean central void — uniting creative flow with precision engineering.",
+      "rationale": [
+        "Pure iconic modern-tech symbol (zero letters, zero dev clichés) built on strict 3-fold rotational geometry (27 anchors, 100/100 SVG audit)",
+        "Signature Meridian Emerald (#0F6E52) departs from crowded blue tech marks while meeting 6.2:1 contrast on white; luminous Signal Mint (#5CE1B0) elevates dark UI at 12.4:1 contrast",
+        "Includes optically thinned (-4.5%) reversed artwork to prevent white-on-dark irradiation bloom, plus an open-channel small-size cut engineered specifically for 16–24 px favicons",
+        "Modular 3-part symmetry translates effortlessly into SVG stroke-draw pre-loaders, hover rotations, and responsive avatar crops"
+      ]
+    }
+  ],
+  "recommendation": "Trefoil Helix delivers an ownable, timeless modern-tech identity across dark UI, light print, 16 px browser tabs, GitHub/LinkedIn avatars, and portfolio motion.",
+  "next_steps": [
+    "Integrate web-icons/ into public/ and index.html (or ask me to wire them straight into your portfolio!)",
+    "Update GitHub, LinkedIn, and CV headers with social/ and digital/ exports",
+    "Run a formal trademark and reverse-image search prior to commercial trademark registration"
+  ]
+}
