@@ -10,7 +10,7 @@ const badgeVariants = cva(
         default:
           "border-transparent bg-primary text-primary-foreground",
         secondary:
-          "border-white/10 bg-white/6 text-stone-200 hover:bg-white/10",
+          "border-white/10 bg-white/6 text-stone-200",
         outline:
           "border-white/15 bg-transparent text-stone-200",
         accent:

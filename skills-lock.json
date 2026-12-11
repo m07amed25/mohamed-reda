@@ -70,6 +70,13 @@
       "source": "ThePlasmak/faster-whisper",
       "sourceType": "github"
     },
+    "impeccable": {
+      "commit": "bc91dceb9443dfa14e8c2f4b1e50cfeb30a8d382",
+      "computedHash": "0634d05b0db7b63057386f22005717c2a4757426b2e719817d6092c738cb6cd2",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
+    },
     "manim-composer": {
       "commit": "cef045011722d285692e3381d12d4d637da56e18",
       "computedHash": "e6d151341a7be977e3fd41234bf75f7521da4dd2d9029f7a47de645ca94b3669",

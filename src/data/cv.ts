@@ -118,14 +118,14 @@ export const cvData: CvData = {
       role: "Front-End Developer (Paid Internship)",
       period: "Jul 2026 – Oct 2026",
       skills: [
-        "ReactJs",
-        "NextJs",
+        "React",
+        "Next.js",
         "TypeScript",
         "TanStack Query",
         "Zustand",
         "Nuqs",
         "Tailwind CSS",
-        "Next-intl",
+        "next-intl",
         "React Hook Form",
       ],
       highlights: [
@@ -161,17 +161,7 @@ export const cvData: CvData = {
         },
         {
           label: "Frameworks & Libraries",
-          items: [
-            "React",
-            "Next.js",
-            "Tailwind CSS",
-            "Shadcn UI",
-            "Spring (Java)",
-          ],
-        },
-        {
-          label: "Database",
-          items: ["Prisma ORM", "Neon DB"],
+          items: ["React", "Next.js", "Tailwind CSS", "shadcn/ui"],
         },
         {
           label: "UI/UX & Tools",
@@ -196,11 +186,11 @@ export const cvData: CvData = {
         },
         {
           label: "Frameworks",
-          items: ["Node.js", "NestJS", "Spring (Spring Boot)"],
+          items: ["Node.js", "NestJS", "Spring Boot"],
         },
         {
           label: "Database",
-          items: ["MongoDB", "NeonDB", "PostgreSQL", "DBMS"],
+          items: ["PostgreSQL", "Prisma ORM", "Neon DB", "MongoDB", "DBMS"],
         },
       ],
     },

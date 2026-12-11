@@ -73,8 +73,18 @@ test("cvData contains exact experience, education, skills, projects, activities,
     cvData.technicalSkills.map((d) => d.title),
     ["Front-End", "Back-End", "Version Control", "Communication"],
   );
-  assert.equal(cvData.technicalSkills[0].subgroups?.length, 5);
+  assert.equal(cvData.technicalSkills[0].subgroups?.length, 4);
   assert.equal(cvData.technicalSkills[1].subgroups?.length, 3);
+  assert.ok(
+    !cvData.technicalSkills[0].subgroups?.some((g) => g.label === "Database"),
+    "Database skills belong under Back-End, not Front-End",
+  );
+  assert.ok(
+    cvData.technicalSkills[1].subgroups
+      ?.find((g) => g.label === "Database")
+      ?.items.includes("Prisma ORM"),
+    "Back-End Database subgroup must include Prisma ORM",
+  );
   assert.ok((cvData.technicalSkills[2].items?.length ?? 0) >= 2);
   assert.ok((cvData.technicalSkills[3].description?.length ?? 0) > 20);
 
