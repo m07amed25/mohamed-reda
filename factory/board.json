@@ -269,6 +269,156 @@
         "code"
       ],
       "autoRoutedRoles": []
+    },
+    {
+      "id": "003-tech-skills-showcase-section",
+      "title": "Tech Skills Showcase Section",
+      "jobType": "feature",
+      "branch": "factory/003-tech-skills-showcase-section",
+      "specDir": "specs/003-tech-skills-showcase-section",
+      "builderName": "builder-003-tech-skills-showcase-section",
+      "backlogItem": null,
+      "issueRef": null,
+      "worktreePath": null,
+      "deliveryMode": "local",
+      "prUrl": null,
+      "prStatus": null,
+      "checksStatus": "PASS",
+      "stage": "merged",
+      "sddPhase": "implement",
+      "round": 2,
+      "maxRounds": 2,
+      "reviews": {
+        "security": "PASS",
+        "ux": "PASS",
+        "ui": "PASS",
+        "code": "PASS",
+        "perf": "PASS"
+      },
+      "roundHistory": [
+        {
+          "round": 1,
+          "reviews": {
+            "security": "PASS",
+            "ux": "CHANGES",
+            "ui": "PASS",
+            "code": "PASS",
+            "perf": "PASS"
+          },
+          "completedAt": "2026-12-11T15:02:53Z"
+        },
+        {
+          "round": 2,
+          "reviews": {
+            "security": "PASS",
+            "ux": "PASS",
+            "ui": "PASS",
+            "code": "PASS",
+            "perf": "PASS"
+          },
+          "completedAt": "2026-12-11T15:09:50Z"
+        }
+      ],
+      "decision": "APPROVE",
+      "escalationReason": null,
+      "gates": {
+        "afterPlan": false,
+        "afterTasks": false,
+        "beforeMerge": false
+      },
+      "approvedGates": [],
+      "stageHistory": [
+        {
+          "stage": "specifying",
+          "enteredAt": "2026-12-11T14:28:02Z",
+          "exitedAt": "2026-12-11T14:37:58Z"
+        },
+        {
+          "stage": "clarifying",
+          "enteredAt": "2026-12-11T14:37:58Z",
+          "exitedAt": "2026-12-11T14:37:59Z"
+        },
+        {
+          "stage": "planning",
+          "enteredAt": "2026-12-11T14:37:59Z",
+          "exitedAt": "2026-12-11T14:37:59Z"
+        },
+        {
+          "stage": "tasks",
+          "enteredAt": "2026-12-11T14:37:59Z",
+          "exitedAt": "2026-12-11T14:38:00Z"
+        },
+        {
+          "stage": "analyzing",
+          "enteredAt": "2026-12-11T14:38:00Z",
+          "exitedAt": "2026-12-11T14:38:01Z"
+        },
+        {
+          "stage": "implementing",
+          "enteredAt": "2026-12-11T14:38:01Z",
+          "exitedAt": "2026-12-11T14:54:56Z"
+        },
+        {
+          "stage": "review",
+          "enteredAt": "2026-12-11T14:54:56Z",
+          "exitedAt": "2026-12-11T15:03:32Z"
+        },
+        {
+          "stage": "rework",
+          "enteredAt": "2026-12-11T15:03:32Z",
+          "exitedAt": "2026-12-11T15:06:31Z"
+        },
+        {
+          "stage": "review",
+          "enteredAt": "2026-12-11T15:06:31Z",
+          "exitedAt": "2026-12-11T15:09:50Z"
+        },
+        {
+          "stage": "approving",
+          "enteredAt": "2026-12-11T15:09:50Z",
+          "exitedAt": "2026-12-11T15:15:16Z"
+        },
+        {
+          "stage": "merging",
+          "enteredAt": "2026-12-11T15:15:16Z",
+          "exitedAt": "2026-12-11T15:15:18Z"
+        },
+        {
+          "stage": "merged",
+          "enteredAt": "2026-12-11T15:15:18Z",
+          "exitedAt": null
+        }
+      ],
+      "metrics": {
+        "reworkCount": 1,
+        "commits": 6,
+        "filesChanged": 34,
+        "tasksTotal": 11,
+        "tasksDone": 11
+      },
+      "createdAt": "2026-12-11T14:28:02Z",
+      "updatedAt": "2026-12-11T15:15:18Z",
+      "risk": {
+        "tier": "MEDIUM",
+        "score": 40,
+        "requiresHumanApproval": false,
+        "impactedDependents": 1,
+        "autoRoutedRoles": [
+          "ux",
+          "ui",
+          "perf"
+        ]
+      },
+      "effectiveRoles": [
+        "security",
+        "ux",
+        "ui",
+        "code",
+        "perf"
+      ],
+      "autoRoutedRoles": [
+        "perf"
+      ]
     }
   ]
 }

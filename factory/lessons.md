@@ -14,3 +14,4 @@ Append concise, concrete, actionable rules (never bloat with raw logs):
 ## Recorded Lessons
 
 <!-- Example: - **[2026-12-04 | 001-dashboard | security]** Always sanitize Markdown hrefs to http/https/mailto/relative paths to prevent `javascript:` XSS — *Evidence:* `factory/dashboard.html` -->
+- **[2026-12-11 | 003-tech-skills-showcase-section | ux]** When a `<button>` inside a Radix `TabsContent` panel switches tabs (unmounting itself), always hand focus cleanly to the activated `TabsTrigger` via `requestAnimationFrame` + `.focus({ preventScroll: true })` (with `cancelAnimationFrame` cleanup), never put `tabIndex={0}` on static non-interactive list tiles, and wire `aria-describedby` when `aria-label` overrides button summary copy — *Evidence:* `src/components/skills/TechSkills.tsx`, `tests/skills.test.ts`
