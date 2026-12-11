@@ -318,6 +318,23 @@ test("TechSkills enforces accessibility, security, stacking, motion safety, and 
   assert.match(skillIconsSource, /aria-hidden="true"/);
   assert.match(brandIconsSource, /aria-hidden="true"/);
 
+  // Keyboard focus management & screen-reader UX invariants (UX-001, UX-002, UX-003)
+  assert.match(
+    techSkillsSource,
+    /aria-describedby=\{`skills-pillar-summary-\$\{category\.id\}`\}/,
+  );
+  assert.match(
+    techSkillsSource,
+    /id=\{`skills-pillar-summary-\$\{category\.id\}`\}/,
+  );
+  assert.match(techSkillsSource, /\.focus\(\{\s*preventScroll:\s*true\s*\}\)/);
+  assert.match(techSkillsSource, /cancelAnimationFrame/);
+  assert.doesNotMatch(
+    techSkillsSource,
+    /tabIndex=\{0\}/,
+    "Static non-interactive SkillTile items must not use tabIndex={0}",
+  );
+
   // Scoped CSS glow & reduced motion guard
   assert.match(techSkillsCssSource, /--skill-accent/);
   assert.match(

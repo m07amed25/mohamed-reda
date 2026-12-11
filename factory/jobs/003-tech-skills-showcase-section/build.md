@@ -83,3 +83,24 @@ Implemented the **Tech Skills Showcase Section** (`#skills`) for Mohamed Reda's 
 | `T009` | Update Navbar assertions in `tests/cv.test.ts` (`CV` -> `"05"`, `Contact` -> `"06"`) | `tests/cv.test.ts` | `Homepage, Navbar, and Footer integrate the #cv section cleanly` |
 | `T010` | Create comprehensive `tests/skills.test.ts` suite | `tests/skills.test.ts` | All 5 tests in `tests/skills.test.ts` |
 | `T011` | Run verification gates & verify zero added deps | `specs/003-tech-skills-showcase-section/tasks.md`, `eslint.config.js`, `tests/contact.test.ts` | `npm test`, `npm run lint`, `npm run build` |
+
+## Rework Round 1
+
+### Findings Addressed
+- **`UX-001` (`review-ux`, HIGH)** — Preserved keyboard and screen-reader focus when activating any of the 4 domain pillar overview cards in the `All` tab: stored `tabTriggerRefs` on each Radix `<TabsTrigger>` and implemented `handlePillarSelect(category.id)` to transfer focus via `requestAnimationFrame` (`tabTriggerRefs.current[categoryId]?.focus({ preventScroll: true })`) with `cancelAnimationFrame` cleanup on unmount and manual tab changes, preventing focus loss to `document.body`.
+- **`UX-002` (`review-ux`, HIGH)** — Removed `tabIndex={0}` from static non-interactive `<li>` `SkillTile` elements so keyboard navigation flows cleanly across actual interactive controls (tabs and pillar cards) without 71 dead Tab stops, while preserving `.skill-tile:hover`, `:focus-visible`, and `:focus-within` glow rules in `src/components/skills/tech-skills.css`.
+- **`UX-003` (`review-ux`, MEDIUM)** — Added stable `id={`skills-pillar-summary-${category.id}`}` to each pillar card's summary `<span>` and wired `aria-describedby={`skills-pillar-summary-${category.id}`}` on the pillar `<button>` so screen-reader users receive both the concise action name and the editorial domain summary in the `All` overview.
+- **`UI-001` & `UI-002` (`review-ui`, LOW polish)** — Added `lg:shrink-0` to the header `<dl>` stat strip so `"AI-Native"` stays balanced around `1024px`, and added `group-focus-visible:text-green-200` alongside `group-hover:text-green-200` on the pillar card `ArrowUpRight` icon.
+
+### Files Changed
+- `src/components/skills/TechSkills.tsx`
+- `tests/skills.test.ts` (added assertions for `aria-describedby`, `skills-pillar-summary-`, `.focus({ preventScroll: true })`, `cancelAnimationFrame`, and absence of `tabIndex={0}`)
+- `factory/jobs/003-tech-skills-showcase-section/build.md`
+
+### Tests & Checks Performed
+- **`npm run lint` (`eslint .`)**: Exit code `0` (0 errors, 0 warnings).
+- **`npm test` (`node --test tests/*.test.ts`)**: Exit code `0` (`tests 31, pass 31, fail 0`, `duration_ms 4456.9931`).
+- **`npm run build` (`tsc -b && vite build`)**: Exit code `0` (`✓ 3704 modules transformed.`, `✓ built in 1.75s`).
+
+### Findings Intentionally Rejected
+None.

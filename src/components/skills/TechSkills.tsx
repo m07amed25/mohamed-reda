@@ -1,4 +1,10 @@
-import { type CSSProperties, useLayoutEffect, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   ArrowUpRight,
   GitBranch,
@@ -16,6 +22,7 @@ import {
   skillFilterTabs,
   techSkills,
   type SkillCategory,
+  type SkillCategoryId,
   type SkillFilterId,
   type TechSkill,
 } from "@/data/skills";
@@ -44,9 +51,8 @@ function SkillTile({ skill }: { skill: TechSkill }) {
 
   return (
     <li
-      tabIndex={0}
       style={accentStyle}
-      className="skill-tile group flex min-w-0 flex-col justify-between gap-3.5 rounded-xl border p-3.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-200 sm:p-4"
+      className="skill-tile group flex min-w-0 flex-col justify-between gap-3.5 rounded-xl border p-3.5 sm:p-4"
     >
       <div className="relative z-10 flex items-start justify-between gap-2">
         <span className="skill-tile-emblem flex size-10 shrink-0 items-center justify-center rounded-lg border">
@@ -134,12 +140,24 @@ function DomainHeroCard({
 
 export default function TechSkills() {
   const sectionRef = useRef<HTMLElement>(null);
+  const tabTriggerRefs = useRef<
+    Partial<Record<SkillFilterId, HTMLButtonElement | null>>
+  >({});
+  const focusFrameRef = useRef<number | null>(null);
   const [activeFilter, setActiveFilter] = useState<SkillFilterId>("all");
 
   useLayoutEffect(() => {
     if (window.location.hash === "#skills") {
       sectionRef.current?.scrollIntoView({ behavior: "instant" });
     }
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (focusFrameRef.current !== null) {
+        cancelAnimationFrame(focusFrameRef.current);
+      }
+    };
   }, []);
 
   const handleFilterChange = (value: string) => {
@@ -150,8 +168,23 @@ export default function TechSkills() {
       value === "devops" ||
       value === "ai"
     ) {
+      if (focusFrameRef.current !== null) {
+        cancelAnimationFrame(focusFrameRef.current);
+        focusFrameRef.current = null;
+      }
       setActiveFilter(value);
     }
+  };
+
+  const handlePillarSelect = (categoryId: SkillCategoryId) => {
+    setActiveFilter(categoryId);
+    if (focusFrameRef.current !== null) {
+      cancelAnimationFrame(focusFrameRef.current);
+    }
+    focusFrameRef.current = requestAnimationFrame(() => {
+      focusFrameRef.current = null;
+      tabTriggerRefs.current[categoryId]?.focus({ preventScroll: true });
+    });
   };
 
   return (
@@ -180,7 +213,7 @@ export default function TechSkills() {
             </p>
           </div>
 
-          <dl className="grid grid-cols-3 divide-x divide-white/12 rounded-2xl border border-white/12 bg-white/[0.03] px-1 py-3.5 sm:px-4 sm:py-4">
+          <dl className="grid grid-cols-3 divide-x divide-white/12 rounded-2xl border border-white/12 bg-white/[0.03] px-1 py-3.5 sm:px-4 sm:py-4 lg:shrink-0">
             <div className="min-w-0 px-2.5 sm:px-5">
               <dt className="text-[11px] font-medium tracking-wider text-stone-400 uppercase">
                 Tools
@@ -220,6 +253,9 @@ export default function TechSkills() {
             {skillFilterTabs.map((tab) => (
               <TabsTrigger
                 key={tab.id}
+                ref={(node) => {
+                  tabTriggerRefs.current[tab.id] = node;
+                }}
                 value={tab.id}
                 className="group min-h-11 basis-[8.75rem] sm:basis-[10.5rem]"
               >
@@ -246,8 +282,9 @@ export default function TechSkills() {
                     key={category.id}
                     type="button"
                     style={pillarStyle}
-                    onClick={() => setActiveFilter(category.id)}
+                    onClick={() => handlePillarSelect(category.id)}
                     aria-label={`Filter skills to ${category.label} (${domainSkills.length} technologies)`}
+                    aria-describedby={`skills-pillar-summary-${category.id}`}
                     className="skill-pillar-card group flex min-h-11 cursor-pointer flex-col justify-between gap-5 rounded-2xl border p-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-200"
                   >
                     <span className="relative z-10 block min-w-0">
@@ -262,7 +299,10 @@ export default function TechSkills() {
                       <span className="mt-2.5 block font-sans text-xl font-bold tracking-tight text-stone-50">
                         {category.label}
                       </span>
-                      <span className="mt-2 block text-xs leading-relaxed text-pretty text-stone-300">
+                      <span
+                        id={`skills-pillar-summary-${category.id}`}
+                        className="mt-2 block text-xs leading-relaxed text-pretty text-stone-300"
+                      >
                         {category.summary}
                       </span>
                     </span>
@@ -279,7 +319,7 @@ export default function TechSkills() {
                       </span>
                       <ArrowUpRight
                         aria-hidden="true"
-                        className="size-4 shrink-0 text-stone-400 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 group-hover:text-green-200"
+                        className="size-4 shrink-0 text-stone-400 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 group-hover:text-green-200 group-focus-visible:text-green-200"
                       />
                     </span>
                   </button>
