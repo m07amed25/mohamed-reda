@@ -152,11 +152,11 @@ test("Homepage, Navbar, and Footer integrate the #cv section cleanly", () => {
 
   assert.match(
     navbarSource,
-    /\{\s*label:\s*"CV",\s*href:\s*"#cv",\s*number:\s*"04"\s*\}/,
+    /\{\s*label:\s*"CV",\s*href:\s*"#cv",\s*number:\s*"05"\s*\}/,
   );
   assert.match(
     navbarSource,
-    /\{\s*label:\s*"Contact",\s*href:\s*"#contact",\s*number:\s*"05"\s*\}/,
+    /\{\s*label:\s*"Contact",\s*href:\s*"#contact",\s*number:\s*"06"\s*\}/,
   );
   assert.match(footerSource, /\{\s*label:\s*"CV",\s*href:\s*"#cv"\s*\}/);
 });

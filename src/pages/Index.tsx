@@ -6,6 +6,7 @@ import { Hero } from "@/components/hero/hero";
 import Navbar from "@/components/Navbar";
 import Philosophy from "@/components/philosophy/Philosophy";
 import SelectedWork from "@/components/SelectedWork";
+import TechSkills from "@/components/skills/TechSkills";
 import { Bookademo3 } from "@/components/ui/book-a-demo-3";
 import { Footer } from "@/components/ui/footer";
 
@@ -24,6 +25,7 @@ const Index = () => (
     <Hero />
     <div id="about" />
     <About />
+    <TechSkills />
 
     <div className="relative z-20">
       <SelectedWork />
