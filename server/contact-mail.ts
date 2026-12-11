@@ -159,7 +159,7 @@ function buildOwnerSubject(inquiry: Inquiry) {
 
 function buildReceiptSubject(inquiry: Inquiry) {
   const firstName = getFirstName(inquiry.name);
-  return `Thanks for reaching out, ${firstName} — Mohamed Reda`;
+  return `Thanks for reaching out, ${firstName} - Mohamed Reda`;
 }
 
 function buildOwnerPreview(inquiry: Inquiry) {

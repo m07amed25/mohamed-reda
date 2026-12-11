@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"
+     role="img" aria-labelledby="title">
+  <title id="title">Mohamed Reda — Keystone Span symbol</title>
+  <path fill="#111111" d="M 28 32 H 164 A 64 64 0 0 1 228 96 H 164 L 128 132 L 92 96 H 28 Z"/>
+  <path fill="#111111" d="M 28 116 H 84 L 116 148 V 224 H 28 Z"/>
+  <path fill="#111111" d="M 172 116 H 228 V 224 H 140 V 148 Z"/>
+</svg>

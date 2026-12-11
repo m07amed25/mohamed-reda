@@ -1,6 +1,5 @@
 import { motion } from "motion/react";
 import { StarsBackground } from "@/components/animate-ui/backgrounds/stars";
-import { AvailabilityBadge } from "./availability-badge";
 import { MobileContactCTA, SpinningCTA } from "./contact-cta";
 import { CubeSculpture } from "./cube-sculpture";
 import { HeroHeading } from "./hero-heading";
@@ -12,7 +11,6 @@ export const Hero = () => (
       className="flex min-h-dvh flex-col pl-6 pr-20 pt-24 pb-[max(2.5rem,env(safe-area-inset-bottom))] md:pl-10 md:pr-28"
       pointerEvents={false}
     >
-      <AvailabilityBadge />
       <SocialStrip />
       <div className="z-10 mt-auto mb-6 md:mb-8">
         <motion.div

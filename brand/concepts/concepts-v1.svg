@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="984" viewBox="0 0 1600 984"><defs><filter id="grey"><feColorMatrix type="saturate" values="0"/></filter></defs><rect width="1600" height="984" fill="#f7f7f4"/><text x="60" y="78" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#161616">Mohamed Reda — Round 1 Concepts (v1 draft)</text><text x="60" y="116" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#6b6b6b">Concepts for review — pick a direction (or tell me what you like in each).</text><rect x="60" y="150" width="474.667" height="774" rx="18" fill="#fff" stroke="#161616" stroke-width="2"/><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg"
+     role="img" aria-labelledby="title" viewBox="0 0 256 256" x="90" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c0-title">Mohamed Reda — Keystone MR symbol</title>
+  <path fill="#111111" d="M 18 44 H 48 L 85 108.09 L 122 44 H 182 A 52 52 0 0 1 198.99 145.15 L 237.59 212 H 202.95 L 166 148 V 120 H 182 A 24 24 0 0 0 182 72 H 152 V 212 H 122 V 104 L 85 168.09 L 48 104 V 212 H 18 Z"/>
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg"
+     role="img" aria-labelledby="title" viewBox="0 0 1016 256" x="90" y="514" width="414.667" height="120" preserveAspectRatio="xMidYMid meet">
+  <title id="l0-title">Mohamed Reda — Keystone MR horizontal lockup</title>
+  <g id="l0-symbol" transform="translate(16 40.96) scale(0.68)">
+    <path fill="#111111" d="M 18 44 H 48 L 85 108.09 L 122 44 H 182 A 52 52 0 0 1 198.99 145.15 L 237.59 212 H 202.95 L 166 148 V 120 H 182 A 24 24 0 0 0 182 72 H 152 V 212 H 122 V 104 L 85 168.09 L 48 104 V 212 H 18 Z"/>
+  </g>
+  <g id="l0-wordmark">
+    <path fill="#111111" d="M261.4 137.8 274.4 92H291.2V160H279.6V107.2L280.1 110.2L267.1 152.4H255.7L242.7 111.1L243.2 107.2V160H231.6V92H248.4Z"/>
+    <path fill="#111111" d="M333.7 160.7Q326.2 160.7 320.6 157.6Q315.1 154.5 312 148.8Q308.9 143.2 308.9 135.6V116.4Q308.9 108.8 312 103.2Q315.1 97.5 320.6 94.4Q326.2 91.3 333.7 91.3Q341.2 91.3 346.8 94.4Q352.4 97.5 355.5 103.2Q358.5 108.8 358.5 116.4V135.6Q358.5 143.2 355.5 148.8Q352.4 154.5 346.8 157.6Q341.2 160.7 333.7 160.7ZM333.7 147.9Q339 147.9 342.1 144.6Q345.3 141.3 345.3 136V116Q345.3 110.6 342.1 107.4Q339 104.1 333.7 104.1Q328.5 104.1 325.3 107.4Q322.2 110.6 322.2 116V136Q322.2 141.3 325.3 144.6Q328.5 147.9 333.7 147.9Z"/>
+    <path fill="#111111" d="M413.4 160V92H426.2V160ZM376.2 160V92H389V160ZM382.1 132.5V120.1H421.7V132.5Z"/>
+    <path fill="#111111" d="M438.7 160 464.7 92H472.9L498.9 160H485.1L468.8 113.6L452.5 160ZM451.2 149.1V136.8H487V149.1Z"/>
+    <path fill="#111111" d="M541.2 137.8 554.2 92H571V160H559.4V107.2L559.9 110.2L546.9 152.4H535.5L522.5 111.1L523 107.2V160H511.4V92H528.3Z"/>
+    <path fill="#111111" d="M589.4 160V92H602.2V160ZM594 160V147.7H635V160ZM594 132.4V120.1H629.8V132.4ZM594 104.3V92H635V104.3Z"/>
+    <path fill="#111111" d="M657.2 160V147.7H673.5Q679.8 147.7 683.3 144.6Q686.7 141.5 686.7 136V116Q686.7 110.4 683.3 107.4Q679.8 104.3 673.5 104.3H657.2V92H673.2Q686 92 693 98.4Q700 104.8 700 116.4V135.6Q700 142.9 697 148.4Q694 153.9 688.1 156.9Q682.1 160 673.2 160ZM650.7 160V92H663.5V160Z"/>
+    <path fill="#111111" d="M747.2 131.2V122.2H770.4Q774.6 122.2 777.1 119.3Q779.7 116.4 779.7 111.6Q779.7 106.8 777.1 103.9Q774.6 101 770.4 101H747.2V92H770.1Q776 92 780.5 94.4Q784.9 96.9 787.4 101.3Q789.8 105.7 789.8 111.6Q789.8 117.5 787.3 121.9Q784.8 126.3 780.4 128.8Q776 131.2 770.1 131.2ZM743.1 160V92H752.6V160ZM781.3 160 765.8 129.1 775.3 127 792.7 160Z"/>
+    <path fill="#111111" d="M810.3 160V92H819.8V160ZM814.9 160V150.9H854V160ZM814.9 130.8V121.7H848.8V130.8ZM814.9 101.1V92H854V101.1Z"/>
+    <path fill="#111111" d="M879.4 160V150.9H894.8Q902.3 150.9 906.5 147Q910.6 143.1 910.6 136V116Q910.6 108.9 906.5 105Q902.3 101.1 894.8 101.1H879.4V92H894.5Q906.9 92 913.6 98.4Q920.4 104.8 920.4 116.4V135.6Q920.4 143.4 917.3 148.8Q914.3 154.2 908.5 157.1Q902.7 160 894.5 160ZM873 160V92H882.5V160Z"/>
+    <path fill="#111111" d="M933.4 160 958.4 92H966.6L991.6 160H981.3L962.5 105.1L943.6 160ZM944.9 145.1V136H980.7V145.1Z"/>
+  </g>
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg"
+     role="img" aria-labelledby="title" viewBox="0 0 256 256" x="90" y="660" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s064-title">Mohamed Reda — Keystone MR symbol</title>
+  <path fill="#111111" d="M 18 44 H 48 L 85 108.09 L 122 44 H 182 A 52 52 0 0 1 198.99 145.15 L 237.59 212 H 202.95 L 166 148 V 120 H 182 A 24 24 0 0 0 182 72 H 152 V 212 H 122 V 104 L 85 168.09 L 48 104 V 212 H 18 Z"/>
+</svg>
+</g><text x="122" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg"
+     role="img" aria-labelledby="title" viewBox="0 0 256 256" x="180" y="692" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s032-title">Mohamed Reda — Keystone MR symbol</title>
+  <path fill="#111111" d="M 18 44 H 48 L 85 108.09 L 122 44 H 182 A 52 52 0 0 1 198.99 145.15 L 237.59 212 H 202.95 L 166 148 V 120 H 182 A 24 24 0 0 0 182 72 H 152 V 212 H 122 V 104 L 85 168.09 L 48 104 V 212 H 18 Z"/>
+</svg>
+</g><text x="196" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg"
+     role="img" aria-labelledby="title" viewBox="0 0 256 256" x="238" y="708" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s016-title">Mohamed Reda — Keystone MR symbol</title>
+  <path fill="#111111" d="M 18 44 H 48 L 85 108.09 L 122 44 H 182 A 52 52 0 0 1 198.99 145.15 L 237.59 212 H 202.95 L 166 148 V 120 H 182 A 24 24 0 0 0 182 72 H 152 V 212 H 122 V 104 L 85 168.09 L 48 104 V 212 H 18 Z"/>
+</svg>
+</g><text x="246" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="90.0" y="780" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">A · Keystone MR</text><text x="90.0" y="808" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#161616" letter-spacing="1.5">RECOMMENDED</text><text x="90.0" y="842" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">M and R locked on one shared architectural</text><text x="90.0" y="868" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">pillar.</text><rect x="562.667" y="150" width="474.667" height="774" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg"
+     role="img" aria-labelledby="title" viewBox="0 0 256 256" x="592.667" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c1-title">Mohamed Reda — Monolith M symbol</title>
+  <path fill="#111111" d="M 24 32 H 64 L 114 82 L 86 110 L 64 88 V 224 H 24 Z"/>
+  <path fill="#111111" d="M 192 32 H 232 V 224 H 192 V 88 L 128 152 L 100 124 Z"/>
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg"
+     role="img" aria-labelledby="title" viewBox="0 0 904 256" x="592.667" y="514" width="414.667" height="120" preserveAspectRatio="xMidYMid meet">
+  <title id="l1-title">Mohamed Reda — Monolith M horizontal lockup</title>
+  <g id="l1-symbol" transform="translate(16 43.52) scale(0.66)">
+    <path fill="#111111" d="M 24 32 H 64 L 114 82 L 86 110 L 64 88 V 224 H 24 Z"/>
+    <path fill="#111111" d="M 192 32 H 232 V 224 H 192 V 88 L 128 152 L 100 124 Z"/>
+  </g>
+  <g id="l1-wordmark">
+    <path fill="#111111" d="M258.3 137.8 271.2 92H288.1V160H276.5V107.2L276.9 110.2L263.9 152.4H252.6L239.6 111.1L240.1 107.2V160H228.4V92H245.3Z"/>
+    <path fill="#111111" d="M321.7 160.7Q311.7 160.7 306.2 155.2Q300.7 149.6 300.7 139.6V131.7Q300.7 121.7 306.2 116.2Q311.7 110.8 321.7 110.8Q331.7 110.8 337.2 116.2Q342.6 121.7 342.6 131.7V139.7Q342.6 149.7 337.2 155.2Q331.7 160.7 321.7 160.7ZM321.7 148.4Q325.5 148.4 327.7 146.1Q329.8 143.8 329.8 139.7V131.7Q329.8 127.6 327.7 125.3Q325.5 123.1 321.7 123.1Q317.8 123.1 315.7 125.3Q313.6 127.6 313.6 131.7V139.7Q313.6 143.8 315.7 146.1Q317.8 148.4 321.7 148.4Z"/>
+    <path fill="#111111" d="M355 160V92H367.8V160ZM383.1 160V130.6Q383.1 127 381 125Q379 123.1 375.3 123.1Q371.7 123.1 369.8 125.1Q367.8 127.1 367.8 130.7L366.9 119.9Q369 115.5 372 113.1Q375 110.8 379.8 110.8Q387.5 110.8 391.7 115.9Q395.9 121.1 395.9 130.5V160Z"/>
+    <path fill="#111111" d="M435.9 160V129.2Q435.9 125.9 433.7 124Q431.4 122.2 427.3 122.2Q424.6 122.2 421.9 123.1Q419.3 123.9 417.2 125.6L409.2 117.8Q412.2 114.4 416.9 112.6Q421.7 110.8 427.5 110.8Q437.1 110.8 442.3 115.5Q447.6 120.2 447.6 128.8V160ZM422.4 160.7Q414.6 160.7 410.7 157Q406.9 153.3 406.9 145.7Q406.9 138.4 411.2 134.9Q415.5 131.3 424.2 131.3H436.3L437 141.1H424.2Q421.3 141.1 419.9 142.2Q418.4 143.3 418.4 145.7Q418.4 148.1 420.3 149.2Q422.1 150.4 425.8 150.4Q430.8 150.4 433.4 149.2Q435.9 148 435.9 145.5L436.9 152.6Q436.6 155.4 434.4 157.2Q432.2 159 429 159.8Q425.8 160.7 422.4 160.7Z"/>
+    <path fill="#111111" d="M517.4 160V132Q517.4 127.7 515.4 125.4Q513.4 123.1 509.6 123.1Q505.9 123.1 504 125.3Q502 127.5 502 131.6L499.6 120.4Q501.9 115.7 505.6 113.3Q509.2 110.8 513.7 110.8Q521.6 110.8 525.9 116.3Q530.3 121.8 530.3 131.9V160ZM460.9 160V111.5H473.7V160ZM489.2 160V132Q489.2 127.7 487.1 125.4Q485 123.1 481.1 123.1Q477.6 123.1 475.6 125.1Q473.7 127.1 473.7 130.7L472.7 119.9Q474.8 115.5 478 113.1Q481.2 110.8 485.7 110.8Q493.4 110.8 497.7 116.3Q502 121.8 502 131.9V160Z"/>
+    <path fill="#111111" d="M564.4 160.7Q553.8 160.7 548 155Q542.2 149.3 542.2 139V133.5Q542.2 122.6 547.8 116.7Q553.3 110.8 563.5 110.8Q573.2 110.8 578.4 117.8Q583.7 124.9 583.7 137.8V141H550.5V132.3H572L571.9 131.2Q571.3 127 569.2 124.7Q567.1 122.4 563.5 122.4Q558.9 122.4 556.4 125.2Q553.8 127.9 553.8 133V139.1Q553.8 144.1 556.6 146.8Q559.4 149.5 564.4 149.5Q567 149.5 569.5 148.6Q572 147.7 574.1 146L582.4 153.5Q578.6 156.9 573.9 158.8Q569.2 160.7 564.4 160.7Z"/>
+    <path fill="#111111" d="M621.5 160V92H634.3V160ZM610.2 160.7Q602.4 160.7 598.1 155.2Q593.9 149.7 593.9 139.7V131.9Q593.9 121.8 598.1 116.3Q602.4 110.8 610.2 110.8Q614 110.8 617.3 113.1Q620.5 115.4 622.4 119.6L621.5 130.4Q621.5 127.9 620.6 126.2Q619.8 124.4 618.1 123.5Q616.5 122.6 614.2 122.6Q610.6 122.6 608.7 125.1Q606.7 127.5 606.7 132V139.7Q606.7 144.1 608.7 146.4Q610.6 148.8 614.2 148.8Q616.5 148.8 618.1 147.9Q619.8 147 620.6 145.4Q621.5 143.7 621.5 141.3L622.1 152.4Q620.7 156.4 617.5 158.5Q614.4 160.7 610.2 160.7Z"/>
+    <path fill="#111111" d="M678.1 131.4V121.9H701.3Q705.4 121.9 707.8 119.1Q710.2 116.3 710.2 111.7Q710.2 107.1 707.8 104.2Q705.4 101.4 701.3 101.4H678.1V92H701.1Q707 92 711.5 94.4Q715.9 96.9 718.3 101.3Q720.8 105.7 720.8 111.7Q720.8 117.6 718.3 122Q715.8 126.5 711.4 128.9Q707 131.4 701.1 131.4ZM673.8 160V92H683.8V160ZM711.8 160 696.1 129.3 706.1 127.2 723.6 160Z"/>
+    <path fill="#111111" d="M755 160.7Q744.8 160.7 739.2 155Q733.6 149.4 733.6 139V133.5Q733.6 122.6 738.9 116.7Q744.3 110.8 754.1 110.8Q763.3 110.8 768.4 117.5Q773.5 124.3 773.5 136.6V139.7H740.7V131.9H764.1L764 131.8Q763.6 126.1 761 122.9Q758.5 119.7 754.1 119.7Q748.8 119.7 745.9 123.2Q743 126.6 743 133V139.1Q743 145 746.1 148.2Q749.3 151.4 755 151.4Q757.8 151.4 760.6 150.2Q763.4 149.1 765.7 147L772.2 153.5Q768.6 156.9 764 158.8Q759.5 160.7 755 160.7Z"/>
+    <path fill="#111111" d="M814.4 160V92H824.4V160ZM802.3 160.8Q794.3 160.8 790 155.6Q785.6 150.4 785.6 140.9V130.6Q785.6 121.1 789.9 115.8Q794.2 110.6 801.9 110.6Q806.2 110.6 809.7 112.9Q813.2 115.1 815.4 119.2L814.4 129.3Q814.4 126.2 813.3 124.1Q812.2 122 810.2 120.8Q808.1 119.7 805.2 119.7Q800.6 119.7 798.1 122.6Q795.5 125.5 795.5 130.7V140.9Q795.5 146.1 798.1 148.9Q800.6 151.7 805.2 151.7Q808.1 151.7 810.2 150.6Q812.2 149.4 813.3 147.2Q814.4 145.1 814.4 142L815.1 152.4Q813.7 155.7 810.5 158.3Q807.4 160.8 802.3 160.8Z"/>
+    <path fill="#111111" d="M866.6 160V129.2Q866.6 124.6 864.1 122.1Q861.6 119.6 857 119.6Q854.2 119.6 851.4 120.4Q848.6 121.3 846.4 122.9L839.4 117.8Q842.1 114.4 846.7 112.6Q851.2 110.8 856.8 110.8Q866 110.8 871 115.5Q876 120.2 876 128.8V160ZM854.5 160.7Q845.8 160.7 841.4 157Q837 153.3 837 145.7Q837 138.4 841.1 134.9Q845.2 131.3 853.5 131.3H867L867.7 139.2H853.5Q849.9 139.2 848.1 140.8Q846.3 142.4 846.3 145.7Q846.3 149.2 848.7 150.9Q851.1 152.6 855.9 152.6Q861.2 152.6 863.9 151.4Q866.6 150.3 866.6 147.8L867.6 154.7Q866.5 156.7 864.6 158.1Q862.6 159.4 860.1 160Q857.6 160.7 854.5 160.7Z"/>
+  </g>
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg"
+     role="img" aria-labelledby="title" viewBox="0 0 256 256" x="592.667" y="660" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s164-title">Mohamed Reda — Monolith M symbol</title>
+  <path fill="#111111" d="M 24 32 H 64 L 114 82 L 86 110 L 64 88 V 224 H 24 Z"/>
+  <path fill="#111111" d="M 192 32 H 232 V 224 H 192 V 88 L 128 152 L 100 124 Z"/>
+</svg>
+</g><text x="624.667" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg"
+     role="img" aria-labelledby="title" viewBox="0 0 256 256" x="682.667" y="692" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s132-title">Mohamed Reda — Monolith M symbol</title>
+  <path fill="#111111" d="M 24 32 H 64 L 114 82 L 86 110 L 64 88 V 224 H 24 Z"/>
+  <path fill="#111111" d="M 192 32 H 232 V 224 H 192 V 88 L 128 152 L 100 124 Z"/>
+</svg>
+</g><text x="698.667" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg"
+     role="img" aria-labelledby="title" viewBox="0 0 256 256" x="740.667" y="708" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s116-title">Mohamed Reda — Monolith M symbol</title>
+  <path fill="#111111" d="M 24 32 H 64 L 114 82 L 86 110 L 64 88 V 224 H 24 Z"/>
+  <path fill="#111111" d="M 192 32 H 232 V 224 H 192 V 88 L 128 152 L 100 124 Z"/>
+</svg>
+</g><text x="748.667" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="592.6666666666667" y="780" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">B · Monolith M</text><text x="592.6666666666667" y="814" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">A monumental M cleaved by one 45° diagonal</text><text x="592.6666666666667" y="840" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">channel.</text><rect x="1065.33" y="150" width="474.667" height="774" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg"
+     role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1095.33" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c2-title">Mohamed Reda — Keystone Span symbol</title>
+  <path fill="#111111" d="M 28 32 H 164 A 64 64 0 0 1 228 96 H 164 L 128 132 L 92 96 H 28 Z"/>
+  <path fill="#111111" d="M 28 116 H 84 L 116 148 V 224 H 28 Z"/>
+  <path fill="#111111" d="M 172 116 H 228 V 224 H 140 V 148 Z"/>
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg"
+     role="img" aria-labelledby="title" viewBox="0 0 1040 256" x="1095.33" y="514" width="414.667" height="120" preserveAspectRatio="xMidYMid meet">
+  <title id="l2-title">Mohamed Reda — Keystone Span horizontal lockup</title>
+  <g id="l2-symbol" transform="translate(16 43.52) scale(0.66)">
+    <path fill="#111111" d="M 28 32 H 164 A 64 64 0 0 1 228 96 H 164 L 128 132 L 92 96 H 28 Z"/>
+    <path fill="#111111" d="M 28 116 H 84 L 116 148 V 224 H 28 Z"/>
+    <path fill="#111111" d="M 172 116 H 228 V 224 H 140 V 148 Z"/>
+  </g>
+  <g id="l2-wordmark">
+    <path fill="#111111" d="M260.3 137.6 275 92H289.9V160H278.8V107.7L279.3 110.7L265.4 152H255.2L241.3 111.6L241.7 107.7V160H230.7V92H245.6Z"/>
+    <path fill="#111111" d="M335.3 160.7Q327.9 160.7 322.4 157.6Q316.8 154.5 313.8 148.8Q310.7 143.2 310.7 135.6V116.4Q310.7 108.8 313.8 103.2Q316.8 97.5 322.4 94.4Q327.9 91.3 335.3 91.3Q342.7 91.3 348.3 94.4Q353.8 97.5 356.9 103.2Q359.9 108.8 359.9 116.4V135.6Q359.9 143.2 356.9 148.8Q353.8 154.5 348.3 157.6Q342.7 160.7 335.3 160.7ZM335.3 148.7Q340.8 148.7 344.2 145.2Q347.5 141.7 347.5 136V116Q347.5 110.2 344.2 106.7Q340.8 103.3 335.3 103.3Q329.8 103.3 326.5 106.7Q323.1 110.2 323.1 116V136Q323.1 141.7 326.5 145.2Q329.8 148.7 335.3 148.7Z"/>
+    <path fill="#111111" d="M418.3 160V92H430.3V160ZM380.7 160V92H392.7V160ZM386.7 132.1V120.6H425.8V132.1Z"/>
+    <path fill="#111111" d="M446 160 471.8 92H479.9L505.7 160H492.8L475.8 111.5L458.9 160ZM458.3 148.1V136.6H494V148.1Z"/>
+    <path fill="#111111" d="M551 137.6 565.7 92H580.6V160H569.5V107.7L570 110.7L556 152H545.9L532 111.6L532.4 107.7V160H521.4V92H536.3Z"/>
+    <path fill="#111111" d="M602.8 160V92H614.8V160ZM607.4 160V148.5H647.9V160ZM607.4 132V120.5H642.7V132ZM607.4 103.5V92H647.9V103.5Z"/>
+    <path fill="#111111" d="M673.3 160V148.5H689.4Q696 148.5 699.6 145.2Q703.3 141.9 703.3 136V116Q703.3 110 699.6 106.8Q696 103.5 689.4 103.5H673.3V92H689.1Q701.8 92 708.7 98.4Q715.7 104.8 715.7 116.4V135.6Q715.7 143 712.7 148.5Q709.7 154 703.7 157Q697.8 160 689.1 160ZM666.8 160V92H678.8V160Z"/>
+    <path fill="#111111" d="M765.8 132.3V120.8H789.4Q792.7 120.8 794.7 118.4Q796.6 116 796.7 112.1Q796.7 108.2 794.7 105.9Q792.7 103.5 789.4 103.5H765.8V92H790.1Q795.8 92 800.1 94.5Q804.4 97 806.7 101.5Q809.1 106 809.1 112.1Q809.1 118.2 806.7 122.7Q804.3 127.3 800.1 129.8Q795.8 132.3 790.1 132.3ZM761 160V92H773V160ZM797.5 160 781.2 130.2 793.9 128 812 160Z"/>
+    <path fill="#111111" d="M830.2 160V92H842.2V160ZM834.8 160V148.5H875.3V160ZM834.8 132V120.5H870.2V132ZM834.8 103.5V92H875.3V103.5Z"/>
+    <path fill="#111111" d="M900.7 160V148.5H916.8Q923.4 148.5 927.1 145.2Q930.7 141.9 930.7 136V116Q930.7 110 927.1 106.8Q923.4 103.5 916.8 103.5H900.7V92H916.5Q929.2 92 936.2 98.4Q943.1 104.8 943.1 116.4V135.6Q943.1 143 940.1 148.5Q937.1 154 931.2 157Q925.2 160 916.5 160ZM894.3 160V92H906.3V160Z"/>
+    <path fill="#111111" d="M956 160 981.8 92H989.9L1015.7 160H1002.8L985.8 111.5L968.9 160ZM968.3 148.1V136.6H1004V148.1Z"/>
+  </g>
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg"
+     role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1095.33" y="660" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s264-title">Mohamed Reda — Keystone Span symbol</title>
+  <path fill="#111111" d="M 28 32 H 164 A 64 64 0 0 1 228 96 H 164 L 128 132 L 92 96 H 28 Z"/>
+  <path fill="#111111" d="M 28 116 H 84 L 116 148 V 224 H 28 Z"/>
+  <path fill="#111111" d="M 172 116 H 228 V 224 H 140 V 148 Z"/>
+</svg>
+</g><text x="1127.33" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg"
+     role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1185.33" y="692" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s232-title">Mohamed Reda — Keystone Span symbol</title>
+  <path fill="#111111" d="M 28 32 H 164 A 64 64 0 0 1 228 96 H 164 L 128 132 L 92 96 H 28 Z"/>
+  <path fill="#111111" d="M 28 116 H 84 L 116 148 V 224 H 28 Z"/>
+  <path fill="#111111" d="M 172 116 H 228 V 224 H 140 V 148 Z"/>
+</svg>
+</g><text x="1201.33" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg"
+     role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1243.33" y="708" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s216-title">Mohamed Reda — Keystone Span symbol</title>
+  <path fill="#111111" d="M 28 32 H 164 A 64 64 0 0 1 228 96 H 164 L 128 132 L 92 96 H 28 Z"/>
+  <path fill="#111111" d="M 28 116 H 84 L 116 148 V 224 H 28 Z"/>
+  <path fill="#111111" d="M 172 116 H 228 V 224 H 140 V 148 Z"/>
+</svg>
+</g><text x="1251.33" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="1095.3333333333335" y="780" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">C · Keystone Span</text><text x="1095.3333333333335" y="814" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">Two grounded piers under one</text><text x="1095.3333333333335" y="840" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">sharp-meets-curved span.</text></svg>
