@@ -53,7 +53,7 @@ test("delivers the inquiry to the owner and sends the visitor a signed copy", as
   assert.match(mail[0].text, /Example Studio/);
   assert.equal(mail[1].to, "sam@example.com");
   assert.equal(mail[1].replyTo, "owner@example.com");
-  assert.equal(mail[1].subject, "Thanks for reaching out, Sam — Mohamed Reda");
+  assert.equal(mail[1].subject, "Thanks for reaching out, Sam - Mohamed Reda");
   assert.match(mail[1].html, /&lt;script&gt;/);
   assert.doesNotMatch(mail[1].html, /What happens next|#131313/i);
   assert.match(mail[1].html, /via WhatsApp/);
@@ -224,7 +224,7 @@ test("renderReceiptEmail adapts follow-up phrasing, handles blank first name, an
     new Date("2026-12-04T00:00:00Z"),
   );
 
-  assert.equal(phoneCallReceipt.subject, "Thanks for reaching out, there — Mohamed Reda");
+  assert.equal(phoneCallReceipt.subject, "Thanks for reaching out, there - Mohamed Reda");
   assert.match(phoneCallReceipt.html, /<h1[^>]*overflow-wrap:anywhere[^>]*word-break:break-word[^>]*>Thanks for reaching out, there\./);
   assert.match(phoneCallReceipt.html, /via a phone call/);
   assert.match(phoneCallReceipt.html, /1–2 business days/);

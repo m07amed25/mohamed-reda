@@ -7,6 +7,7 @@ import "./footer.css";
 
 const pageLinks = [
   { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
   { label: "Work", href: "#work" },
   { label: "CV", href: "#cv" },
   { label: "Contact", href: "#contact" },

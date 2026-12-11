@@ -1,0 +1,694 @@
+{
+  "ok": true,
+  "jobId": "003-tech-skills-showcase-section",
+  "jobType": "feature",
+  "branch": "factory/003-tech-skills-showcase-section",
+  "baseBranch": "main",
+  "commitSha": "0c664b18b70efe0647fae4dee11b45d74d015e55",
+  "timestamp": "2026-12-11T15:12:08Z",
+  "checks": [
+    {
+      "name": "lint",
+      "command": "npm run lint",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 22750,
+      "stdout": "> mohamed-reda@0.0.0 lint\n> eslint .",
+      "stderr": ""
+    },
+    {
+      "name": "test",
+      "command": "npm run test",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 12421,
+      "stdout": "> mohamed-reda@0.0.0 test\n> node --test tests/*.test.ts\n\n\u2714 the compiled contact function loads and handles requests (8662.4415ms)\n\u2714 shouldPreventLenisScroll returns true only for overflowing textareas (6.4195ms)\n\u2714 scrollToHashTarget resizes Lenis, focuses #contact, updates hash, and smooth-scrolls (6.2359ms)\n\u2714 scrollToHashTarget scrolls to 0 for #top (0.4166ms)\n\u2714 scrollToHashTarget leaves modified clicks and reduced-motion navigation to the browser (0.7538ms)\n\u2714 scrollToHashTarget ignores missing targets and already-matching hashes do not duplicate history (0.7408ms)\nContact receipt delivery failed.\nContact inquiry delivery failed.\n\u2714 delivers the inquiry to the owner and sends the visitor a signed copy (335.3467ms)\n\u2714 accepts an inquiry without the optional contact fields (46.7266ms)\n\u2714 defaults an entered budget to USD when no currency is supplied (44.1079ms)\n\u2714 keeps a delivered inquiry successful if its copy cannot be sent (62.672ms)\n\u2714 rejects invalid, cross-origin, and oversized requests without sending mail (23.2068ms)\n\u2714 ignores the bot field and limits repeated submissions to one recipient (11.49ms)\n\u2714 returns a failure when the inquiry cannot be delivered (3.3196ms)\n\u2714 renderOwnerEmail renders a minimal, responsive, single-column template without heavy chrome (42.2268ms)\n\u2714 renderReceiptEmail adapts follow-up phrasing, handles blank first name, and stays minimal (57.5117ms)\n\u2714 wraps unbreakable header/subtitle/footer strings and applies dark-mode background inside body wrappers (60.0398ms)\n\u2714 cvData contains complete, accurate profile and normalized Mansoura location (10.2804ms)\n\u2714 cvData contains exact experience, education, skills, projects, activities, and personal skills (3.2314ms)\n\u2714 cvData uses only safe URL schemes and contains no placeholder copy (8.7041ms)\n\u2714 CvSection uses shadcn/ui components and enforces accessibility & security invariants (0.692ms)\n\u2714 Homepage, Navbar, and Footer integrate the #cv section cleanly (2.627ms)\n\u2714 public/Mohamed-Reda-Ali-CV.pdf is a valid downloadable PDF asset (5.4488ms)\n\u2714 philosophyIntro exposes the clean minimal heading and lead without slop (8.8661ms)\n\u2714 principles have sequential 01\u201303 indices and direct, unambiguous copy (8.8394ms)\n\u2714 principle project links are valid HTTPS URLs with no duplicate destinations (3.9885ms)\n\u2714 Philosophy heading preserves word spacing and list preserves VoiceOver semantics (3.1088ms)\n\u2714 skillCategories defines the exact 4 domains with valid constrained metadata (16.3782ms)\n\u2714 techSkills contains all 71 unique technologies across exact category counts and filter helpers (5.2303ms)\n\u2714 every skill iconKey maps to a verified local vector component or react-icons export (345.0796ms)\n\u2714 every skill brandColor and category accentColor meets WCAG AA (>= 4.5:1) against dark surfaces (4.2934ms)\n\u2714 TechSkills enforces accessibility, security, stacking, motion safety, and site-wide navigation integration (2.3877ms)\n\u2139 tests 31\n\u2139 suites 0\n\u2139 pass 31\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 10516.5197",
+      "stderr": ""
+    },
+    {
+      "name": "build",
+      "command": "npm run build",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 27891,
+      "stdout": "> mohamed-reda@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.3.6 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n\u2713 3704 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                     2.18 kB \u2502 gzip:   0.71 kB\ndist/assets/App-CqMRilU5.css        9.47 kB \u2502 gzip:   2.35 kB\ndist/assets/index-CDYJVX8X.css    111.91 kB \u2502 gzip:  19.10 kB\ndist/assets/index-U2ilz08v.js     266.66 kB \u2502 gzip:  84.97 kB\ndist/assets/App-DC6x3mwD.js     1,842.70 kB \u2502 gzip: 533.23 kB\n\n\u001b[32m\u2713 built in 2.11s\u001b[39m",
+      "stderr": "\u001b[33m[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m"
+    }
+  ],
+  "secretFindings": [],
+  "protectedPathHits": [],
+  "mergeCheck": {
+    "checked": true,
+    "hasConflict": false,
+    "details": "Clean merge dry-run"
+  },
+  "blastRadius": {
+    "enabled": true,
+    "autoRouteRolesEnabled": true,
+    "escalateOnCritical": true,
+    "score": 40,
+    "tier": "MEDIUM",
+    "requiresHumanApproval": false,
+    "summary": {
+      "filesChanged": 12,
+      "sourceFilesChanged": 9,
+      "testFilesChanged": 3,
+      "linesAdded": 2062,
+      "linesDeleted": 9,
+      "totalChurn": 2071,
+      "directoriesTouched": 6,
+      "impactedDependents": 1,
+      "maxFanIn": 3
+    },
+    "factors": [
+      {
+        "id": "large-diff",
+        "label": "Large diff / wide footprint",
+        "points": 20,
+        "detail": "9 source file(s), 2071 LOC churn"
+      },
+      {
+        "id": "cross-cutting",
+        "label": "Cross-cutting directory spread",
+        "points": 10,
+        "detail": "Touches 6 distinct directories"
+      },
+      {
+        "id": "perf-surface",
+        "label": "Performance, caching, concurrency, or build-config surface",
+        "points": 10,
+        "detail": "Touched: src/components/skills/skill-icons.tsx, src/data/skills.ts"
+      }
+    ],
+    "hotspots": [
+      {
+        "file": "src/data/skills.ts",
+        "fanIn": 3,
+        "sampleCallers": [
+          "src/components/skills/TechSkills.tsx",
+          "src/components/skills/skill-icons.tsx",
+          "tests/skills.test.ts"
+        ]
+      },
+      {
+        "file": "src/components/Navbar.tsx",
+        "fanIn": 1,
+        "sampleCallers": [
+          "src/pages/Index.tsx"
+        ]
+      },
+      {
+        "file": "src/components/skills/TechSkills.tsx",
+        "fanIn": 1,
+        "sampleCallers": [
+          "src/pages/Index.tsx"
+        ]
+      },
+      {
+        "file": "src/components/skills/brand-icons.tsx",
+        "fanIn": 1,
+        "sampleCallers": [
+          "src/components/skills/skill-icons.tsx"
+        ]
+      },
+      {
+        "file": "src/components/skills/skill-icons.tsx",
+        "fanIn": 1,
+        "sampleCallers": [
+          "src/components/skills/TechSkills.tsx"
+        ]
+      },
+      {
+        "file": "src/components/ui/footer.tsx",
+        "fanIn": 1,
+        "sampleCallers": [
+          "src/pages/Index.tsx"
+        ]
+      },
+      {
+        "file": "src/pages/Index.tsx",
+        "fanIn": 1,
+        "sampleCallers": [
+          "src/App.tsx"
+        ]
+      }
+    ],
+    "publicSymbolsRemoved": [],
+    "publicSymbolsAdded": [
+      "src/components/skills/TechSkills.tsx:TechSkills",
+      "src/components/skills/brand-icons.tsx:AuthJsIcon",
+      "src/components/skills/brand-icons.tsx:GroqIcon",
+      "src/components/skills/brand-icons.tsx:InngestIcon",
+      "src/components/skills/brand-icons.tsx:NextIntlIcon",
+      "src/components/skills/brand-icons.tsx:NuqsIcon",
+      "src/components/skills/brand-icons.tsx:ZustandIcon",
+      "src/components/skills/skill-icons.tsx:SkillIcon",
+      "src/components/skills/skill-icons.tsx:SkillIconComponent",
+      "src/data/skills.ts:SkillCategory",
+      "src/data/skills.ts:SkillCategoryId",
+      "src/data/skills.ts:SkillFilterId",
+      "src/data/skills.ts:SkillFilterTab",
+      "src/data/skills.ts:SkillIconKey",
+      "src/data/skills.ts:TechSkill",
+      "src/data/skills.ts:getFeaturedSkills",
+      "src/data/skills.ts:getSkillsByCategory",
+      "src/data/skills.ts:skillCategories",
+      "src/data/skills.ts:skillFilterTabs",
+      "src/data/skills.ts:techSkills"
+    ],
+    "autoRoutedRoles": [
+      "ux",
+      "ui",
+      "perf"
+    ],
+    "roleReasons": {
+      "ui": [
+        "UI/frontend files changed (src/components/Navbar.tsx, src/components/skills/TechSkills.tsx, src/components/skills/brand-icons.tsx)"
+      ],
+      "ux": [
+        "User-facing flow/page files changed (src/pages/Index.tsx)"
+      ],
+      "perf": [
+        "Performance/concurrency surface changed (src/components/skills/skill-icons.tsx, src/data/skills.ts)"
+      ]
+    }
+  },
+  "traceability": {
+    "hasArtifacts": true,
+    "builderTableFound": true,
+    "items": [
+      {
+        "id": "FR-001",
+        "kind": "requirement",
+        "status": "mapped",
+        "description": "System MUST render a dedicated Tech Skills showcase section (`<section id=\"skills\" aria-labelledby=\"skills-heading\" tabI",
+        "files": [
+          "src/components/skills/TechSkills.tsx",
+          "src/pages/Index.tsx"
+        ],
+        "tests": [
+          "TechSkills enforces accessibility",
+          "security",
+          "stacking",
+          "motion safety",
+          "and site-wide navigation integration"
+        ],
+        "verified": true
+      },
+      {
+        "id": "FR-002",
+        "kind": "requirement",
+        "status": "mapped",
+        "description": "System MUST maintain all 71 technologies and 4 category definitions in a single, pure, strongly typed static data module",
+        "files": [
+          "src/data/skills.ts"
+        ],
+        "tests": [
+          "skillCategories defines the exact 4 domains with valid constrained metadata",
+          "techSkills contains all 71 unique technologies across exact category counts and filter helpers"
+        ],
+        "verified": true
+      },
+      {
+        "id": "FR-003",
+        "kind": "requirement",
+        "status": "mapped",
+        "description": "System MUST provide 5 interactive category filter views via accessible tabs (**All**, **Frontend**, **Backend**, **CI/CD",
+        "files": [
+          "src/data/skills.ts",
+          "src/components/skills/TechSkills.tsx"
+        ],
+        "tests": [
+          "techSkills contains all 71 unique technologies across exact category counts and filter helpers",
+          "TechSkills enforces accessibility",
+          "security",
+          "stacking",
+          "motion safety",
+          "and site-wide navigation integration"
+        ],
+        "verified": true
+      },
+      {
+        "id": "FR-004",
+        "kind": "requirement",
+        "status": "mapped",
+        "description": "System MUST render a responsive bento-style grid featuring:",
+        "files": [
+          "src/components/skills/TechSkills.tsx",
+          "src/data/skills.ts"
+        ],
+        "tests": [
+          "techSkills contains all 71 unique technologies across exact category counts and filter helpers",
+          "TechSkills enforces accessibility",
+          "security",
+          "stacking",
+          "motion safety",
+          "and site-wide navigation integration"
+        ],
+        "verified": true
+      },
+      {
+        "id": "FR-005",
+        "kind": "requirement",
+        "status": "mapped",
+        "description": "System MUST render an authentic, crisp local vector brand logo for every single one of the 71 technologies with zero ext",
+        "files": [
+          "src/components/skills/brand-icons.tsx",
+          "src/components/skills/skill-icons.tsx"
+        ],
+        "tests": [
+          "every skill iconKey maps to a verified local vector component or react-icons export",
+          "TechSkills enforces accessibility",
+          "security",
+          "stacking",
+          "motion safety",
+          "and site-wide navigation integration"
+        ],
+        "verified": true
+      },
+      {
+        "id": "FR-006",
+        "kind": "requirement",
+        "status": "mapped",
+        "description": "System MUST implement a refined monochrome-to-brand-color hover and focus-visible glow interaction on skill tiles matchi",
+        "files": [
+          "src/components/skills/tech-skills.css",
+          "src/components/skills/TechSkills.tsx",
+          "src/data/skills.ts"
+        ],
+        "tests": [
+          "every skill brandColor and category accentColor meets WCAG AA (>= 4.5:1) against dark surfaces",
+          "TechSkills enforces accessibility",
+          "security",
+          "stacking",
+          "motion safety",
+          "and site-wide navigation integration"
+        ],
+        "verified": true
+      },
+      {
+        "id": "FR-007",
+        "kind": "requirement",
+        "status": "mapped",
+        "description": "System MUST integrate `#skills` into site navigation and deep-linking:",
+        "files": [
+          "src/components/Navbar.tsx",
+          "src/components/ui/footer.tsx",
+          "src/components/skills/TechSkills.tsx"
+        ],
+        "tests": [
+          "TechSkills enforces accessibility",
+          "security",
+          "stacking",
+          "motion safety",
+          "and site-wide navigation integration",
+          "Homepage",
+          "Navbar",
+          "and Footer integrate the #cv section cleanly"
+        ],
+        "verified": true
+      },
+      {
+        "id": "FR-008",
+        "kind": "requirement",
+        "status": "mapped",
+        "description": "System MUST enforce accessibility and motion safety:",
+        "files": [
+          "src/components/skills/TechSkills.tsx",
+          "src/components/skills/tech-skills.css",
+          "src/components/skills/skill-icons.tsx",
+          "src/components/skills/brand-icons.tsx"
+        ],
+        "tests": [
+          "TechSkills enforces accessibility",
+          "security",
+          "stacking",
+          "motion safety",
+          "and site-wide navigation integration"
+        ],
+        "verified": true
+      },
+      {
+        "id": "FR-009",
+        "kind": "requirement",
+        "status": "mapped",
+        "description": "System MUST NOT introduce any new runtime or dev npm dependencies.",
+        "files": [
+          "package.json",
+          "package-lock.json (unchanged)"
+        ],
+        "tests": [
+          "git diff --stat package.json package-lock.json (empty) + every skill iconKey maps to a verified local vector component or react-icons export"
+        ],
+        "verified": true
+      },
+      {
+        "id": "FR-010",
+        "kind": "requirement",
+        "status": "mapped",
+        "description": "System MUST include automated verification in `tests/skills.test.ts` (and update existing navbar number assertions in `t",
+        "files": [
+          "tests/skills.test.ts",
+          "tests/cv.test.ts"
+        ],
+        "tests": [
+          "All 5 tests in tests/skills.test.ts + all 6 tests in tests/cv.test.ts"
+        ],
+        "verified": true
+      },
+      {
+        "id": "FR-011",
+        "kind": "requirement",
+        "status": "mapped",
+        "description": "System MUST pass `npm run lint`, `npm test`, and `npm run build` with zero errors and zero introduced warnings.",
+        "files": [
+          "All feature",
+          "config & test files"
+        ],
+        "tests": [
+          "npm test",
+          "npm run lint",
+          "npm run build"
+        ],
+        "verified": true
+      },
+      {
+        "id": "SC-001",
+        "kind": "requirement",
+        "status": "mapped",
+        "description": "Visitors can locate and scan all 71 technologies across all 4 categories with 100% authentic vector brand logos rendered",
+        "files": [
+          "src/data/skills.ts",
+          "src/components/skills/brand-icons.tsx",
+          "src/components/skills/skill-icons.tsx",
+          "src/components/skills/TechSkills.tsx"
+        ],
+        "tests": [
+          "techSkills contains all 71 unique technologies across exact category counts and filter helpers",
+          "every skill iconKey maps to a verified local vector component or react-icons export",
+          "TechSkills enforces accessibility",
+          "security",
+          "stacking",
+          "motion safety",
+          "and site-wide navigation integration"
+        ],
+        "verified": true
+      },
+      {
+        "id": "SC-002",
+        "kind": "requirement",
+        "status": "mapped",
+        "description": "Visitors can filter the showcase to any single engineering domain (`Frontend`, `Backend`, `CI/CD & DevOps`, `AI & Agents",
+        "files": [
+          "src/data/skills.ts",
+          "src/components/skills/TechSkills.tsx"
+        ],
+        "tests": [
+          "techSkills contains all 71 unique technologies across exact category counts and filter helpers",
+          "TechSkills enforces accessibility",
+          "security",
+          "stacking",
+          "motion safety",
+          "and site-wide navigation integration"
+        ],
+        "verified": true
+      },
+      {
+        "id": "SC-003",
+        "kind": "requirement",
+        "status": "mapped",
+        "description": "Every skill's brand accent color and all section typography meet WCAG AA contrast requirements (>= 4.5:1 for text and tu",
+        "files": [
+          "src/data/skills.ts",
+          "src/components/skills/tech-skills.css"
+        ],
+        "tests": [
+          "every skill brandColor and category accentColor meets WCAG AA (>= 4.5:1) against dark surfaces"
+        ],
+        "verified": true
+      },
+      {
+        "id": "SC-004",
+        "kind": "requirement",
+        "status": "mapped",
+        "description": "Across viewport widths from `360px` to `1440px+`, the section renders with zero horizontal overflow (`0px` overflow) and",
+        "files": [
+          "src/components/skills/TechSkills.tsx",
+          "src/components/skills/tech-skills.css"
+        ],
+        "tests": [
+          "TechSkills enforces accessibility",
+          "security",
+          "stacking",
+          "motion safety",
+          "and site-wide navigation integration"
+        ],
+        "verified": true
+      },
+      {
+        "id": "SC-005",
+        "kind": "requirement",
+        "status": "mapped",
+        "description": "Visitors can navigate directly to `#skills` from the primary menu (`02 Skills`), the footer (`Skills`), or a direct `/#s",
+        "files": [
+          "src/components/Navbar.tsx",
+          "src/components/ui/footer.tsx",
+          "src/components/skills/TechSkills.tsx",
+          "src/pages/Index.tsx"
+        ],
+        "tests": [
+          "TechSkills enforces accessibility",
+          "security",
+          "stacking",
+          "motion safety",
+          "and site-wide navigation integration",
+          "Homepage",
+          "Navbar",
+          "and Footer integrate the #cv section cleanly",
+          "npm test",
+          "npm run lint",
+          "npm run build"
+        ],
+        "verified": true
+      },
+      {
+        "id": "T001",
+        "kind": "task",
+        "status": "done",
+        "description": "Create pure static TypeScript skills data module in `src/data/skills.ts` (zero JSX/React imports, zero `@/` path aliases",
+        "files": [
+          "src/data/skills.ts"
+        ],
+        "tests": [
+          "skillCategories defines the exact 4 domains with valid constrained metadata",
+          "techSkills contains all 71 unique technologies across exact category counts and filter helpers"
+        ],
+        "verified": true
+      },
+      {
+        "id": "T002",
+        "kind": "task",
+        "status": "done",
+        "description": "[P] Create bespoke inline brand SVG components (`ZustandIcon`, `NuqsIcon`, `NextIntlIcon`, `AuthJsIcon`, `InngestIcon`, ",
+        "files": [
+          "src/components/skills/brand-icons.tsx"
+        ],
+        "tests": [
+          "every skill iconKey maps to a verified local vector component or react-icons export"
+        ],
+        "verified": true
+      },
+      {
+        "id": "T003",
+        "kind": "task",
+        "status": "done",
+        "description": "[P] Create scoped monochrome-to-brand-color glow stylesheet in `src/components/skills/tech-skills.css` implementing `--s",
+        "files": [
+          "src/components/skills/tech-skills.css"
+        ],
+        "tests": [
+          "TechSkills enforces accessibility",
+          "security",
+          "stacking",
+          "motion safety",
+          "and site-wide navigation integration"
+        ],
+        "verified": true
+      },
+      {
+        "id": "T004",
+        "kind": "task",
+        "status": "done",
+        "description": "Create exhaustive vector icon registry in `src/components/skills/skill-icons.tsx` mapping every `SkillIconKey` (`Record<",
+        "files": [
+          "src/components/skills/skill-icons.tsx"
+        ],
+        "tests": [
+          "every skill iconKey maps to a verified local vector component or react-icons export"
+        ],
+        "verified": true
+      },
+      {
+        "id": "T005",
+        "kind": "task",
+        "status": "done",
+        "description": "[US1] [US2] [US4] Implement the Tech Skills Showcase Section in `src/components/skills/TechSkills.tsx` (depends on T001,",
+        "files": [
+          "src/components/skills/TechSkills.tsx"
+        ],
+        "tests": [
+          "TechSkills enforces accessibility",
+          "security",
+          "stacking",
+          "motion safety",
+          "and site-wide navigation integration"
+        ],
+        "verified": true
+      },
+      {
+        "id": "T006",
+        "kind": "task",
+        "status": "done",
+        "description": "[US3] Mount `<TechSkills />` directly between `<About />` and `<div className=\"relative z-20\"><SelectedWork /></div>` in",
+        "files": [
+          "src/pages/Index.tsx"
+        ],
+        "tests": [
+          "TechSkills enforces accessibility",
+          "security",
+          "stacking",
+          "motion safety",
+          "and site-wide navigation integration"
+        ],
+        "verified": true
+      },
+      {
+        "id": "T007",
+        "kind": "task",
+        "status": "done",
+        "description": "[P] [US3] Add `{ label: \"Skills\", href: \"#skills\", number: \"02\" }` and renumber Work (`\"03\"`), Philosophy (`\"04\"`), CV (",
+        "files": [
+          "src/components/Navbar.tsx"
+        ],
+        "tests": [
+          "TechSkills enforces accessibility",
+          "security",
+          "stacking",
+          "motion safety",
+          "and site-wide navigation integration",
+          "Homepage",
+          "Navbar",
+          "and Footer integrate the #cv section cleanly"
+        ],
+        "verified": true
+      },
+      {
+        "id": "T008",
+        "kind": "task",
+        "status": "done",
+        "description": "[P] [US3] Add `{ label: \"Skills\", href: \"#skills\" }` between About and Work in `pageLinks` in `src/components/ui/footer.",
+        "files": [
+          "src/components/ui/footer.tsx"
+        ],
+        "tests": [
+          "TechSkills enforces accessibility",
+          "security",
+          "stacking",
+          "motion safety",
+          "and site-wide navigation integration"
+        ],
+        "verified": true
+      },
+      {
+        "id": "T009",
+        "kind": "task",
+        "status": "done",
+        "description": "[P] Update Navbar link number assertions for `CV` (`\"05\"`) and `Contact` (`\"06\"`) in `tests/cv.test.ts` so existing CV i",
+        "files": [
+          "tests/cv.test.ts"
+        ],
+        "tests": [
+          "Homepage",
+          "Navbar",
+          "and Footer integrate the #cv section cleanly"
+        ],
+        "verified": true
+      },
+      {
+        "id": "T010",
+        "kind": "task",
+        "status": "done",
+        "description": "Create comprehensive automated test suite in `tests/skills.test.ts` (depends on T001\u2013T008) verifying (`FR-010`, `SC-001`",
+        "files": [
+          "tests/skills.test.ts"
+        ],
+        "tests": [
+          "All 5 tests in tests/skills.test.ts"
+        ],
+        "verified": true
+      },
+      {
+        "id": "T011",
+        "kind": "task",
+        "status": "done",
+        "description": "Execute full verification suite (`npm test`, `npm run lint`, and `npm run build`) and confirm zero test failures, zero E",
+        "files": [
+          "specs/003-tech-skills-showcase-section/tasks.md",
+          "eslint.config.js",
+          "tests/contact.test.ts"
+        ],
+        "tests": [
+          "npm test",
+          "npm run lint",
+          "npm run build"
+        ],
+        "verified": true
+      }
+    ],
+    "summary": {
+      "totalItems": 27,
+      "mappedItems": 27,
+      "unmappedIds": [],
+      "coveragePct": 100,
+      "sourceFilesInDiff": 9,
+      "testFilesInDiff": 3,
+      "testNamesInDiff": [
+        "delivers the inquiry to the owner and sends the visitor a signed copy",
+        "accepts an inquiry without the optional contact fields",
+        "defaults an entered budget to USD when no currency is supplied",
+        "keeps a delivered inquiry successful if its copy cannot be sent",
+        "rejects invalid, cross-origin, and oversized requests without sending mail",
+        "ignores the bot field and limits repeated submissions to one recipient",
+        "returns a failure when the inquiry cannot be delivered",
+        "cvData contains complete, accurate profile and normalized Mansoura location",
+        "cvData uses only safe URL schemes and contains no placeholder copy",
+        "Homepage, Navbar, and Footer integrate the #cv section cleanly",
+        "public/Mohamed-Reda-Ali-CV.pdf is a valid downloadable PDF asset",
+        "skillCategories defines the exact 4 domains with valid constrained metadata"
+      ]
+    }
+  },
+  "architectureRulesActive": false,
+  "architectureViolations": [],
+  "diffCoverage": {
+    "checked": false,
+    "passed": true,
+    "reportPath": null,
+    "minDiffCoverage": null,
+    "diffCoveragePct": null,
+    "changedExecutableLines": 0,
+    "coveredChangedLines": 0,
+    "uncoveredByFile": {},
+    "reason": "Coverage report not found (skipped)"
+  },
+  "tddEvidence": {
+    "enforced": false,
+    "passed": true,
+    "reason": "Not a bugfix track or TDD check disabled"
+  },
+  "runtimeChecks": {
+    "results": [],
+    "allPassed": true,
+    "evidenceFiles": []
+  }
+}
